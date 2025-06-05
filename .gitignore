@@ -71,3 +71,14 @@ tasks/
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Added by Task Master AI
+logs
+# Dependency directories
+node_modules/
+# Environment variables
+.env
+# Editor directories and files
+.idea
+.vscode
+# OS specific
