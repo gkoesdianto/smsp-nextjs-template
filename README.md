@@ -18,6 +18,7 @@ SMS Perkasa addresses critical pain points in the Indonesian steel market:
 - **Infrastructure**: DigitalOcean (Southeast Asia)
 - **Language**: TypeScript 5.x
 - **Testing**: Jest + React Testing Library + Playwright (TDD)
+- **Visual Testing**: Playwright visual regression + Storybook
 
 ## Project Structure
 
@@ -71,7 +72,14 @@ src/
 - `npm run build` - Build for production
 - `npm run start` - Start production server
 - `npm run lint` - Run ESLint
-- `npm test` - Run tests (coming soon)
+- `npm test` - Run unit tests
+- `npm run test:watch` - Run tests in watch mode
+- `npm run test:coverage` - Run tests with coverage
+- `npm run test:e2e` - Run Playwright E2E tests
+- `npm run test:visual` - Run visual regression tests
+- `npm run test:visual:update` - Update visual regression baselines
+- `npm run storybook` - Start Storybook dev server
+- `npm run build-storybook` - Build Storybook for deployment
 
 ## Documentation
 
@@ -126,9 +134,15 @@ src/
 
 - **Architecture**: Follow DDD principles
 - **Testing**: TDD with minimum 80% coverage
+- **Visual Testing**: All UI changes require visual regression tests
+- **Component Documentation**: All components must have Storybook stories
 - **Code Style**: Functional components, TypeScript strict mode
 - **Git Flow**: feature → develop → main
 - **Mobile First**: Responsive design priority
+- **PR Requirements**: 
+  - All tests passing (unit, E2E, visual)
+  - Visual diffs reviewed and approved
+  - Storybook stories for new components
 
 ## Contributing
 

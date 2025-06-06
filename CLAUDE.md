@@ -14,6 +14,7 @@ This is a Next.js 15 e-commerce storefront project built with:
 - **Language**: TypeScript 5.x
 - **Package Manager**: npm
 - **Testing**: Jest + React Testing Library, Playwright for E2E
+- **Visual Testing**: Playwright visual regression, Storybook for components
 - **Architecture**: Domain-Driven Design (DDD)
 - **Development Approach**: Test-Driven Development (TDD)
 
@@ -67,6 +68,21 @@ npm run lint
 
 # Run type checking
 npm run typecheck
+
+# Run Playwright tests
+npm run test:e2e
+
+# Run Playwright visual regression tests
+npm run test:visual
+
+# Update visual regression baselines
+npm run test:visual:update
+
+# Run Storybook locally
+npm run storybook
+
+# Build Storybook for deployment
+npm run build-storybook
 ```
 
 ## Test-Driven Development (TDD) Guidelines
@@ -82,7 +98,10 @@ npm run typecheck
 - Unit tests should be colocated with the code they test
 - Use `.test.ts` or `.spec.ts` suffix for test files
 - Integration tests go in `__tests__` directories
-- E2E tests (if needed) go in `e2e/` directory at root
+- E2E tests go in `e2e/` directory at root
+- Visual regression tests go in `e2e/visual/` directory
+- Storybook stories use `.stories.ts` or `.stories.tsx` suffix
+- Visual regression baselines stored in `.playwright/screenshots/`
 
 ### Testing Conventions
 
@@ -105,12 +124,69 @@ describe('EntityName', () => {
 - **Application Layer**: Test service orchestration and use cases
 - **Infrastructure Layer**: Mock external dependencies, test adapters
 - **Presentation Layer**: Test component behavior, not implementation
+- **Visual Regression**: Test UI consistency across changes
+- **Component Stories**: Document and test all component states
+
+## Visual Testing Guidelines
+
+### Playwright Visual Regression
+
+1. **Baseline Management**:
+   - Baselines stored in `.playwright/screenshots/`
+   - Update baselines with `npm run test:visual:update`
+   - Separate baselines per viewport (desktop, tablet, mobile)
+   - Review visual diffs before accepting changes
+
+2. **Visual Test Structure**:
+
+   ```typescript
+   test('homepage visual regression', async ({ page }) => {
+     await page.goto('/');
+     await expect(page).toHaveScreenshot('homepage.png');
+   });
+   ```
+
+3. **Viewport Testing**:
+   - Desktop: 1920x1080
+   - Tablet: 768x1024
+   - Mobile: 375x667
+
+### Storybook Component Documentation
+
+1. **Story Structure**:
+
+   ```typescript
+   export default {
+     title: 'Components/Button',
+     component: Button,
+     parameters: {
+       docs: {
+         description: {
+           component: 'Base button component with multiple variants'
+         }
+       }
+     }
+   };
+   ```
+
+2. **Story Best Practices**:
+   - Include all component states (default, loading, error, disabled)
+   - Add controls for interactive props
+   - Document accessibility requirements
+   - Include usage examples
+
+3. **Component Categories**:
+   - `Components/` - Reusable UI components
+   - `Features/` - Feature-specific components
+   - `Layouts/` - Layout components
+   - `Pages/` - Page-level components
 
 ## Key Technologies
 
 - **Next.js 15**: React framework with App Router
 - **TypeScript**: Type-safe JavaScript
 - **Testing**: Jest + React Testing Library
+- **Visual Testing**: Playwright + Storybook
 - **Tailwind CSS**: Utility-first CSS framework
 - **shadcn/ui**: Re-usable UI components
 - **React 19**: Latest React features
@@ -143,3 +219,9 @@ describe('EntityName', () => {
 - Tests should be fast, isolated, and deterministic
 - Mock external dependencies in unit tests
 - Use integration tests sparingly for critical paths
+- **Visual Testing Requirements**:
+  - All new components must have Storybook stories
+  - Visual regression tests required for all user-facing changes
+  - Review visual diffs before merging PRs
+  - Update baselines only for intentional design changes
+- **Future Enhancement**: Chromatic integration planned when project scales

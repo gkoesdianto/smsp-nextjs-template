@@ -46,7 +46,6 @@ next-env.d.ts
 .cursor/
 .roo/
 .roomodes
-.taskmaster/
 .windsurfrules
 .idea/
 .vscode/

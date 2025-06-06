@@ -1,0 +1,645 @@
+{
+  "meta": {
+    "generatedAt": "2025-06-06T00:31:28.708Z",
+    "tasksAnalyzed": 1,
+    "totalTasks": 78,
+    "analysisCount": 79,
+    "thresholdScore": 5,
+    "projectName": "Taskmaster",
+    "usedResearch": false
+  },
+  "complexityAnalysis": [
+    {
+      "taskId": 1,
+      "taskTitle": "Setup Next.js 15 Project with App Router",
+      "complexityScore": 4,
+      "recommendedSubtasks": 5,
+      "expansionPrompt": "Break down the Next.js 15 project setup into subtasks covering: 1) Initial project creation with specific flags, 2) DDD folder structure implementation, 3) Environment configuration setup, 4) Core dependency installation and configuration, 5) Initial test setup verification",
+      "reasoning": "This is a foundational setup task with moderate complexity due to DDD structure requirements and multiple configuration steps. While the Next.js setup itself is straightforward, organizing the project structure and configuring dependencies adds complexity."
+    },
+    {
+      "taskId": 2,
+      "taskTitle": "Configure Testing Infrastructure",
+      "complexityScore": 7,
+      "recommendedSubtasks": 6,
+      "expansionPrompt": "Expand into subtasks for: 1) Jest and React Testing Library configuration, 2) Playwright setup for E2E tests, 3) Test utilities and helpers creation, 4) Coverage reporting configuration, 5) CI/CD pipeline integration for tests, 6) Sample test implementation demonstrating TDD",
+      "reasoning": "High complexity due to multiple testing frameworks, TDD methodology requirements, CI/CD integration, and the need to establish testing patterns for the entire project. The task involves both configuration and implementation aspects."
+    },
+    {
+      "taskId": 3,
+      "taskTitle": "Implement ShadCN UI Component Library",
+      "complexityScore": 3,
+      "recommendedSubtasks": 4,
+      "expansionPrompt": "Break down into: 1) ShadCN initialization with New York style, 2) Custom theme configuration for SMS Perkasa branding, 3) Initial component installation and setup, 4) Global CSS and Tailwind configuration for Indonesian market",
+      "reasoning": "Relatively straightforward implementation with clear documentation. The main complexity comes from customizing the theme for specific branding and configuring for Indonesian market requirements."
+    },
+    {
+      "taskId": 4,
+      "taskTitle": "Create Base Layout Components",
+      "complexityScore": 5,
+      "recommendedSubtasks": 5,
+      "expansionPrompt": "Divide into: 1) Header component with search and mobile menu, 2) Footer component with company information, 3) Responsive navigation with product categories, 4) Language toggle implementation, 5) Layout wrapper and SEO meta tags setup",
+      "reasoning": "Moderate complexity due to responsive design requirements, mobile-first approach, and the need for language toggle functionality. The components need to work seamlessly across different screen sizes."
+    },
+    {
+      "taskId": 5,
+      "taskTitle": "Implement Homepage Hero Section",
+      "complexityScore": 3,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "This task is focused enough to implement as a single unit. Create the hero section with headline, subheading, CTA buttons, background image with overlay, and trust indicators, ensuring mobile optimization.",
+      "reasoning": "This is a well-defined, single-component task with clear requirements. The scope is appropriate for a single implementation without needing subdivision."
+    },
+    {
+      "taskId": 6,
+      "taskTitle": "Build Product Category Grid",
+      "complexityScore": 3,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Implement as a single task focusing on creating the category grid with 6-8 main steel categories, using Card components, adding hover effects, implementing responsive grid layout, and including the 'View All Categories' link.",
+      "reasoning": "This is a straightforward component implementation with clear specifications. The task is cohesive and doesn't require breaking down into subtasks."
+    },
+    {
+      "taskId": 7,
+      "taskTitle": "Create Featured Products Section",
+      "complexityScore": 4,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Implement the featured products carousel as a single component, including product cards, swipe gestures, navigation controls, loading skeletons, and responsive behavior.",
+      "reasoning": "While involving a carousel implementation, this is still a single cohesive component that can be developed as one unit. The complexity is moderate but manageable."
+    },
+    {
+      "taskId": 8,
+      "taskTitle": "Implement Company Trust Section",
+      "complexityScore": 3,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Create the trust section as a single implementation featuring trust points, certification logos, customer testimonials placeholder, and counter animations for establishing B2B credibility.",
+      "reasoning": "This is a well-scoped single section implementation critical for Phase 1 MVP. The requirements are clear and focused on a single purpose."
+    },
+    {
+      "taskId": 9,
+      "taskTitle": "Setup GraphQL Apollo Client",
+      "complexityScore": 5,
+      "recommendedSubtasks": 4,
+      "expansionPrompt": "Break down into: 1) Apollo Client installation and basic configuration, 2) Cache configuration and policies setup, 3) Error handling and error link implementation, 4) Custom hooks creation for common queries",
+      "reasoning": "Moderate complexity requiring proper architecture setup for GraphQL integration. Multiple aspects need configuration including caching, error handling, and creating reusable patterns."
+    },
+    {
+      "taskId": 10,
+      "taskTitle": "Create Product Catalog GraphQL Queries",
+      "complexityScore": 6,
+      "recommendedSubtasks": 6,
+      "expansionPrompt": "Expand into: 1) Define product and category fragments, 2) Implement category and product list queries, 3) Create single product query with details, 4) Implement search and filter queries, 5) Add pagination to all list queries, 6) Set up query testing environment",
+      "reasoning": "Complex task requiring multiple query implementations, fragment composition, pagination logic, and comprehensive testing. The READ-ONLY focus for Phase 1 MVP helps contain scope."
+    },
+    {
+      "taskId": 11,
+      "taskTitle": "Build Product Listing Page",
+      "complexityScore": 7,
+      "recommendedSubtasks": 6,
+      "expansionPrompt": "Divide into: 1) Implement dynamic routing for product categories, 2) Build responsive product grid with card components, 3) Develop filtering system for steel products, 4) Implement product sorting functionality, 5) Add pagination or infinite scroll functionality, 6) Optimize SEO and implement breadcrumb navigation",
+      "reasoning": "High complexity due to dynamic routing, multiple UI components, filtering/sorting logic, and SEO requirements. This is a critical Phase 1 component requiring careful implementation."
+    },
+    {
+      "taskId": 12,
+      "taskTitle": "Implement Product Detail Page",
+      "complexityScore": 5,
+      "recommendedSubtasks": 5,
+      "expansionPrompt": "Break down into: 1) Product image gallery with zoom functionality, 2) Specifications table display, 3) Certificate listing with downloads, 4) CTA buttons and contact options, 5) Related products section and SEO structured data",
+      "reasoning": "Moderate to high complexity due to multiple features including image gallery, downloadable certificates, and structured data requirements. Critical for Phase 1 MVP."
+    },
+    {
+      "taskId": 13,
+      "taskTitle": "Create Static Company Pages",
+      "complexityScore": 4,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Implement as a single task covering About Us page with company information, Contact page with form and map, FAQ page with accordion component, and WhatsApp integration.",
+      "reasoning": "While covering multiple pages, these are straightforward static implementations that can be developed together as they share similar patterns and components."
+    },
+    {
+      "taskId": 14,
+      "taskTitle": "Implement Mobile-Responsive Navigation",
+      "complexityScore": 4,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Implement mobile navigation enhancements as a single task, including touch gestures, mobile menu optimization, search functionality, and bottom navigation bar.",
+      "reasoning": "This is a focused enhancement task for existing navigation components. The scope is well-defined for mobile optimization."
+    },
+    {
+      "taskId": 15,
+      "taskTitle": "Setup SEO Foundation",
+      "complexityScore": 4,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Implement SEO foundation as a single task including Next.js metadata API configuration, Open Graph tags, Twitter Cards, robots.txt, canonical URLs, and language alternates.",
+      "reasoning": "This is a cohesive configuration task that establishes SEO patterns for the entire application. Best implemented as a single unit."
+    },
+    {
+      "taskId": 16,
+      "taskTitle": "Implement Performance Optimization",
+      "complexityScore": 6,
+      "recommendedSubtasks": 6,
+      "expansionPrompt": "Expand into: 1) Implement image optimization, 2) Configure font optimization, 3) Implement code splitting, 4) Configure critical CSS, 5) Set up caching headers, 6) Integrate Lighthouse CI",
+      "reasoning": "High complexity requiring multiple optimization techniques across different aspects of the application. Each optimization area requires specific implementation and testing."
+    },
+    {
+      "taskId": 17,
+      "taskTitle": "Create Blog Infrastructure",
+      "complexityScore": 4,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Set up blog infrastructure as a single task, creating the content domain structure, blog entity design, route setup, and preparing for future CMS integration.",
+      "reasoning": "This is infrastructure preparation for Phase 2, with moderate complexity but focused scope. Can be implemented as a foundation without full functionality."
+    },
+    {
+      "taskId": 18,
+      "taskTitle": "Build Career Page Template",
+      "complexityScore": 3,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Create career section template as a single implementation including landing page, job listing components, detail page template, and application form template.",
+      "reasoning": "Low complexity template creation task with clear requirements. This is preparatory work that can be completed as a single unit."
+    },
+    {
+      "taskId": 19,
+      "taskTitle": "Implement Search UI Components",
+      "complexityScore": 4,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Build search UI components as a single task including SearchBar with autocomplete UI, SearchResults template, filter components, and search history, preparing for Phase 2 Elasticsearch integration.",
+      "reasoning": "Moderate complexity UI implementation that prepares for future backend integration. The components are related and can be developed together."
+    },
+    {
+      "taskId": 20,
+      "taskTitle": "Setup Elasticsearch Infrastructure",
+      "complexityScore": 3,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Prepare Elasticsearch integration architecture as a single task, designing index mappings, query DSL structure, and search service interface for future implementation.",
+      "reasoning": "Low complexity planning and architecture task. This is preparatory work without actual implementation, suitable as a single task."
+    },
+    {
+      "taskId": 21,
+      "taskTitle": "Create Marketing Landing Page Templates",
+      "complexityScore": 3,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Build landing page templates as a single task with modular sections, A/B test variant support, lead capture forms, and mobile-first responsive layouts.",
+      "reasoning": "Low complexity template creation with reusable components. The templates share common patterns and can be developed together."
+    },
+    {
+      "taskId": 22,
+      "taskTitle": "Implement Email Template System",
+      "complexityScore": 4,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Create email template system as a single implementation including base template, specific email types, variable system, and preview functionality for Phase 2 preparation.",
+      "reasoning": "Moderate complexity but focused on template creation. The templates share a common structure and can be developed as a cohesive system."
+    },
+    {
+      "taskId": 23,
+      "taskTitle": "Setup Analytics Infrastructure",
+      "complexityScore": 4,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Implement GA4 analytics as a single task including installation, enhanced e-commerce tracking, custom events setup, conversion tracking, and analytics utility functions.",
+      "reasoning": "This is a focused configuration and implementation task for analytics. While involving multiple tracking points, it's best implemented as a cohesive system."
+    },
+    {
+      "taskId": 24,
+      "taskTitle": "Build Support Widget UI",
+      "complexityScore": 4,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Create support widget UI as a single component implementation including floating button, chat interface, quick actions, and offline message form for Phase 3 Chatwoot integration.",
+      "reasoning": "Moderate complexity UI component that prepares for future integration. The widget is a single cohesive feature that can be developed as one unit."
+    },
+    {
+      "taskId": 25,
+      "taskTitle": "Implement WhatsApp Integration",
+      "complexityScore": 3,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Add WhatsApp Business integration as a single task including floating button, pre-filled message templates, context-specific buttons, and analytics tracking.",
+      "reasoning": "Low complexity integration using wa.me links. This is a straightforward implementation that doesn't require subdivision."
+    },
+    {
+      "taskId": 26,
+      "taskTitle": "Create Structured Data Implementation",
+      "complexityScore": 4,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Implement Schema.org structured data as a single task covering Product, LocalBusiness, FAQ, BreadcrumbList, and Organization schemas using JSON-LD format.",
+      "reasoning": "Moderate complexity but focused on structured data implementation. The schemas are related and share implementation patterns."
+    },
+    {
+      "taskId": 27,
+      "taskTitle": "Build XML Sitemap Generator",
+      "complexityScore": 4,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Create dynamic XML sitemap generation as a single implementation including all content types, sitemap index for large catalogs, and proper configuration.",
+      "reasoning": "Moderate complexity but well-defined scope. The sitemap generation is a single feature that can be implemented cohesively."
+    },
+    {
+      "taskId": 28,
+      "taskTitle": "Implement Contact Form System",
+      "complexityScore": 4,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Build contact form system as a single implementation with validation, department routing, spam protection, and email notifications.",
+      "reasoning": "Moderate complexity form implementation with clear requirements. The form and its associated logic are best developed as a single unit."
+    },
+    {
+      "taskId": 29,
+      "taskTitle": "Setup User Authentication Foundation",
+      "complexityScore": 4,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Prepare authentication infrastructure as a single task including NextAuth.js configuration, User entity design, authentication page templates, and role-based access structure.",
+      "reasoning": "This is foundational setup for Phase 4 with moderate complexity. The infrastructure components are interrelated and can be set up together."
+    },
+    {
+      "taskId": 30,
+      "taskTitle": "Create Shopping Cart UI Components",
+      "complexityScore": 3,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Build cart UI components as a single task including CartIcon, CartDrawer/Page, CartItem component, cart summary, and localStorage persistence.",
+      "reasoning": "Low complexity UI implementation for future functionality. The cart components are closely related and share state management."
+    },
+    {
+      "taskId": 31,
+      "taskTitle": "Implement Order Management UI",
+      "complexityScore": 3,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Create order UI components as a single implementation including OrderSummary, OrderHistory list, OrderDetail template, and status indicators.",
+      "reasoning": "Low complexity UI template creation. The order-related components share similar patterns and can be developed together."
+    },
+    {
+      "taskId": 32,
+      "taskTitle": "Build RFQ (Request for Quote) Forms",
+      "complexityScore": 4,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Create RFQ forms as a single implementation with product specifications, file upload, multi-product capability, and success flow.",
+      "reasoning": "Moderate complexity form implementation with specific B2B requirements. The form and its features are cohesive enough for single implementation."
+    },
+    {
+      "taskId": 33,
+      "taskTitle": "Implement Multi-language Support",
+      "complexityScore": 5,
+      "recommendedSubtasks": 4,
+      "expansionPrompt": "Break down into: 1) i18n library setup and configuration, 2) Language file creation for Bahasa/English, 3) Language switcher component and routing, 4) Number/currency/date formatting for Indonesian locale",
+      "reasoning": "Moderate to high complexity requiring systematic implementation across the application. Multiple aspects need attention including routing, formatting, and content translation."
+    },
+    {
+      "taskId": 34,
+      "taskTitle": "Create Loading and Error States",
+      "complexityScore": 3,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Implement loading and error states as a single task including skeletons, error boundaries, error pages, retry mechanisms, and offline indicators.",
+      "reasoning": "Low to moderate complexity with related components. These UI states share similar patterns and are best implemented together."
+    },
+    {
+      "taskId": 35,
+      "taskTitle": "Implement Progressive Web App Features",
+      "complexityScore": 4,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Add PWA capabilities as a single implementation including manifest.json, service worker, offline caching, install prompt, and push notification placeholder.",
+      "reasoning": "Moderate complexity but cohesive PWA implementation. The features are interrelated and work together as a system."
+    },
+    {
+      "taskId": 36,
+      "taskTitle": "Setup Monitoring and Logging",
+      "complexityScore": 5,
+      "recommendedSubtasks": 4,
+      "expansionPrompt": "Divide into: 1) Sentry integration for error tracking, 2) Custom logging utility implementation, 3) Performance monitoring setup, 4) Health check endpoint and alerts configuration",
+      "reasoning": "Moderate to high complexity requiring multiple monitoring systems integration. Different monitoring aspects require separate implementation and configuration."
+    },
+    {
+      "taskId": 37,
+      "taskTitle": "Create Admin Dashboard Layout",
+      "complexityScore": 3,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Build admin dashboard layout as a single task including route structure, sidebar navigation, dashboard widgets, and admin-specific theme.",
+      "reasoning": "Low complexity layout creation for future backend management. The layout components are related and can be developed together."
+    },
+    {
+      "taskId": 38,
+      "taskTitle": "Implement Security Headers",
+      "complexityScore": 4,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Configure security headers as a single implementation including CSP, X-Frame-Options, HSTS, and rate limiting middleware.",
+      "reasoning": "Moderate complexity security configuration. The headers work together as a security layer and should be implemented cohesively."
+    },
+    {
+      "taskId": 39,
+      "taskTitle": "Setup Deployment Pipeline",
+      "complexityScore": 6,
+      "recommendedSubtasks": 5,
+      "expansionPrompt": "Break down into: 1) GitHub Actions workflow creation, 2) DigitalOcean deployment configuration, 3) Environment variables management, 4) Blue-green deployment strategy, 5) Staging environment setup",
+      "reasoning": "High complexity requiring multiple CI/CD components. Each aspect of the pipeline requires specific configuration and testing."
+    },
+    {
+      "taskId": 40,
+      "taskTitle": "Performance Testing and Optimization",
+      "complexityScore": 5,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Conduct performance testing and optimization as a single comprehensive task including Lighthouse CI, image optimization, route prefetching, and Core Web Vitals compliance.",
+      "reasoning": "Moderate to high complexity but best done as a holistic optimization effort. The optimizations are interrelated and impact each other."
+    },
+    {
+      "taskId": 41,
+      "taskTitle": "Implement Blog CMS Backend with CRUD Operations",
+      "complexityScore": 8,
+      "recommendedSubtasks": 6,
+      "expansionPrompt": "Expand into: 1) Blog post CRUD API implementation, 2) Category and tag management system, 3) Author management with profiles, 4) Draft/publish workflow implementation, 5) Featured posts system, 6) Indonesian language support and search indexing",
+      "reasoning": "Very high complexity requiring complete backend system with multiple entities, workflows, and language support. This is a substantial Phase 2 feature requiring careful decomposition."
+    },
+    {
+      "taskId": 42,
+      "taskTitle": "Implement Blog Post Editor with Rich Text Editing and Media Management",
+      "complexityScore": 7,
+      "recommendedSubtasks": 6,
+      "expansionPrompt": "Break down into: 1) Rich text editor integration (TipTap/Lexical), 2) Image upload to DigitalOcean Spaces, 3) Metadata management panel, 4) SEO preview component, 5) Auto-save functionality, 6) Editor state management and validation",
+      "reasoning": "High complexity requiring multiple integrated components including rich text editing, file uploads, and real-time features. Each component has significant implementation details."
+    },
+    {
+      "taskId": 43,
+      "taskTitle": "Create Career Portal with Job Management System",
+      "complexityScore": 6,
+      "recommendedSubtasks": 5,
+      "expansionPrompt": "Divide into: 1) Job listing management CRUD, 2) Public job listing and detail pages, 3) Application form with file upload, 4) Email notification integration, 5) Admin dashboard for application management",
+      "reasoning": "Moderate to high complexity requiring both public-facing and admin features. Multiple components need coordination including forms, file handling, and notifications."
+    },
+    {
+      "taskId": 44,
+      "taskTitle": "Implement Elasticsearch Product Indexing with Indonesian Language Support",
+      "complexityScore": 7,
+      "recommendedSubtasks": 5,
+      "expansionPrompt": "Expand into: 1) Elasticsearch index configuration with Indonesian analyzer, 2) Product indexing service implementation, 3) Real-time inventory sync mechanism, 4) Search query builders with facets, 5) Testing and performance optimization",
+      "reasoning": "High complexity requiring Elasticsearch expertise, Indonesian language processing, and real-time synchronization. Multiple technical challenges need separate attention."
+    },
+    {
+      "taskId": 45,
+      "taskTitle": "Build Advanced Search Functionality with Autocomplete and Relevance Ranking",
+      "complexityScore": 7,
+      "recommendedSubtasks": 6,
+      "expansionPrompt": "Break down into: 1) Autocomplete component with debouncing, 2) Search suggestions with typo tolerance, 3) Advanced filter combinations UI, 4) Relevance ranking algorithm, 5) Search results page with highlighting, 6) Performance optimization and caching",
+      "reasoning": "High complexity search implementation requiring multiple UI components, complex algorithms, and performance considerations. Each feature requires careful implementation."
+    },
+    {
+      "taskId": 46,
+      "taskTitle": "Create Marketing Campaign Management System",
+      "complexityScore": 7,
+      "recommendedSubtasks": 6,
+      "expansionPrompt": "Divide into: 1) Campaign entity and repository implementation, 2) Campaign creation wizard UI, 3) Budget tracking system, 4) Performance metrics dashboard, 5) Lead attribution tracking, 6) ROI calculation and reporting",
+      "reasoning": "High complexity system requiring multiple domains including campaigns, budgets, analytics, and reporting. Each subsystem has significant implementation requirements."
+    },
+    {
+      "taskId": 47,
+      "taskTitle": "Implement Lead Management System",
+      "complexityScore": 8,
+      "recommendedSubtasks": 6,
+      "expansionPrompt": "Expand into: 1) Lead capture forms and progressive profiling, 2) Lead scoring algorithm implementation, 3) CRM integration preparation layer, 4) Automated nurturing workflows, 5) Lead management UI and dashboard, 6) Reporting and analytics integration",
+      "reasoning": "Very high complexity requiring sophisticated scoring algorithms, workflow automation, and integration preparation. Multiple complex subsystems need careful implementation."
+    },
+    {
+      "taskId": 48,
+      "taskTitle": "Build A/B Testing Framework with Variant Management",
+      "complexityScore": 6,
+      "recommendedSubtasks": 5,
+      "expansionPrompt": "Break down into: 1) Variant management and traffic splitting, 2) Conversion tracking integration, 3) Statistical analysis implementation, 4) React components and hooks, 5) Admin dashboard for test management",
+      "reasoning": "Moderate to high complexity requiring statistical knowledge and careful implementation of traffic splitting and analysis. Multiple technical components need coordination."
+    },
+    {
+      "taskId": 49,
+      "taskTitle": "Create Email Marketing System",
+      "complexityScore": 8,
+      "recommendedSubtasks": 7,
+      "expansionPrompt": "Expand into: 1) Campaign and subscriber entities, 2) Email builder integration, 3) Automation workflow engine, 4) Bounce handling system, 5) Analytics dashboard, 6) ESP integration layer, 7) GDPR compliance features",
+      "reasoning": "Very high complexity requiring multiple subsystems including automation, analytics, and external service integration. This is a substantial system requiring careful decomposition."
+    },
+    {
+      "taskId": 50,
+      "taskTitle": "Implement Comprehensive Meta Tag System",
+      "complexityScore": 5,
+      "recommendedSubtasks": 4,
+      "expansionPrompt": "Divide into: 1) Meta tag service architecture, 2) Open Graph optimization implementation, 3) Twitter Cards and language-specific tags, 4) Integration with Next.js metadata API",
+      "reasoning": "Moderate to high complexity requiring systematic implementation across different meta tag types and language support. Multiple services need coordination."
+    },
+    {
+      "taskId": 51,
+      "taskTitle": "Enhance XML Sitemap with Complete Content Types and Google Search Console Integration",
+      "complexityScore": 5,
+      "recommendedSubtasks": 4,
+      "expansionPrompt": "Break down into: 1) Extend sitemap generator for all content types, 2) Implement image sitemap, 3) Google Search Console API integration, 4) Multi-language sitemap support",
+      "reasoning": "Moderate to high complexity extending existing functionality with new content types and external API integration. Multiple enhancements need separate implementation."
+    },
+    {
+      "taskId": 52,
+      "taskTitle": "Integrate Chatwoot Live Chat System",
+      "complexityScore": 5,
+      "recommendedSubtasks": 5,
+      "expansionPrompt": "Expand into: 1) Chatwoot SDK installation and configuration, 2) Pre-chat form implementation, 3) Department routing logic, 4) Custom styling and branding, 5) Webhook integration for chat events",
+      "reasoning": "Moderate to high complexity third-party integration requiring customization and department routing. Multiple integration points need attention."
+    },
+    {
+      "taskId": 53,
+      "taskTitle": "Implement WhatsApp Business API Integration",
+      "complexityScore": 6,
+      "recommendedSubtasks": 5,
+      "expansionPrompt": "Divide into: 1) WhatsApp Business API setup, 2) Message template configuration, 3) Automated response flows, 4) Conversation tracking system, 5) Admin dashboard for conversations",
+      "reasoning": "High complexity API integration with conversation management and automation. Multiple components including webhooks, templates, and tracking need implementation."
+    },
+    {
+      "taskId": 54,
+      "taskTitle": "Build Support Ticket System",
+      "complexityScore": 6,
+      "recommendedSubtasks": 5,
+      "expansionPrompt": "Break down into: 1) Ticket entity and workflow implementation, 2) SLA tracking and alerts, 3) Customer portal for ticket submission, 4) Agent dashboard with queue management, 5) Email notification system",
+      "reasoning": "Moderate to high complexity requiring workflow management, SLA tracking, and multiple user interfaces. Each component has specific business logic requirements."
+    },
+    {
+      "taskId": 55,
+      "taskTitle": "Create FAQ Management System",
+      "complexityScore": 4,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Implement FAQ system as a single task including category management, search functionality, voting system, admin interface, and structured data markup.",
+      "reasoning": "Moderate complexity but cohesive feature set. The FAQ components are closely related and share data models, making single implementation appropriate."
+    },
+    {
+      "taskId": 56,
+      "taskTitle": "Implement Account domain entities with DDD structure",
+      "complexityScore": 6,
+      "recommendedSubtasks": 5,
+      "expansionPrompt": "Expand into: 1) Account aggregate root implementation, 2) IndividualAccount and CompanyAccount entities, 3) KTP/NPWP value objects with validation, 4) Account upgrade workflow, 5) Repository interface and domain events",
+      "reasoning": "High complexity DDD implementation requiring careful domain modeling and Indonesian-specific validations. Multiple entities and value objects need proper implementation."
+    },
+    {
+      "taskId": 57,
+      "taskTitle": "Implement NextAuth.js authentication with multi-provider support",
+      "complexityScore": 7,
+      "recommendedSubtasks": 6,
+      "expansionPrompt": "Break down into: 1) NextAuth.js configuration with providers, 2) Email/password authentication, 3) Google OAuth integration, 4) Phone OTP verification service, 5) Account type selection flow, 6) Session management and middleware",
+      "reasoning": "High complexity authentication system with multiple providers and account types. Each authentication method requires specific implementation and testing."
+    },
+    {
+      "taskId": 58,
+      "taskTitle": "Implement Shopping Cart Domain Logic and Redis Persistence",
+      "complexityScore": 6,
+      "recommendedSubtasks": 5,
+      "expansionPrompt": "Divide into: 1) Cart domain entity with business logic, 2) Pricing calculator with bulk/retail logic, 3) Redis repository implementation, 4) Cart application service, 5) Session management for guest carts",
+      "reasoning": "High complexity requiring domain modeling, pricing logic, and Redis integration. Multiple components need coordination for cart functionality."
+    },
+    {
+      "taskId": 59,
+      "taskTitle": "Implement Checkout Flow with Order Creation",
+      "complexityScore": 7,
+      "recommendedSubtasks": 6,
+      "expansionPrompt": "Expand into: 1) Checkout domain entities, 2) Shipping address management UI, 3) Delivery options selection, 4) Order creation logic, 5) Checkout state management, 6) Guest checkout implementation",
+      "reasoning": "High complexity multi-step process requiring domain modeling, UI components, and order creation logic. Each step has specific requirements and validations."
+    },
+    {
+      "taskId": 60,
+      "taskTitle": "Create user dashboard with profile management and account features",
+      "complexityScore": 6,
+      "recommendedSubtasks": 6,
+      "expansionPrompt": "Break down into: 1) Dashboard layout and navigation, 2) Profile section with KTP validation, 3) Order history integration, 4) Address book management, 5) Wishlist functionality, 6) Account upgrade prompts",
+      "reasoning": "Moderate to high complexity requiring multiple feature implementations and integrations. Each dashboard section has specific functionality requirements."
+    },
+    {
+      "taskId": 61,
+      "taskTitle": "Integrate Payment Gateways with Virtual Account Support",
+      "complexityScore": 8,
+      "recommendedSubtasks": 6,
+      "expansionPrompt": "Expand into: 1) Payment domain modeling, 2) BCA gateway integration, 3) Mandiri gateway integration, 4) BNI gateway integration, 5) Webhook handlers and reconciliation, 6) Payment UI components",
+      "reasoning": "Very high complexity requiring multiple bank API integrations, webhook handling, and reconciliation logic. Each gateway has specific requirements and security considerations."
+    },
+    {
+      "taskId": 62,
+      "taskTitle": "Implement E-Wallet Integration with QR Code and Deep Linking",
+      "complexityScore": 7,
+      "recommendedSubtasks": 6,
+      "expansionPrompt": "Divide into: 1) E-wallet domain extensions, 2) GoPay adapter implementation, 3) OVO adapter implementation, 4) DANA adapter implementation, 5) QR code generation service, 6) Refund processing system",
+      "reasoning": "High complexity requiring multiple e-wallet integrations, QR code generation, and refund handling. Each provider has unique API requirements."
+    },
+    {
+      "taskId": 63,
+      "taskTitle": "Build multi-user company account system with role-based permissions",
+      "complexityScore": 8,
+      "recommendedSubtasks": 6,
+      "expansionPrompt": "Break down into: 1) Extend CompanyAccount for multi-user, 2) Role and permissions system, 3) User invitation workflow, 4) Activity logging system, 5) Permission middleware, 6) User management UI",
+      "reasoning": "Very high complexity requiring sophisticated role-based access control, invitation system, and activity tracking. Multiple subsystems need careful implementation."
+    },
+    {
+      "taskId": 64,
+      "taskTitle": "Create enhanced RFQ system with multi-product quotes and negotiation features",
+      "complexityScore": 8,
+      "recommendedSubtasks": 7,
+      "expansionPrompt": "Expand into: 1) RFQ domain model extensions, 2) Multi-product RFQ form, 3) Quote management interface, 4) Negotiation tracking system, 5) Quote-to-order conversion, 6) Sales dashboard, 7) Quote versioning display",
+      "reasoning": "Very high complexity B2B feature requiring quote management, negotiation tracking, and sales workflows. Multiple complex components need implementation."
+    },
+    {
+      "taskId": 65,
+      "taskTitle": "Implement approval workflow system with configurable rules",
+      "complexityScore": 8,
+      "recommendedSubtasks": 7,
+      "expansionPrompt": "Divide into: 1) Approval domain entities, 2) Rule engine implementation, 3) Escalation service, 4) Delegation system, 5) Notification service, 6) Approval UI components, 7) Workflow configuration management",
+      "reasoning": "Very high complexity requiring rule engine, escalation logic, and configurable workflows. This is a sophisticated B2B feature with multiple subsystems."
+    },
+    {
+      "taskId": 66,
+      "taskTitle": "Build department and cost center management with budget allocation",
+      "complexityScore": 7,
+      "recommendedSubtasks": 6,
+      "expansionPrompt": "Break down into: 1) Department domain entities, 2) Budget allocation service, 3) Spending tracking system, 4) Budget alert system, 5) Department management UI, 6) Reporting dashboard",
+      "reasoning": "High complexity financial management system requiring budget tracking, alerts, and reporting. Multiple interconnected components need implementation."
+    },
+    {
+      "taskId": 67,
+      "taskTitle": "Implement Tax Calculation Engine with Indonesian VAT Rules",
+      "complexityScore": 5,
+      "recommendedSubtasks": 4,
+      "expansionPrompt": "Expand into: 1) Tax domain and calculator service, 2) Indonesian VAT rules implementation, 3) Tax report generation, 4) Order integration with tax calculation",
+      "reasoning": "Moderate to high complexity requiring Indonesian tax law knowledge and proper calculation logic. Critical for compliance with specific rules to implement."
+    },
+    {
+      "taskId": 68,
+      "taskTitle": "Integrate DJP e-Faktur API for Tax Invoice Generation",
+      "complexityScore": 8,
+      "recommendedSubtasks": 6,
+      "expansionPrompt": "Divide into: 1) e-Faktur domain modeling, 2) DJP API client implementation, 3) Tax invoice service layer, 4) PDF generation system, 5) Monthly reporting module, 6) Webhook handlers for status updates",
+      "reasoning": "Very high complexity government API integration requiring certificate authentication, compliance with regulations, and PDF generation. Multiple technical challenges."
+    },
+    {
+      "taskId": 69,
+      "taskTitle": "Implement Shipping Integration with JNE, TIKI, Anteraja APIs",
+      "complexityScore": 7,
+      "recommendedSubtasks": 6,
+      "expansionPrompt": "Break down into: 1) Shipping domain modeling, 2) JNE adapter implementation, 3) TIKI adapter implementation, 4) Anteraja adapter implementation, 5) Shipping service layer, 6) Label generation and tracking",
+      "reasoning": "High complexity requiring multiple shipping provider integrations with different APIs. Each provider has unique requirements for authentication and data formats."
+    },
+    {
+      "taskId": 70,
+      "taskTitle": "Build Certificate Management System",
+      "complexityScore": 5,
+      "recommendedSubtasks": 5,
+      "expansionPrompt": "Expand into: 1) Certificate domain entities, 2) Upload service with virus scanning, 3) Validation and expiry tracking, 4) GraphQL API implementation, 5) Admin UI for certificate management",
+      "reasoning": "Moderate to high complexity requiring file handling, validation logic, and expiry tracking. Multiple components need coordination for complete functionality."
+    },
+    {
+      "taskId": 71,
+      "taskTitle": "Implement Multi-Warehouse Inventory System with Real-Time Stock Tracking",
+      "complexityScore": 8,
+      "recommendedSubtasks": 7,
+      "expansionPrompt": "Divide into: 1) Inventory domain modeling, 2) Warehouse selection algorithm, 3) Inter-warehouse transfer system, 4) Real-time stock tracking with Redis, 5) Low stock alert system, 6) Inventory API endpoints, 7) Integration with existing systems",
+      "reasoning": "Very high complexity requiring sophisticated algorithms, real-time tracking, and multiple integrations. This is a critical system with many moving parts."
+    },
+    {
+      "taskId": 72,
+      "taskTitle": "Setup comprehensive GitHub Actions CI/CD pipeline with automated testing, linting, security scanning, build verification, and deployment to DigitalOcean App Platform",
+      "complexityScore": 7,
+      "recommendedSubtasks": 6,
+      "expansionPrompt": "Break down into: 1) Main CI workflow configuration, 2) Code quality and linting jobs, 3) Testing pipeline setup, 4) Security scanning integration, 5) Build and deployment configuration, 6) Environment-specific workflows",
+      "reasoning": "High complexity requiring multiple CI/CD components, security tools integration, and deployment configuration. Critical Phase 1 infrastructure needing careful setup."
+    },
+    {
+      "taskId": 73,
+      "taskTitle": "Implement 12-factor app compliance with environment variable management, stateless processes, dependency isolation, and proper logging to stdout",
+      "complexityScore": 5,
+      "recommendedSubtasks": 4,
+      "expansionPrompt": "Expand into: 1) Environment variable management system, 2) Stateless process implementation, 3) Dependency isolation configuration, 4) Structured logging to stdout",
+      "reasoning": "Moderate to high complexity requiring systematic changes across the application. Each factor requires specific implementation and validation."
+    },
+    {
+      "taskId": 74,
+      "taskTitle": "Configure DigitalOcean deployment with App Platform setup, managed databases, Redis cache, Spaces for assets, and proper environment configuration",
+      "complexityScore": 6,
+      "recommendedSubtasks": 5,
+      "expansionPrompt": "Divide into: 1) App Platform configuration, 2) Managed PostgreSQL setup, 3) Redis cache deployment, 4) Spaces configuration for assets, 5) Multi-environment setup",
+      "reasoning": "High complexity infrastructure setup requiring multiple DigitalOcean services configuration. Each service needs specific setup and integration."
+    },
+    {
+      "taskId": 75,
+      "taskTitle": "Implement monitoring and observability with DigitalOcean monitoring, Sentry error tracking, custom health check endpoints, and performance metrics collection",
+      "complexityScore": 6,
+      "recommendedSubtasks": 5,
+      "expansionPrompt": "Break down into: 1) DigitalOcean monitoring integration, 2) Sentry setup with source maps, 3) Health check endpoints implementation, 4) Performance metrics collection, 5) Real-time monitoring dashboard",
+      "reasoning": "High complexity requiring multiple monitoring tools integration and custom metrics implementation. Each monitoring aspect needs specific configuration."
+    },
+    {
+      "taskId": 76,
+      "taskTitle": "Create Terraform infrastructure as code for DigitalOcean resources including App Platform, databases, load balancer, and networking configuration",
+      "complexityScore": 7,
+      "recommendedSubtasks": 6,
+      "expansionPrompt": "Expand into: 1) Terraform project structure setup, 2) Networking module (VPC, firewall), 3) Database module (PostgreSQL, Redis), 4) App Platform module, 5) Storage module (Spaces, CDN), 6) CI/CD integration",
+      "reasoning": "High complexity IaC implementation requiring multiple Terraform modules and DigitalOcean resources. Each module needs careful configuration and testing."
+    },
+    {
+      "taskId": 77,
+      "taskTitle": "Create Ordering Guide Pages",
+      "complexityScore": 3,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Implement ordering guide pages as a single task covering the main guide, how-to-order steps, payment methods, shipping information, and ordering FAQ for Phase 1 MVP.",
+      "reasoning": "Low complexity static content creation. These related guide pages share similar structure and can be developed together efficiently."
+    },
+    {
+      "taskId": 78,
+      "taskTitle": "Create How-To Content Pages",
+      "complexityScore": 3,
+      "recommendedSubtasks": 0,
+      "expansionPrompt": "Build educational how-to pages as a single implementation including steel selection guide, certifications explanation, project planning, quality verification, and standards guide.",
+      "reasoning": "Low complexity educational content creation. These pages share similar patterns and are best developed as a cohesive set of resources."
+    },
+    {
+      "taskId": 79,
+      "taskTitle": "Create Test Specifications for Phase 1 Components",
+      "complexityScore": 9,
+      "recommendedSubtasks": 12,
+      "expansionPrompt": "Break down this comprehensive test specification task into subtasks by test type and component group. Create separate subtasks for: 1) Unit test specifications for UI components (header, footer, navigation, hero, product grid), 2) Integration test specifications for page-level components, 3) GraphQL and Apollo Client test specifications, 4) E2E test scenario specifications for critical user journeys, 5) Performance test specifications and benchmarks, 6) Accessibility test specifications and compliance criteria, 7) Mobile-specific test specifications, 8) Error handling and edge case test specifications, 9) SEO and meta tag test specifications, 10) Security test specifications, 11) Test data and mock setup specifications, 12) Test automation and CI/CD integration specifications. Each subtask should include specific test cases, expected outcomes, and acceptance criteria following TDD principles.",
+      "reasoning": "This task has very high complexity (9/10) due to the comprehensive nature of creating test specifications for an entire MVP phase following TDD methodology. It requires deep understanding of multiple testing frameworks (Jest, React Testing Library, Playwright), various test types (unit, integration, E2E, performance, accessibility), and the ability to anticipate edge cases and failure scenarios before implementation. The task spans across all components and pages of the MVP, requiring coordination and consistency. The 12 recommended subtasks allow for proper separation of concerns by test type and component group, making the work more manageable and allowing for parallel development by team members with different expertise areas."
+    }
+  ]
+}

@@ -131,7 +131,14 @@ The project uses a comprehensive environment configuration system with:
 - `npm run build` - Build production bundle
 - `npm run start` - Start production server
 - `npm run lint` - Run ESLint
-- `npm test` - Run tests (to be configured)
+- `npm test` - Run unit tests
+- `npm run test:watch` - Run tests in watch mode
+- `npm run test:coverage` - Run tests with coverage report
+- `npm run test:e2e` - Run Playwright E2E tests
+- `npm run test:visual` - Run visual regression tests
+- `npm run test:visual:update` - Update visual regression baselines
+- `npm run storybook` - Start Storybook development server
+- `npm run build-storybook` - Build Storybook for deployment
 
 ## Key Features Implemented
 
@@ -161,8 +168,10 @@ The project uses a comprehensive environment configuration system with:
 
 1. **Testing Infrastructure** (Task 2)
    - Jest and React Testing Library setup
-   - Playwright for E2E tests
+   - Playwright for E2E and visual regression tests
+   - Storybook for component documentation and testing
    - TDD methodology implementation
+   - Visual regression testing workflow
 
 2. **UI Component Library** (Task 3)
    - shadcn/ui installation and configuration
@@ -192,6 +201,14 @@ The project uses a comprehensive environment configuration system with:
 - TypeScript for all code
 - No hardcoded values
 - Mobile-first responsive design
+
+### Visual Testing Standards
+- All UI components must have Storybook stories
+- Visual regression tests required for user-facing changes
+- Test at three viewport sizes: mobile (375px), tablet (768px), desktop (1920px)
+- Visual baselines stored in `.playwright/screenshots/`
+- Review visual diffs before accepting PRs
+- Update baselines only for intentional design changes
 
 ## Indonesian Market Considerations
 
