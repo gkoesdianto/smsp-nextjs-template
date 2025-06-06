@@ -1,0 +1,50 @@
+# Changelog
+
+All notable changes to the SMS Perkasa B2B E-commerce Platform will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+- Initial Next.js 15.1.0 project setup with App Router
+- Domain-Driven Design (DDD) architecture implementation
+  - Created 8 domain contexts: account, commerce, approval, compliance, logistics, support, content, marketing
+  - Standard DDD structure with entities, value-objects, repositories, and services
+- Comprehensive environment configuration system
+  - DigitalOcean infrastructure configuration (Database, Redis, Spaces, App Platform)
+  - Indonesian payment gateway integration setup (Midtrans)
+  - Indonesian shipping provider configurations (JNE, TIKI, Anteraja)
+  - Indonesian tax compliance setup (DJP e-Faktur)
+  - Authentication configuration (NextAuth.js)
+- TypeScript configuration with strict type checking
+- Application configuration structure
+  - `app.config.ts` - Central configuration management
+  - `constants.ts` - Indonesian B2B specific constants
+  - `env.config.ts` - Zod-validated environment variables
+- Project documentation
+  - Setup documentation (docs/SETUP.md)
+  - Updated CLAUDE.md with project guidelines
+- Development tooling
+  - ESLint configuration
+  - Git flow branching strategy
+
+### Changed
+- Fixed CSS import issue in globals.css (removed unused tw-animate-css)
+- Updated .gitignore to include .env.local
+
+### Technical Details
+- **Framework**: Next.js 15.1.0 with Turbopack
+- **UI**: React 18.3.1 with TailwindCSS
+- **Language**: TypeScript 5.x
+- **Architecture**: Domain-Driven Design (DDD)
+- **Infrastructure**: DigitalOcean (Southeast Asia region)
+
+### Security
+- Environment variables properly separated between client and server
+- Sensitive configuration excluded from version control
+- Type-safe configuration with runtime validation
+
+## [0.1.0] - Initial Release (Planned)
+- Phase 1 MVP: Static product catalog and company information site
