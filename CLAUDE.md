@@ -1,121 +1,145 @@
-# SMS Perkasa B2B E-commerce Platform - Claude Assistant Guide
+# Claude Code Project Context
+
+This document provides project-specific context and instructions for Claude Code.
 
 ## Project Overview
 
-SMS Perkasa is a B2B e-commerce platform for steel and building materials in Indonesia. The platform addresses critical pain points in the Indonesian steel market: complex multi-island logistics, lack of price transparency, and inefficient procurement processes.
-
-## Tech Stack
+This is a Next.js 15 e-commerce storefront project built with:
 
 - **Framework**: Next.js 15.1.0 with App Router
-- **UI Library**: React 18 with shadcn/ui components
+- **UI Library**: React 19 with shadcn/ui components
 - **Styling**: TailwindCSS 3.x + CSS Modules
 - **State Management**: Zustand 4.x
 - **Data Fetching**: Apollo Client 3.x for GraphQL
 - **Language**: TypeScript 5.x
 - **Package Manager**: npm
 - **Testing**: Jest + React Testing Library, Playwright for E2E
+- **Architecture**: Domain-Driven Design (DDD)
+- **Development Approach**: Test-Driven Development (TDD)
 
-## Architecture Overview
-
-### Domain-Driven Design (DDD)
-
-The project follows DDD architecture with these bounded contexts:
-
-- **Account Domain**: User management, authentication, company accounts
-- **Commerce Domain**: Products, orders, quotes, shopping cart
-- **Approval Domain**: Workflows, budgets, multi-user approvals
-- **Compliance Domain**: Tax (e-Faktur), certificates, regulations
-- **Logistics Domain**: Shipping, warehouses, inter-island routing
-- **Support Domain**: Chat (Chatwoot), tickets, customer service
-- **Content Domain**: Blog, careers, company information
-- **Marketing Domain**: Campaigns, leads, landing pages
-
-### Directory Structure
+## Project Structure
 
 ```txt
 src/
-├── domains/          # Domain layer - pure business logic
-├── application/      # Use cases, commands, queries, DTOs
-├── infrastructure/   # External integrations, repositories
-├── presentation/     # UI components, pages, API routes
-└── types/            # Shared TypeScript type definitions
+├── app/                    # Next.js app router pages
+├── application/           # Application services layer
+├── config/               # Configuration files
+├── domains/              # DDD domain layer
+│   ├── account/
+│   ├── approval/
+│   ├── commerce/
+│   ├── compliance/
+│   ├── content/
+│   ├── logistics/
+│   ├── marketing/
+│   └── support/
+├── infrastructure/       # External services, APIs
+├── presentation/        # UI components, hooks
+└── types/              # TypeScript type definitions
 ```
-
-## Development Methodology: Test-Driven Development (TDD)
-
-### TDD Principles
-
-1. **Red-Green-Refactor Cycle**: Write failing tests first, implement code to pass, then refactor
-2. **Test Coverage Goals**: 100% for critical business logic, 80%+ overall
-3. **Test Organization**: Tests mirror source structure in `__tests__` directories
-
-### Testing Requirements
-
-- **Unit Tests**: All domain entities, value objects, business logic
-- **Integration Tests**: API endpoints, database operations, external services
-- **E2E Tests**: Critical user journeys (registration, ordering, checkout)
-- **Performance Tests**: < 3s page load, < 500ms search response
 
 ## Development Commands
 
 ```bash
-npm run dev       # Start development server
-npm run build     # Build production bundle
-npm run start     # Start production server
-npm run lint      # Run ESLint
-npm test          # Run tests
-npm run test:e2e  # Run E2E tests
+# Install dependencies
+npm install
+
+# Run development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Run production build
+npm start
+
+# Run tests
+npm test
+
+# Run tests in watch mode
+npm run test:watch
+
+# Run tests with coverage
+npm run test:coverage
+
+# Run linting
+npm run lint
+
+# Run type checking
+npm run typecheck
 ```
 
-## Key Conventions
+## Test-Driven Development (TDD) Guidelines
 
-### File Naming
+### TDD Workflow
+
+1. **Red**: Write a failing test first
+2. **Green**: Write minimal code to make the test pass
+3. **Refactor**: Improve the code while keeping tests green
+
+### Testing Structure
+
+- Unit tests should be colocated with the code they test
+- Use `.test.ts` or `.spec.ts` suffix for test files
+- Integration tests go in `__tests__` directories
+- E2E tests (if needed) go in `e2e/` directory at root
+
+### Testing Conventions
+
+```typescript
+// Example test structure
+describe('EntityName', () => {
+  describe('methodName', () => {
+    it('should handle specific scenario', () => {
+      // Arrange
+      // Act
+      // Assert
+    });
+  });
+});
+```
+
+### What to Test
+
+- **Domain Layer**: Test all business logic, entities, value objects
+- **Application Layer**: Test service orchestration and use cases
+- **Infrastructure Layer**: Mock external dependencies, test adapters
+- **Presentation Layer**: Test component behavior, not implementation
+
+## Key Technologies
+
+- **Next.js 15**: React framework with App Router
+- **TypeScript**: Type-safe JavaScript
+- **Testing**: Jest + React Testing Library
+- **Tailwind CSS**: Utility-first CSS framework
+- **shadcn/ui**: Re-usable UI components
+- **React 19**: Latest React features
+
+## File Naming
 
 - **Files**: kebab-case (e.g., `product-repository.ts`)
 - **Directories**: kebab-case (e.g., `value-objects/`)
 - **Components**: PascalCase folders (e.g., `ProductGrid/`)
 - **Types**: PascalCase for interfaces and types (e.g., `IProductRepository`, `ProductType`)
 
-### Code Style
+## Code Style Guidelines
 
-- Use functional components with hooks and proper TypeScript types
-- Follow DDD patterns for business logic with strict typing
-- Keep components focused and testable
-- No hardcoded values - use config/constants
-- Define interfaces for all domain entities and DTOs
-- Use type guards for runtime type checking
-- Prefer interfaces over type aliases for object shapes
+1. **Always write tests first** following TDD principles
+2. Use TypeScript for all new files
+3. Follow DDD principles for domain logic
+4. Keep components in the presentation layer
+5. Use absolute imports from `@/` prefix
+6. Follow existing naming conventions
+7. Ensure all code passes linting and type checking
+8. Maintain high test coverage (aim for >80%)
 
-### Git Workflow
+## Important Notes
 
-- Main branch: main
-- Development branch: develop
-- Feature branch: feature/
-- Commit with clear, descriptive messages
-- Always run tests before committing
-
-## Security Considerations
-
-- Input validation at all layers
-- NPWP/KTP validation for Indonesian compliance
-- Secure payment gateway integration
-- No sensitive data in logs
-- Environment variables for configuration
-
-## TypeScript Guidelines
-
-### Type Definition Strategy
-
-- **Domain Layer**: Strict types for all entities, value objects, and aggregates
-- **Application Layer**: DTOs with validation decorators
-- **Infrastructure Layer**: Type-safe repository interfaces
-- **Presentation Layer**: Typed props for all components
-
-## Notes for Development
-
-- Start simple, add complexity gradually
-- Focus on user experience and SEO
-- Mobile-first approach
-- Keep domain logic pure and testable with strong types
-- Use feature flags for progressive rollout
-- Leverage TypeScript for better IDE support and catch errors early
+- This is a clean architecture project following DDD principles
+- Each domain is isolated and should not depend on other domains directly
+- Use application services for orchestrating cross-domain operations
+- Infrastructure layer handles all external dependencies
+- **Never write production code without a failing test first**
+- Tests should be fast, isolated, and deterministic
+- Mock external dependencies in unit tests
+- Use integration tests sparingly for critical paths
