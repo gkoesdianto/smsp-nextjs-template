@@ -28,10 +28,10 @@ describe('formatRupiah', () => {
   });
 
   it('should handle invalid inputs', () => {
-    expect(formatRupiah(null as any)).toBe('Rp 0');
-    expect(formatRupiah(undefined as any)).toBe('Rp 0');
+    expect(formatRupiah(null as unknown as number)).toBe('Rp 0');
+    expect(formatRupiah(undefined as unknown as number)).toBe('Rp 0');
     expect(formatRupiah(NaN)).toBe('Rp 0');
-    expect(formatRupiah('string' as any)).toBe('Rp 0');
+    expect(formatRupiah('string' as unknown as number)).toBe('Rp 0');
   });
 });
 
@@ -49,11 +49,11 @@ describe('parseRupiah', () => {
   });
 
   it('should handle invalid inputs', () => {
-    expect(parseRupiah(null as any)).toBe(0);
-    expect(parseRupiah(undefined as any)).toBe(0);
+    expect(parseRupiah(null as unknown as string)).toBe(0);
+    expect(parseRupiah(undefined as unknown as string)).toBe(0);
     expect(parseRupiah('')).toBe(0);
     expect(parseRupiah('invalid')).toBe(0);
-    expect(parseRupiah(123 as any)).toBe(0);
+    expect(parseRupiah(123 as unknown as string)).toBe(0);
   });
 
   it('should handle decimal values', () => {
@@ -77,8 +77,8 @@ describe('formatRupiahShort', () => {
   });
 
   it('should handle invalid inputs', () => {
-    expect(formatRupiahShort(null as any)).toBe('Rp 0');
-    expect(formatRupiahShort(undefined as any)).toBe('Rp 0');
+    expect(formatRupiahShort(null as unknown as number)).toBe('Rp 0');
+    expect(formatRupiahShort(undefined as unknown as number)).toBe('Rp 0');
     expect(formatRupiahShort(NaN)).toBe('Rp 0');
   });
 });
@@ -94,7 +94,7 @@ describe('isValidCurrencyAmount', () => {
 
   it('should reject invalid currency amounts', () => {
     expect(isValidCurrencyAmount('')).toBe(false);
-    expect(isValidCurrencyAmount(null as any)).toBe(false);
+    expect(isValidCurrencyAmount(null as unknown as string)).toBe(false);
     expect(isValidCurrencyAmount('abc')).toBe(false);
     expect(isValidCurrencyAmount('Rp abc')).toBe(false);
     expect(isValidCurrencyAmount('1.000.000.000.000')).toBe(false);
