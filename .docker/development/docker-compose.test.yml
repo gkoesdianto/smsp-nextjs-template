@@ -4,11 +4,11 @@ version: '3.8'
 services:
   app-test:
     build:
-      context: .
+      context: ../..
       dockerfile: .docker/development/Dockerfile
     command: npm run test
     volumes:
-      - .:/app
+      - ../..:/app
       - /app/node_modules
     environment:
       - NODE_ENV=test
@@ -27,11 +27,11 @@ services:
 
   e2e-test:
     build:
-      context: .
+      context: ../..
       dockerfile: .docker/development/Dockerfile
     command: npm run test:e2e
     volumes:
-      - .:/app
+      - ../..:/app
       - /app/node_modules
     environment:
       - NODE_ENV=test
@@ -42,13 +42,13 @@ services:
 
   visual-test:
     build:
-      context: .
+      context: ../..
       dockerfile: .docker/development/Dockerfile
     command: npm run test:visual
     volumes:
-      - .:/app
+      - ../..:/app
       - /app/node_modules
-      - ./.playwright:/app/.playwright
+      - ../../.playwright:/app/.playwright
     environment:
       - NODE_ENV=test
       - BASE_URL=http://app-test:3000
