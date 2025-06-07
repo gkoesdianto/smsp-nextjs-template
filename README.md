@@ -1,6 +1,6 @@
-# SMS Perkasa B2B E-commerce Platform
+# SMS Perkasa B2B E-commerce Platform v2.2
 
-A modern B2B e-commerce platform for steel and building materials in Indonesia, built with Next.js 15 and following Domain-Driven Design principles.
+A production-ready B2B e-commerce platform for steel and building materials in Indonesia, built with Next.js 15, TypeScript, and following Domain-Driven Design principles with Test-Driven Development practices.
 
 ## Overview
 
@@ -15,22 +15,42 @@ SMS Perkasa addresses critical pain points in the Indonesian steel market:
 
 - **Framework**: Next.js 15.1.0 with App Router
 - **UI**: React 18 + shadcn/ui + TailwindCSS
-- **Architecture**: Domain-Driven Design (DDD)
+- **Architecture**: Domain-Driven Design (DDD) + Clean Architecture
 - **Infrastructure**: DigitalOcean (Southeast Asia)
-- **Language**: TypeScript 5.x
+- **Language**: TypeScript 5.x (no JavaScript allowed)
 - **Testing**: Jest + React Testing Library + Playwright (TDD)
-- **Visual Testing**: Playwright visual regression + Storybook
+- **Visual Testing**: Playwright visual regression + Storybook 8.x
+- **Production Features**: Health checks, rate limiting, caching, migrations
+- **Performance**: Benchmarking with baseline tracking
 
 ## Project Structure
 
 ```txt
 src/
 ├── domains/          # Domain layer - pure business logic
+│   ├── account/     # Account management domain
+│   ├── commerce/    # Product, catalog, pricing
+│   ├── logistics/   # Shipping and inventory
+│   └── shared/      # Shared kernel
 ├── application/      # Use cases, commands, queries, DTOs
 ├── infrastructure/   # External integrations, repositories
+│   ├── cache/       # Caching infrastructure (Redis, CDN)
+│   ├── rate-limiting/ # API rate limiting
+│   ├── search/      # Elasticsearch integration
+│   └── repositories/ # Data access layer
 ├── presentation/     # UI components, pages, API routes
+│   ├── components/  # React components
+│   │   ├── features/ # Feature-specific components
+│   │   ├── shared/  # Shared components
+│   │   └── ui/      # Base UI components (shadcn)
+│   ├── layouts/     # Layout components (v2.2)
+│   └── pages/       # Page-level compositions (v2.2)
+├── health/          # Health check endpoints
 ├── types/           # Shared TypeScript type definitions
 └── config/          # Application configuration
+    ├── constants/   # Business constants
+    ├── environment/ # Environment configs with Zod
+    └── features/    # Feature flags by domain
 ```
 
 ## Getting Started
@@ -85,6 +105,14 @@ src/
 - `npm run test:visual:update` - Update visual regression baselines
 - `npm run storybook` - Start Storybook dev server
 - `npm run build-storybook` - Build Storybook for deployment
+- `npm run migration:create -- [name]` - Create new database migration
+- `npm run migration:up` - Run pending migrations
+- `npm run migration:down` - Rollback last migration
+- `npm run migration:status` - Check migration status
+- `npm run benchmark` - Run all performance benchmarks
+- `npm run benchmark -- [suite]` - Run specific benchmark suite
+- `npm run benchmark:compare` - Compare with baseline
+- `npm run benchmark:update-baseline` - Update baseline after improvements
 
 ## Documentation
 
@@ -172,19 +200,63 @@ Enable features independently via environment variables:
 
 ```bash
 # Enable payment gateway in staging
-FEATURE_OVERRIDES='{"FF_PAYMENT_GATEWAY":true}' npm run dev
+FEATURE_OVERRIDES='{"paymentGateway":true}' npm run dev
 ```
 
 Features are organized by domain in `config/features/`:
 
-- `commerce.js` - Product, cart, checkout features
-- `accounts.js` - Authentication and user management
-- `content.js` - CMS and blog features
-- `marketing.js` - Campaign and lead management
-- `support.js` - Chat and ticket features
-- `compliance.js` - Tax and regulatory features
-- `logistics.js` - Shipping and inventory features
-- `analytics.js` - Tracking and reporting features
+- `commerce.ts` - Product, cart, checkout features
+- `accounts.ts` - Authentication and user management
+- `content.ts` - CMS and blog features
+- `marketing.ts` - Campaign and lead management
+- `support.ts` - Chat and ticket features
+- `compliance.ts` - Tax and regulatory features
+- `logistics.ts` - Shipping and inventory features
+- `analytics.ts` - Tracking and reporting features
+
+## v2.2 Production Infrastructure
+
+### Health Monitoring
+
+- Comprehensive health checks at `/health` endpoints
+- Readiness and liveness probes for Kubernetes
+- Individual service health checks (database, Redis, external APIs)
+- Latency tracking and automated alerts
+
+### Rate Limiting
+
+- Token bucket and sliding window algorithms
+- Configurable per-endpoint limits
+- Protection against API abuse
+- Separate limits for auth and general endpoints
+
+### Caching Infrastructure
+
+- Multi-provider support (Redis, Memory, CDN)
+- Cache-aside and write-through strategies
+- Automatic cache invalidation
+- TTL management per resource type
+
+### Database Migrations
+
+- Version-controlled schema changes
+- Up/down migration support
+- Migration status tracking
+- Automatic rollback on failure
+
+### Performance Benchmarking
+
+- Baseline performance tracking
+- API endpoint benchmarks
+- Database query performance tests
+- Automated regression detection
+
+### Visual Testing
+
+- Playwright visual regression testing
+- Storybook component documentation
+- Multiple viewport testing
+- Baseline management workflow
 
 ## Indonesian Market Features
 

@@ -1,6 +1,8 @@
-# Visual Testing Guide
+# Visual Testing Guide - SMS Perkasa B2B Platform v2.2
 
-This guide covers visual testing strategies for the SMS Perkasa B2B Platform using Storybook and Playwright.
+This guide covers comprehensive visual testing strategies for the SMS Perkasa B2B Platform v2.2 using Storybook and Playwright, following TypeScript-first development and standardized testing conventions.
+
+**Last Updated**: January 2025 (v2.2 - Enhanced with TypeScript examples and production-ready standards)
 
 ## Overview
 
@@ -16,9 +18,10 @@ Visual testing ensures UI consistency across changes by comparing screenshots of
 Every component should have a corresponding story file that documents its various states:
 
 ```typescript
-// Button.stories.tsx
+// src/presentation/components/ui/Button/Button.stories.tsx
 import type { Meta, StoryObj } from '@storybook/react';
 import { Button } from './Button';
+import { ButtonProps } from './types';
 
 const meta: Meta<typeof Button> = {
   title: 'Components/Button',
@@ -86,39 +89,46 @@ export const Disabled: Story = {
 };
 ```
 
-### Story Categories
+### Story Categories (v2.2)
 
 Organize stories by their function in the application:
 
-```
-Components/
-├── Button         # Basic UI elements
+```txt
+Components/           # Base UI components (shadcn/ui)
+├── Button         
 ├── Card
 ├── Input
 └── Modal
 
-Features/
-├── ProductCard    # Feature-specific components
-├── CartSummary
-├── CheckoutForm
-└── AccountMenu
+Features/            # Feature-specific components by domain
+├── Commerce/
+│   ├── ProductCard
+│   ├── CartSummary
+│   └── CheckoutForm
+├── Account/
+│   ├── LoginForm
+│   └── AccountMenu
+└── Support/
+    └── ChatWidget
 
-Layouts/
-├── Header         # Layout components
-├── Footer
-├── Sidebar
-└── PageLayout
+Layouts/             # Layout components (v2.2)
+├── MainLayout
+├── AuthLayout
+├── AdminLayout
+└── CheckoutLayout
 
-Pages/
-├── Homepage       # Full page compositions
-├── ProductListing
-├── ProductDetail
-└── Checkout
+Pages/               # Page-level compositions (v2.2)
+├── Commerce/
+│   ├── ProductListingPage
+│   └── ProductDetailPage
+└── Account/
+    └── ProfilePage
 ```
 
 ### Best Practices for Stories
 
 1. **Document All States**
+
    ```typescript
    export const AllStates: Story = {
      render: () => (
@@ -133,6 +143,7 @@ Pages/
    ```
 
 2. **Include Interaction States**
+
    ```typescript
    export const Hover: Story = {
      parameters: {
@@ -148,6 +159,7 @@ Pages/
    ```
 
 3. **Add Controls for Dynamic Props**
+
    ```typescript
    export const Playground: Story = {
      args: {
@@ -166,7 +178,7 @@ Pages/
 Visual regression tests capture screenshots and compare them against baselines:
 
 ```typescript
-// homepage.visual.spec.ts
+// e2e/visual/homepage.spec.ts
 import { test, expect } from '@playwright/test';
 
 test.describe('Homepage Visual Regression', () => {
@@ -204,7 +216,9 @@ test.describe('Homepage Visual Regression', () => {
 Test all breakpoints to ensure responsive design works correctly:
 
 ```typescript
-// responsive.visual.spec.ts
+// e2e/visual/responsive.spec.ts
+import { test, expect } from '@playwright/test';
+
 const viewports = [
   { name: 'desktop-xl', width: 1920, height: 1080 },
   { name: 'desktop', width: 1440, height: 900 },
@@ -231,7 +245,9 @@ viewports.forEach(({ name, width, height }) => {
 Capture screenshots of interactive elements in different states:
 
 ```typescript
-// interactive.visual.spec.ts
+// e2e/visual/interactive.spec.ts
+import { test, expect } from '@playwright/test';
+
 test('dropdown menu states', async ({ page }) => {
   await page.goto('/');
   
@@ -268,11 +284,11 @@ npm run test:visual:update
 npm run test:visual:update -- --grep "homepage"
 ```
 
-#### Baseline Storage
+#### Baseline Storage (v2.2)
 
-Baselines are stored in `.playwright/screenshots/`:
+Baselines are stored in `.playwright/screenshots/` organized by viewport:
 
-```
+```txt
 .playwright/
 └── screenshots/
     ├── desktop/
@@ -319,14 +335,20 @@ export default defineConfig({
 ```bash
 # Start Storybook during development
 npm run storybook
+```
 
-# Create story alongside component
+```txt
+# Create story alongside component (v2.2 structure)
 src/
-├── components/
-│   └── ProductCard/
-│       ├── ProductCard.tsx
-│       ├── ProductCard.test.tsx
-│       └── ProductCard.stories.tsx
+├── presentation/
+│   └── components/
+│       └── features/
+│           └── commerce/
+│               └── ProductCard/
+│                   ├── ProductCard.tsx
+│                   ├── ProductCard.spec.tsx
+│                   ├── ProductCard.stories.tsx
+│                   └── index.ts
 ```
 
 ### 2. Visual Review Process
@@ -422,7 +444,7 @@ await page.route('**/api/featured-products', async route => {
 
 When tests fail, Playwright generates diff images:
 
-```
+```txt
 test-results/
 ├── homepage-visual-spec-desktop-view/
 │   ├── homepage-desktop-actual.png
@@ -463,15 +485,17 @@ test-results/
 
 ## Tools and Resources
 
-### Storybook Addons
+### Storybook Addons (v2.2)
 
 ```json
 {
   "devDependencies": {
-    "@storybook/addon-a11y": "^7.x",
-    "@storybook/addon-viewport": "^7.x",
-    "@storybook/addon-docs": "^7.x",
-    "@storybook/addon-controls": "^7.x"
+    "@storybook/addon-a11y": "^8.x",
+    "@storybook/addon-viewport": "^8.x",
+    "@storybook/addon-docs": "^8.x",
+    "@storybook/addon-controls": "^8.x",
+    "@storybook/addon-actions": "^8.x",
+    "@storybook/addon-links": "^8.x"
   }
 }
 ```
@@ -518,6 +542,59 @@ npm run test:visual -- --ui    # Run with UI mode
 
 # Specific viewport testing
 npm run test:visual -- --project="Mobile Safari"
+```
+
+## Production Infrastructure Visual Testing
+
+### Testing Health Check UI
+
+```typescript
+// e2e/visual/health-dashboard.spec.ts
+import { test, expect } from '@playwright/test';
+
+test.describe('Health Dashboard Visual Tests', () => {
+  test('health status indicators', async ({ page }) => {
+    await page.goto('/health/dashboard');
+    
+    // Test healthy state
+    await expect(page.locator('.health-status')).toHaveScreenshot(
+      'health-status-healthy.png'
+    );
+    
+    // Mock unhealthy state
+    await page.route('**/health', async route => {
+      await route.fulfill({
+        status: 503,
+        json: { status: 'unhealthy', services: { database: 'down' } }
+      });
+    });
+    
+    await page.reload();
+    await expect(page.locator('.health-status')).toHaveScreenshot(
+      'health-status-unhealthy.png'
+    );
+  });
+});
+```
+
+### Testing Rate Limit UI
+
+```typescript
+// e2e/visual/rate-limit.spec.ts
+import { test, expect } from '@playwright/test';
+
+test.describe('Rate Limit Visual Tests', () => {
+  test('rate limit warning', async ({ page }) => {
+    // Trigger rate limit
+    for (let i = 0; i < 11; i++) {
+      await page.goto('/api/products');
+    }
+    
+    await expect(page.locator('.rate-limit-warning')).toHaveScreenshot(
+      'rate-limit-warning.png'
+    );
+  });
+});
 ```
 
 ## Future Enhancements

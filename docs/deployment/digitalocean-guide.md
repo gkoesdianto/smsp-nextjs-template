@@ -1,6 +1,8 @@
-# DigitalOcean Deployment Guide
+# DigitalOcean Deployment Guide - SMS Perkasa B2B Platform v2.2
 
-This guide covers deploying the SMS Perkasa B2B Platform to DigitalOcean App Platform.
+This guide covers deploying the SMS Perkasa B2B Platform v2.2 to DigitalOcean App Platform with production-ready infrastructure including health checks, rate limiting, caching, and database migrations.
+
+**Last Updated**: January 2025 (v2.2 - Enhanced with TypeScript and production infrastructure)
 
 ## Prerequisites
 
@@ -41,7 +43,7 @@ services:
     instance_size_slug: professional-xs
     instance_count: 2
     http_port: 3000
-    
+
     # Health check
     health_check:
       http_path: /api/health
@@ -82,8 +84,8 @@ DO_SPACES_BUCKET=smsp-assets
 GA_MEASUREMENT_ID=G-XXXXXXXXXX
 SENTRY_DSN=https://xxx@sentry.io/xxx
 
-# Feature Flags (Phase-based)
-FEATURE_OVERRIDES='{"FF_PAYMENT_GATEWAY":true,"FF_B2B_ACCOUNTS":false}'
+# Feature Flags (Domain-based v2.2)
+FEATURE_OVERRIDES='{"paymentGateway":true,"bulkOrdering":false}'
 ```
 
 ### 3. Database Configuration
@@ -91,6 +93,7 @@ FEATURE_OVERRIDES='{"FF_PAYMENT_GATEWAY":true,"FF_B2B_ACCOUNTS":false}'
 #### Managed Database
 
 1. Create managed PostgreSQL database:
+
    ```bash
    doctl databases create smsp-db \
      --engine pg \
@@ -100,6 +103,7 @@ FEATURE_OVERRIDES='{"FF_PAYMENT_GATEWAY":true,"FF_B2B_ACCOUNTS":false}'
    ```
 
 2. Configure connection pooling:
+
    ```yaml
    databases:
      - name: smsp-db
@@ -113,10 +117,17 @@ FEATURE_OVERRIDES='{"FF_PAYMENT_GATEWAY":true,"FF_B2B_ACCOUNTS":false}'
          size: 20
    ```
 
-3. Set up database migrations:
+3. Set up database migrations (v2.2):
+
    ```bash
    # In your build command
-   npm run build && npm run db:migrate
+   npm run build && npm run migration:up
+
+   # Migration commands available:
+   npm run migration:create -- [name]  # Create new migration
+   npm run migration:up               # Run pending migrations
+   npm run migration:down             # Rollback last migration
+   npm run migration:status           # Check migration status
    ```
 
 ### 4. Static Assets with Spaces CDN
@@ -124,11 +135,13 @@ FEATURE_OVERRIDES='{"FF_PAYMENT_GATEWAY":true,"FF_B2B_ACCOUNTS":false}'
 #### Configure Spaces
 
 1. Create a Space for static assets:
+
    ```bash
    doctl spaces create smsp-assets --region sgp1
    ```
 
 2. Configure CORS:
+
    ```json
    {
      "CORSRules": [{
@@ -141,6 +154,7 @@ FEATURE_OVERRIDES='{"FF_PAYMENT_GATEWAY":true,"FF_B2B_ACCOUNTS":false}'
    ```
 
 3. Set up CDN:
+
    ```bash
    doctl spaces cdn create smsp-assets \
      --domain cdn.smsperkasa.co.id
@@ -148,25 +162,33 @@ FEATURE_OVERRIDES='{"FF_PAYMENT_GATEWAY":true,"FF_B2B_ACCOUNTS":false}'
 
 #### Next.js Configuration
 
-```javascript
-// next.config.js
-module.exports = {
+```typescript
+// next.config.ts
+import type { NextConfig } from 'next';
+
+const nextConfig: NextConfig = {
   images: {
     domains: ['smsp-assets.sgp1.digitaloceanspaces.com'],
     loader: 'custom',
     loaderFile: './lib/image-loader.js',
   },
-  
-  assetPrefix: process.env.NODE_ENV === 'production' 
-    ? 'https://cdn.smsperkasa.co.id' 
+
+  assetPrefix: process.env.NODE_ENV === 'production'
+    ? 'https://cdn.smsperkasa.co.id'
     : '',
 };
 
-// lib/image-loader.js
-export default function imageLoader({ src, width, quality }) {
+// src/lib/image-loader.ts
+interface ImageLoaderProps {
+  src: string;
+  width: number;
+  quality?: number;
+}
+
+export default function imageLoader({ src, width, quality }: ImageLoaderProps): string {
   const params = [`w=${width}`];
   if (quality) params.push(`q=${quality}`);
-  
+
   return `https://smsp-assets.sgp1.digitaloceanspaces.com/${src}?${params.join('&')}`;
 }
 ```
@@ -199,12 +221,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
-      
+
       - name: Install doctl
         uses: digitalocean/action-doctl@v2
         with:
           token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
-      
+
       - name: Deploy app
         run: |
           doctl apps update ${{ secrets.APP_ID }} \
@@ -228,7 +250,7 @@ services:
       - key: NODE_ENV
         value: "staging"
       - key: FEATURE_OVERRIDES
-        value: '{"FF_EXPERIMENTAL":true}'
+        value: '{"experimental":true}'
 ```
 
 ## Monitoring and Logging
@@ -236,6 +258,7 @@ services:
 ### 1. App Platform Monitoring
 
 Built-in metrics available in dashboard:
+
 - CPU usage
 - Memory usage
 - Response time
@@ -245,7 +268,7 @@ Built-in metrics available in dashboard:
 ### 2. Custom Monitoring
 
 ```javascript
-// lib/monitoring.js
+// src/lib/monitoring.ts
 import * as Sentry from '@sentry/nextjs';
 
 export function initMonitoring() {
@@ -254,7 +277,7 @@ export function initMonitoring() {
       dsn: process.env.SENTRY_DSN,
       environment: process.env.NODE_ENV,
       tracesSampleRate: 0.1,
-      
+
       beforeSend(event) {
         // Filter sensitive data
         if (event.request?.cookies) {
@@ -266,13 +289,33 @@ export function initMonitoring() {
   }
 }
 
-// Health check endpoint
-// pages/api/health.js
-export default function handler(req, res) {
-  res.status(200).json({
-    status: 'healthy',
+// Health check endpoint (v2.2)
+// src/app/api/health/route.ts
+import { NextRequest, NextResponse } from 'next/server';
+import { DatabaseHealthCheck } from '@/health/checks/database-check';
+import { RedisHealthCheck } from '@/health/checks/redis-check';
+
+export async function GET(request: NextRequest) {
+  const dbCheck = new DatabaseHealthCheck();
+  const redisCheck = new RedisHealthCheck();
+
+  const [dbResult, redisResult] = await Promise.all([
+    dbCheck.execute(),
+    redisCheck.execute()
+  ]);
+
+  const isHealthy = dbResult.status === 'healthy' && redisResult.status === 'healthy';
+
+  return NextResponse.json({
+    status: isHealthy ? 'healthy' : 'unhealthy',
     timestamp: new Date().toISOString(),
     version: process.env.APP_VERSION || 'unknown',
+    services: {
+      database: dbResult.status,
+      redis: redisResult.status
+    }
+  }, {
+    status: isHealthy ? 200 : 503
   });
 }
 ```
@@ -312,13 +355,13 @@ export function logEvent(event, metadata = {}) {
 // Configure caching headers
 export async function getServerSideProps() {
   const res = context.res;
-  
+
   // Cache for 1 hour, revalidate in background
   res.setHeader(
     'Cache-Control',
     'public, s-maxage=3600, stale-while-revalidate=86400'
   );
-  
+
   return { props: {} };
 }
 ```
@@ -431,10 +474,10 @@ rules:
     value: 100
     period: minute
     action: throttle
-    
+
   - type: geo_block
     countries: []  # Add countries to block if needed
-    
+
   - type: ip_whitelist
     ips:
       - "office.ip.address/32"  # Office IP
@@ -450,7 +493,7 @@ services:
   - name: web
     instance_size_slug: professional-xs
     instance_count: 2
-    
+
     # Auto-scaling configuration
     autoscaling:
       min_instance_count: 2
@@ -503,7 +546,7 @@ backups:
   - type: database
     schedule: "0 2 * * *"  # 2 AM daily
     retention: 30  # days
-    
+
   - type: spaces
     schedule: "0 3 * * 0"  # Weekly
     retention: 90  # days
@@ -536,7 +579,7 @@ backups:
 // Track resource usage
 async function checkResourceUsage() {
   const metrics = await doctl.apps.getMetrics(APP_ID);
-  
+
   if (metrics.cpu.average < 30 && metrics.memory.average < 40) {
     console.log('Consider downsizing instances');
   }
@@ -566,10 +609,11 @@ async function checkResourceUsage() {
 ### Common Issues
 
 1. **Build Failures**
+
    ```bash
    # Check build logs
    doctl apps logs $APP_ID --type=build
-   
+
    # Common fixes:
    - Verify NODE_VERSION in package.json
    - Check for missing dependencies
@@ -577,10 +621,11 @@ async function checkResourceUsage() {
    ```
 
 2. **Database Connection Issues**
+
    ```bash
    # Test connection
    doctl databases connection $DB_ID
-   
+
    # Common fixes:
    - Verify DATABASE_URL format
    - Check SSL mode settings
@@ -588,10 +633,11 @@ async function checkResourceUsage() {
    ```
 
 3. **Performance Issues**
+
    ```bash
    # Check metrics
    doctl apps metrics $APP_ID
-   
+
    # Common fixes:
    - Scale up instances
    - Implement caching
@@ -628,10 +674,58 @@ async function checkResourceUsage() {
 ### Monitoring Dashboard
 
 Create custom dashboard for key metrics:
+
 - Response time (p50, p95, p99)
 - Error rate by endpoint
 - Database query performance
 - Cache hit ratio
 - Cost per transaction
 
-This deployment guide ensures a robust, scalable, and cost-effective deployment of the SMS Perkasa platform on DigitalOcean.
+## v2.2 Production Infrastructure
+
+### Rate Limiting Configuration
+
+```typescript
+// src/infrastructure/rate-limiting/middleware/api-rate-limiter.ts
+import { RateLimitManager } from '../rate-limit-manager';
+import { TokenBucket } from '../strategies/token-bucket';
+
+export const apiRateLimiter = new RateLimitManager({
+  strategy: new TokenBucket({
+    capacity: 100,
+    refillRate: 10 // 10 requests per second
+  }),
+  keyGenerator: (req) => req.ip || 'anonymous'
+});
+```
+
+### Cache Configuration
+
+```typescript
+// src/infrastructure/cache/cache-manager.ts
+import { RedisCache } from './providers/redis/redis-cache';
+import { CacheManager } from './cache-manager';
+
+export const cacheManager = new CacheManager({
+  provider: new RedisCache({
+    url: process.env.REDIS_URL,
+    ttl: 3600 // 1 hour default
+  }),
+  namespace: 'smsp'
+});
+```
+
+### Performance Monitoring
+
+```bash
+# Run performance benchmarks
+npm run benchmark
+
+# Compare with baseline
+npm run benchmark:compare
+
+# Monitor specific endpoints
+npm run benchmark -- api/product-search
+```
+
+This deployment guide ensures a robust, scalable, and cost-effective deployment of the SMS Perkasa platform v2.2 on DigitalOcean with production-ready infrastructure.

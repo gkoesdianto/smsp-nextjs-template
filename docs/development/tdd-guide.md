@@ -1,8 +1,8 @@
 # Test-Driven Development (TDD) Guide
 
-This guide provides practical guidance for implementing Test-Driven Development in the SMS Perkasa B2B Platform.
+This guide provides practical guidance for implementing Test-Driven Development in the SMS Perkasa B2B Platform v2.2.
 
-**Last Updated**: January 2025 (v2.1 - Updated for new test naming conventions and infrastructure)
+**Last Updated**: January 2025 (v2.2 - Updated for TypeScript, enhanced testing infrastructure, and visual regression testing)
 
 ## What is TDD?
 
@@ -22,10 +22,13 @@ Test-Driven Development is a software development approach where tests are writt
 
 ## Test Naming Conventions
 
-- **Unit Tests**: Use `.spec.js` suffix, colocated with source files
-- **Performance Tests**: Use `.bench.js` suffix for benchmark tests
-- **Visual Tests**: Use `.spec.js` suffix in the `e2e/visual/` directory
-- **Integration Tests**: Use `.spec.js` suffix in `__tests__/` directories
+- **Unit Tests**: Use `.spec.ts` or `.spec.tsx` suffix, colocated with source files
+- **Performance Tests**: Use `.bench.ts` suffix for benchmark tests
+- **Visual Tests**: Use `.spec.ts` suffix in the `e2e/visual/` directory
+- **Integration Tests**: Use `.spec.ts` suffix in `__tests__/` directories
+- **Story Files**: Use `.stories.tsx` suffix for Storybook stories
+
+**Important**: All test files must use TypeScript. No JavaScript files are allowed in the codebase.
 
 ## TDD Workflow Example
 
@@ -33,18 +36,21 @@ Let's implement a product pricing calculator using TDD:
 
 ### Step 1: Red - Write a Failing Test
 
-```javascript
-// product-pricing-calculator.spec.js
-const { ProductPricingCalculator } = require('./product-pricing-calculator');
+```typescript
+// src/domains/commerce/services/product-pricing-calculator.spec.ts
+import { ProductPricingCalculator } from './product-pricing-calculator';
+import { PricingParams, PricingResult } from '../types';
 
 describe('ProductPricingCalculator', () => {
   it('should calculate price for retail quantity', () => {
     const calculator = new ProductPricingCalculator();
-    const result = calculator.calculate({
+    const params: PricingParams = {
       basePrice: 100000,
       quantity: 500, // 500 kg
       customerType: 'retail'
-    });
+    };
+    
+    const result: PricingResult = calculator.calculate(params);
 
     expect(result.unitPrice).toBe(100000);
     expect(result.totalPrice).toBe(50000000);
@@ -53,7 +59,7 @@ describe('ProductPricingCalculator', () => {
 });
 ```
 
-Run the test: `npm test product-pricing-calculator.spec.js`
+Run the test: `npm test product-pricing-calculator.spec.ts`
 
 The test fails because `ProductPricingCalculator` doesn't exist yet.
 
@@ -61,10 +67,12 @@ The test fails because `ProductPricingCalculator` doesn't exist yet.
 
 Write the minimal code to make the test pass:
 
-```javascript
-// product-pricing-calculator.js
-class ProductPricingCalculator {
-  calculate(params) {
+```typescript
+// src/domains/commerce/services/product-pricing-calculator.ts
+import { PricingParams, PricingResult } from '../types';
+
+export class ProductPricingCalculator {
+  calculate(params: PricingParams): PricingResult {
     return {
       unitPrice: params.basePrice,
       totalPrice: params.basePrice * params.quantity,
@@ -73,7 +81,19 @@ class ProductPricingCalculator {
   }
 }
 
-module.exports = { ProductPricingCalculator };
+// src/domains/commerce/types/index.ts
+export interface PricingParams {
+  basePrice: number;
+  quantity: number;
+  customerType: 'retail' | 'wholesale' | 'distributor';
+}
+
+export interface PricingResult {
+  unitPrice: number;
+  totalPrice: number;
+  discount: number;
+  tierName?: string;
+}
 ```
 
 Run the test again - it should pass!
@@ -82,14 +102,16 @@ Run the test again - it should pass!
 
 Now add tests for wholesale pricing:
 
-```javascript
+```typescript
 it('should apply 5% discount for wholesale quantity', () => {
   const calculator = new ProductPricingCalculator();
-  const result = calculator.calculate({
+  const params: PricingParams = {
     basePrice: 100000,
     quantity: 5000, // 5 tons
     customerType: 'wholesale'
-  });
+  };
+  
+  const result = calculator.calculate(params);
 
   expect(result.unitPrice).toBe(95000); // 5% discount
   expect(result.totalPrice).toBe(475000000);
@@ -99,14 +121,12 @@ it('should apply 5% discount for wholesale quantity', () => {
 
 ### Step 4: Implement Wholesale Logic
 
-```javascript
-class ProductPricingCalculator {
-  constructor() {
-    this.WHOLESALE_THRESHOLD = 5000;
-    this.WHOLESALE_DISCOUNT = 0.05;
-  }
+```typescript
+export class ProductPricingCalculator {
+  private readonly WHOLESALE_THRESHOLD = 5000;
+  private readonly WHOLESALE_DISCOUNT = 0.05;
 
-  calculate(params) {
+  calculate(params: PricingParams): PricingResult {
     let discount = 0;
     let unitPrice = params.basePrice;
 
@@ -122,25 +142,27 @@ class ProductPricingCalculator {
     };
   }
 }
-
-module.exports = { ProductPricingCalculator };
 ```
 
 ### Step 5: Refactor
 
 Now that tests are passing, refactor for better code:
 
-```javascript
-class ProductPricingCalculator {
-  constructor() {
-    this.pricingTiers = [
-      { threshold: 20000, discount: 0.10, name: 'bulk' },
-      { threshold: 5000, discount: 0.05, name: 'wholesale' },
-      { threshold: 0, discount: 0, name: 'retail' }
-    ];
-  }
+```typescript
+interface PricingTier {
+  threshold: number;
+  discount: number;
+  name: string;
+}
 
-  calculate(params) {
+export class ProductPricingCalculator {
+  private readonly pricingTiers: PricingTier[] = [
+    { threshold: 20000, discount: 0.10, name: 'bulk' },
+    { threshold: 5000, discount: 0.05, name: 'wholesale' },
+    { threshold: 0, discount: 0, name: 'retail' }
+  ];
+
+  calculate(params: PricingParams): PricingResult {
     const tier = this.getPricingTier(params.quantity);
     const unitPrice = this.applyDiscount(params.basePrice, tier.discount);
 
@@ -152,16 +174,14 @@ class ProductPricingCalculator {
     };
   }
 
-  getPricingTier(quantity) {
-    return this.pricingTiers.find(tier => quantity >= tier.threshold);
+  private getPricingTier(quantity: number): PricingTier {
+    return this.pricingTiers.find(tier => quantity >= tier.threshold)!;
   }
 
-  applyDiscount(basePrice, discount) {
+  private applyDiscount(basePrice: number, discount: number): number {
     return basePrice * (1 - discount);
   }
 }
-
-module.exports = { ProductPricingCalculator };
 ```
 
 ## TDD Best Practices
@@ -172,7 +192,7 @@ Begin with the simplest test case and gradually add complexity.
 
 ### 2. One Assertion Per Test
 
-```javascript
+```typescript
 // ❌ Bad - Multiple assertions testing different things
 it('should validate and format price', () => {
   expect(validatePrice(-100)).toBe(false);
@@ -191,24 +211,28 @@ it('should format price with currency symbol', () => {
 
 ### 3. Test Behavior, Not Implementation
 
-```javascript
+```typescript
 // ❌ Bad - Testing implementation details
 it('should call calculateDiscount method', () => {
   const spy = jest.spyOn(calculator, 'calculateDiscount');
-  calculator.calculate({ basePrice: 100000, quantity: 5000 });
+  calculator.calculate({ basePrice: 100000, quantity: 5000, customerType: 'wholesale' });
   expect(spy).toHaveBeenCalled();
 });
 
 // ✅ Good - Testing behavior
 it('should apply discount for bulk orders', () => {
-  const result = calculator.calculate({ basePrice: 100000, quantity: 5000 });
+  const result = calculator.calculate({ 
+    basePrice: 100000, 
+    quantity: 5000, 
+    customerType: 'wholesale' 
+  });
   expect(result.discount).toBeGreaterThan(0);
 });
 ```
 
 ### 4. Use Descriptive Test Names
 
-```javascript
+```typescript
 // ❌ Bad
 it('should work', () => {});
 it('test case 1', () => {});
@@ -220,11 +244,11 @@ it('should throw error when quantity is negative', () => {});
 
 ### 5. Follow AAA Pattern
 
-```javascript
+```typescript
 it('should calculate bulk pricing for large orders', () => {
   // Arrange
   const calculator = new ProductPricingCalculator();
-  const bulkOrder = {
+  const bulkOrder: PricingParams = {
     basePrice: 85000,
     quantity: 25000,
     customerType: 'distributor'
@@ -243,17 +267,21 @@ it('should calculate bulk pricing for large orders', () => {
 
 ### Step 1: Test First
 
-```javascript
-// ProductCard.spec.js
+```typescript
+// src/presentation/components/features/commerce/ProductCard/ProductCard.spec.tsx
 import { render, screen } from '@testing-library/react';
 import { ProductCard } from './ProductCard';
+import { Product } from '@/domains/commerce/entities/product';
 
 describe('ProductCard', () => {
   it('should display product name and price', () => {
-    const product = {
+    const product: Product = {
+      id: 'PROD-001',
       name: 'Besi Beton 10mm',
       price: 85000,
-      unit: 'batang'
+      unit: 'batang',
+      sku: 'BB-10MM',
+      category: 'steel-bars'
     };
 
     render(<ProductCard product={product} />);
@@ -267,14 +295,21 @@ describe('ProductCard', () => {
 
 ### Step 2: Implement Component
 
-```javascript
-// ProductCard.js
-export function ProductCard({ product }) {
+```typescript
+// src/presentation/components/features/commerce/ProductCard/ProductCard.tsx
+import { Product } from '@/domains/commerce/entities/product';
+import { formatCurrency } from '@/domains/shared/utils/indonesia';
+
+interface ProductCardProps {
+  product: Product;
+}
+
+export function ProductCard({ product }: ProductCardProps) {
   return (
     <div className="product-card">
       <h3>{product.name}</h3>
       <p>
-        Rp {product.price.toLocaleString('id-ID')}
+        {formatCurrency(product.price)}
         <span>/{product.unit}</span>
       </p>
     </div>
@@ -286,9 +321,10 @@ export function ProductCard({ product }) {
 
 ### Step 1: Define Entity Behavior
 
-```javascript
-// product.spec.js
-const { Product } = require('./product');
+```typescript
+// src/domains/commerce/entities/product.spec.ts
+import { Product } from './product';
+import { Result } from '@/domains/shared/types/result';
 
 describe('Product Entity', () => {
   describe('creation', () => {
@@ -323,42 +359,53 @@ describe('Product Entity', () => {
 
 ### Step 2: Implement Entity
 
-```javascript
-// product.js
-const { Result } = require('@/shared/result');
+```typescript
+// src/domains/commerce/entities/product.ts
+import { Result } from '@/domains/shared/types/result';
+import { Entity } from '@/domains/shared/types/entity';
+import { ProductId } from '../value-objects/product-id';
 
-class Product {
-  constructor(props) {
-    this.props = props;
+interface ProductProps {
+  name: string;
+  sku: string;
+  price: number;
+  unit: string;
+  category: string;
+}
+
+export class Product extends Entity<ProductProps> {
+  private constructor(props: ProductProps, id?: ProductId) {
+    super(props, id);
   }
 
-  static create(props) {
+  static create(props: ProductProps, id?: ProductId): Result<Product> {
     if (props.price < 0) {
-      return Result.fail('Price must be positive');
+      return Result.fail<Product>('Price must be positive');
     }
 
     if (!props.name || props.name.trim().length === 0) {
-      return Result.fail('Product name is required');
+      return Result.fail<Product>('Product name is required');
     }
 
-    return Result.ok(new Product(props));
+    return Result.ok<Product>(new Product(props, id));
   }
 
-  get name() { return this.props.name; }
-  get sku() { return this.props.sku; }
-  get price() { return this.props.price; }
-  get unit() { return this.props.unit; }
-  get category() { return this.props.category; }
+  get name(): string { return this.props.name; }
+  get sku(): string { return this.props.sku; }
+  get price(): number { return this.props.price; }
+  get unit(): string { return this.props.unit; }
+  get category(): string { return this.props.category; }
 }
-
-module.exports = { Product };
 ```
 
 ## Common TDD Patterns
 
 ### 1. Testing Validation
 
-```javascript
+```typescript
+// src/domains/shared/utils/indonesia/phone-validator.spec.ts
+import { IndonesianPhoneNumber } from './phone-validator';
+
 describe('IndonesianPhoneNumber', () => {
   it.each([
     ['+628123456789', true],
@@ -366,7 +413,7 @@ describe('IndonesianPhoneNumber', () => {
     ['628123456789', true],
     ['+1234567890', false],
     ['123', false],
-  ])('should validate %s as %s', (phone, expected) => {
+  ])('should validate %s as %s', (phone: string, expected: boolean) => {
     expect(IndonesianPhoneNumber.isValid(phone)).toBe(expected);
   });
 });
@@ -374,29 +421,43 @@ describe('IndonesianPhoneNumber', () => {
 
 ### 2. Testing Async Operations
 
-```javascript
+```typescript
+// src/infrastructure/repositories/product-repository.spec.ts
+import { ProductRepository } from './product-repository';
+import { Product } from '@/domains/commerce/entities/product';
+
 describe('ProductRepository', () => {
   it('should fetch product by ID', async () => {
     const repository = new ProductRepository();
 
-    const product = await repository.findById('PROD-001');
+    const product: Product | null = await repository.findById('PROD-001');
 
     expect(product).toBeDefined();
-    expect(product?.id).toBe('PROD-001');
+    expect(product?.id.value).toBe('PROD-001');
   });
 });
 ```
 
 ### 3. Testing with Mocks
 
-```javascript
+```typescript
+// src/application/services/order-service.spec.ts
+import { OrderService } from './order-service';
+import { IEmailService } from '@/infrastructure/integrations/email/types';
+import { CreateOrderDTO } from '../dtos/create-order.dto';
+
 describe('OrderService', () => {
   it('should send email after order creation', async () => {
-    const mockEmailService = {
+    const mockEmailService: IEmailService = {
       send: jest.fn().mockResolvedValue(true)
     };
 
     const orderService = new OrderService(mockEmailService);
+    const orderData: CreateOrderDTO = {
+      customerEmail: 'customer@example.com',
+      items: []
+    };
+    
     await orderService.createOrder(orderData);
 
     expect(mockEmailService.send).toHaveBeenCalledWith(
@@ -413,12 +474,12 @@ describe('OrderService', () => {
 
 ### Writing Performance Benchmarks
 
-Performance tests use the `.bench.js` suffix and are located in the `benchmarks/` directory:
+Performance tests use the `.bench.ts` suffix and are located in the `benchmarks/` directory:
 
-```javascript
-// benchmarks/suites/api/product-search.bench.js
-const { ProductSearchService } = require('@/services/product-search');
-const { benchmark } = require('@/benchmarks/helpers');
+```typescript
+// benchmarks/suites/api/product-search.bench.ts
+import { ProductSearchService } from '@/infrastructure/search/elasticsearch/queries/product-search';
+import { benchmark } from '@/benchmarks/helpers';
 
 describe('ProductSearchService Performance', () => {
   const searchService = new ProductSearchService();
@@ -460,14 +521,15 @@ npm run benchmark:compare
 
 ### Health Check Testing
 
-```javascript
-// src/health/checks/database-check.spec.js
-const { DatabaseHealthCheck } = require('./database-check');
+```typescript
+// src/health/checks/database-check.spec.ts
+import { DatabaseHealthCheck } from './database-check';
+import { HealthCheckResult } from '../types';
 
 describe('DatabaseHealthCheck', () => {
   it('should report healthy when database is accessible', async () => {
     const check = new DatabaseHealthCheck();
-    const result = await check.execute();
+    const result: HealthCheckResult = await check.execute();
     
     expect(result.status).toBe('healthy');
     expect(result.latency).toBeLessThan(100);
@@ -477,7 +539,7 @@ describe('DatabaseHealthCheck', () => {
     const check = new DatabaseHealthCheck({
       connectionString: 'invalid://connection'
     });
-    const result = await check.execute();
+    const result: HealthCheckResult = await check.execute();
     
     expect(result.status).toBe('unhealthy');
     expect(result.error).toBeDefined();
@@ -487,16 +549,18 @@ describe('DatabaseHealthCheck', () => {
 
 ### Rate Limiting Testing
 
-```javascript
-// src/infrastructure/rate-limiting/strategies/token-bucket.spec.js
-const { TokenBucket } = require('./token-bucket');
+```typescript
+// src/infrastructure/rate-limiting/strategies/token-bucket.spec.ts
+import { TokenBucket } from './token-bucket';
+import { RateLimitConfig } from '../types';
 
 describe('TokenBucket', () => {
   it('should allow requests within rate limit', () => {
-    const bucket = new TokenBucket({ 
+    const config: RateLimitConfig = { 
       capacity: 10, 
       refillRate: 2 // 2 tokens per second 
-    });
+    };
+    const bucket = new TokenBucket(config);
     
     for (let i = 0; i < 10; i++) {
       expect(bucket.consume()).toBe(true);
@@ -510,26 +574,34 @@ describe('TokenBucket', () => {
 
 ### Cache Testing
 
-```javascript
-// src/infrastructure/cache/providers/redis/redis-cache.spec.js
-const { RedisCache } = require('./redis-cache');
+```typescript
+// src/infrastructure/cache/providers/redis/redis-cache.spec.ts
+import { RedisCache } from './redis-cache';
+import { CacheOptions } from '../../types';
+
+interface ProductCache {
+  name: string;
+  price: number;
+}
 
 describe('RedisCache', () => {
-  let cache;
+  let cache: RedisCache;
   
   beforeEach(() => {
     cache = new RedisCache({ mock: true });
   });
   
   it('should store and retrieve values', async () => {
-    await cache.set('product:123', { name: 'Steel Bar', price: 85000 });
-    const value = await cache.get('product:123');
+    const product: ProductCache = { name: 'Steel Bar', price: 85000 };
+    await cache.set('product:123', product);
+    const value = await cache.get<ProductCache>('product:123');
     
-    expect(value).toEqual({ name: 'Steel Bar', price: 85000 });
+    expect(value).toEqual(product);
   });
   
   it('should respect TTL', async () => {
-    await cache.set('temp:123', 'temporary', { ttl: 1 }); // 1 second
+    const options: CacheOptions = { ttl: 1 }; // 1 second
+    await cache.set('temp:123', 'temporary', options);
     
     // Value should exist immediately
     expect(await cache.get('temp:123')).toBe('temporary');
@@ -539,6 +611,88 @@ describe('RedisCache', () => {
     
     // Value should be gone
     expect(await cache.get('temp:123')).toBeNull();
+  });
+});
+```
+
+## Visual Testing with Playwright
+
+### Writing Visual Regression Tests
+
+```typescript
+// e2e/visual/homepage.spec.ts
+import { test, expect } from '@playwright/test';
+
+test.describe('Homepage Visual Regression', () => {
+  test('desktop view', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    
+    await expect(page).toHaveScreenshot('homepage-desktop.png');
+  });
+  
+  test('mobile view', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    
+    await expect(page).toHaveScreenshot('homepage-mobile.png');
+  });
+});
+```
+
+### Component Visual Testing
+
+```typescript
+// e2e/visual/product-card.spec.ts
+import { test, expect } from '@playwright/test';
+
+test.describe('ProductCard Visual Tests', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/storybook/iframe.html?id=components-commerce-productcard--default');
+  });
+  
+  test('default state', async ({ page }) => {
+    await expect(page).toHaveScreenshot('product-card-default.png');
+  });
+  
+  test('hover state', async ({ page }) => {
+    await page.hover('.product-card');
+    await expect(page).toHaveScreenshot('product-card-hover.png');
+  });
+});
+```
+
+## Database Migration Testing
+
+### Testing Migration Scripts
+
+```typescript
+// migrations/tests/20240107120000-initial-schema.spec.ts
+import { runMigration, rollbackMigration } from '../scripts/migration-runner';
+import { testDb } from '../scripts/test-helpers';
+
+describe('Initial Schema Migration', () => {
+  beforeEach(async () => {
+    await testDb.clean();
+  });
+  
+  it('should create all required tables', async () => {
+    await runMigration('20240107120000-initial-schema');
+    
+    const tables = await testDb.getTables();
+    expect(tables).toContain('products');
+    expect(tables).toContain('users');
+    expect(tables).toContain('orders');
+  });
+  
+  it('should rollback cleanly', async () => {
+    await runMigration('20240107120000-initial-schema');
+    await rollbackMigration('20240107120000-initial-schema');
+    
+    const tables = await testDb.getTables();
+    expect(tables).toHaveLength(0);
   });
 });
 ```
