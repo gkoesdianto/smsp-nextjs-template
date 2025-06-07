@@ -1,65 +1,33 @@
 /**
- * Commerce domain feature flags
+ * Commerce Feature Flags
+ * Core e-commerce features configuration
  */
 
 export const COMMERCE_FEATURES = {
-  // MVP Features - Product browsing and display
-  FF_COMMERCE_PRODUCT_CATALOG: true,
-  FF_COMMERCE_PRODUCT_DETAILS: true,
-  FF_COMMERCE_PRODUCT_PRICING: true,
-  FF_COMMERCE_SKU_DISPLAY: true,
-  FF_COMMERCE_PRODUCT_CATEGORIES: true,
-  FF_COMMERCE_BASIC_SEARCH: true,
-  FF_COMMERCE_PRODUCT_FILTERS: true,
-  FF_COMMERCE_PRODUCT_SORTING: true,
-  FF_COMMERCE_PRODUCT_IMAGES: true,
-  FF_COMMERCE_PRODUCT_SPECIFICATIONS: true,
+  // Phase 1: MVP - Basic commerce
+  productCatalog: true,             // Product listing and details
+  shoppingCart: true,               // Add to cart functionality
+  checkout: true,                   // Basic checkout flow
+  orderConfirmation: true,          // Order success page
   
-  // Phase 2 - Shopping features
-  FF_COMMERCE_CART: false,
-  FF_COMMERCE_CART_PERSISTENCE: false,
-  FF_COMMERCE_WISHLIST: false,
-  FF_COMMERCE_QUICK_ORDER: false,
-  FF_COMMERCE_BULK_ORDER: false,
+  // Phase 2: Enhanced Features
+  productSearch: false,             // Advanced search with filters
+  productFilters: false,            // Category and attribute filters
+  productComparison: false,         // Compare multiple products
+  quickView: false,                 // Quick product preview
+  inventoryDisplay: false,          // Show stock levels
   
-  // Phase 2 - Checkout and orders
-  FF_COMMERCE_CHECKOUT: false,
-  FF_COMMERCE_GUEST_CHECKOUT: false,
-  FF_COMMERCE_ORDER_MANAGEMENT: false,
-  FF_COMMERCE_ORDER_TRACKING: false,
-  FF_COMMERCE_ORDER_HISTORY: false,
-  FF_COMMERCE_REORDER: false,
+  // Phase 3: Advanced Features
+  b2bPricing: false,                // Business-specific pricing
+  quotations: false,                // Request for quote system
+  bulkOrdering: false,              // Bulk order functionality
+  savedCarts: false,                // Save cart for later
+  reorderFunctionality: false,      // Quick reorder past purchases
   
-  // Phase 2 - Advanced search
-  FF_COMMERCE_ADVANCED_SEARCH: false,
-  FF_COMMERCE_SEARCH_SUGGESTIONS: false,
-  FF_COMMERCE_SEARCH_FILTERS: false,
-  FF_COMMERCE_VISUAL_SEARCH: false,
-  
-  // Phase 3 - B2B features
-  FF_COMMERCE_RFQ_SYSTEM: false,
-  FF_COMMERCE_CUSTOM_PRICING: false,
-  FF_COMMERCE_VOLUME_DISCOUNTS: false,
-  FF_COMMERCE_CONTRACT_PRICING: false,
-  FF_COMMERCE_APPROVAL_WORKFLOW: false,
-  
-  // Phase 3 - Inventory
-  FF_COMMERCE_STOCK_DISPLAY: false,
-  FF_COMMERCE_STOCK_ALERTS: false,
-  FF_COMMERCE_BACKORDER: false,
-  FF_COMMERCE_PREORDER: false,
-  
-  // Phase 4 - Payments
-  FF_COMMERCE_PAYMENT_GATEWAY: false,
-  FF_COMMERCE_MULTIPLE_PAYMENTS: false,
-  FF_COMMERCE_CREDIT_TERMS: false,
-  FF_COMMERCE_INVOICE_PAYMENT: false,
-  
-  // Future - Advanced features
-  FF_COMMERCE_PRODUCT_COMPARE: false,
-  FF_COMMERCE_PRODUCT_REVIEWS: false,
-  FF_COMMERCE_PRODUCT_QA: false,
-  FF_COMMERCE_RECOMMENDATIONS: false,
-  FF_COMMERCE_CROSS_SELL: false,
-  FF_COMMERCE_UPSELL: false,
+  // Phase 4: Full Features
+  subscriptions: false,             // Recurring orders
+  productConfigurator: false,       // Custom product builder
+  dynamicPricing: false,            // Real-time price updates
+  auctionSystem: false,             // Bidding functionality
+  marketplace: false,               // Multi-vendor support
 };

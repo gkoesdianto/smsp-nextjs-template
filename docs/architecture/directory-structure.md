@@ -1,8 +1,16 @@
-# SMS Perkasa B2B Platform - Production-Ready Directory Structure v2.0
+# SMS Perkasa B2B Platform - Production-Ready Directory Structure v2.1
 
 This document outlines the enhanced, TDD-focused, production-ready directory structure for the SMS Perkasa B2B steel products platform. This structure is optimized for Test-Driven Development, 12-factor app methodology, DigitalOcean deployment, and collaborative development.
 
-## Key Enhancements from v1.0
+## Key Enhancements from v2.0
+
+1. **Enhanced Production Readiness**: Health checks, rate limiting, caching infrastructure
+2. **Database Lifecycle Management**: Migration scripts and versioning
+3. **Performance Optimization**: Benchmarks directory for performance baselines
+4. **Improved 12-Factor Compliance**: Better service management and disposability
+5. **Consistent Naming Conventions**: Standardized test file naming with `.spec.ts`
+
+## Previous Enhancements (v1.0 → v2.0)
 
 1. **TDD-First Structure**: Tests colocated with source files for true TDD workflow
 2. **Visual Testing Integration**: Storybook and Playwright visual regression built-in
@@ -12,9 +20,10 @@ This document outlines the enhanced, TDD-focused, production-ready directory str
 
 ## Naming Conventions
 
-- **Files**: Use kebab-case for all JavaScript files (e.g., `product-repository.js`)
-- **Test Files**: Use `.test.js` or `.spec.js` suffix, colocated with source
-- **Story Files**: Use `.stories.js` suffix for Storybook stories
+- **Files**: Use kebab-case for all TypeScript files (e.g., `product-repository.ts`)
+- **Test Files**: Use `.spec.ts` suffix consistently, colocated with source (standardized from `.test.ts`)
+- **Performance Tests**: Use `.bench.ts` suffix for benchmark files
+- **Story Files**: Use `.stories.tsx` suffix for Storybook stories
 - **Directories**: Use kebab-case for all directories (e.g., `value-objects/`)
 - **Components**: Component directories use PascalCase only for the folder name (e.g., `ProductGrid/`)
 - **Constants**: UPPER_SNAKE_CASE for exported constants
@@ -65,11 +74,11 @@ smsp-storefront/
 │       └── app.yaml              # DO App Platform config
 │
 ├── .storybook/                     # Storybook configuration
-│   ├── main.js
-│   ├── preview.js
-│   ├── manager.js
+│   ├── main.ts
+│   ├── preview.ts
+│   ├── manager.ts
 │   └── public/
-│       └── mockServiceWorker.js
+│       └── mockServiceWorker.ts
 │
 ├── .playwright/                    # Playwright test configuration
 │   ├── screenshots/               # Visual regression baselines
@@ -77,45 +86,45 @@ smsp-storefront/
 │   │   ├── tablet/
 │   │   └── mobile/
 │   └── fixtures/
-│       └── test-data.js
+│       └── test-data.ts
 │
 ├── config/                        # Configuration (12-factor: Config)
 │   ├── constants/
-│   │   ├── api.js                # API endpoints
-│   │   ├── features.js           # Feature flags
-│   │   ├── mvp-features.js       # Phase 1 MVP features
-│   │   ├── business.js           # Business constants
-│   │   └── indonesia.js          # Indonesian-specific constants
+│   │   ├── api.ts                # API endpoints
+│   │   ├── features.ts           # Feature flags
+│   │   ├── mvp-features.ts       # Phase 1 MVP features
+│   │   ├── business.ts           # Business constants
+│   │   └── indonesia.ts          # Indonesian-specific constants
 │   ├── environment/
 │   │   ├── .env.example
 │   │   ├── .env.development
 │   │   ├── .env.test             # Test environment vars
 │   │   ├── .env.staging
 │   │   ├── .env.production
-│   │   └── schema.js             # Environment validation with Zod
+│   │   └── schema.ts             # Environment validation with Zod
 │   ├── features/                 # Feature flag configuration
-│   │   ├── index.js              # Feature flag aggregator
-│   │   ├── commerce.js           # Commerce features (catalog, cart, checkout)
-│   │   ├── accounts.js           # Account features (auth, profiles, upgrades)
-│   │   ├── content.js            # Content features (blog, careers, CMS)
-│   │   ├── marketing.js          # Marketing features (campaigns, A/B tests)
-│   │   ├── support.js            # Support features (chat, tickets, FAQ)
-│   │   ├── compliance.js         # Compliance features (tax, certificates)
-│   │   ├── logistics.js          # Logistics features (shipping, tracking)
-│   │   ├── analytics.js          # Analytics features (tracking, reports)
-│   │   ├── experimental.js       # Experimental/beta features
+│   │   ├── index.ts              # Feature flag aggregator
+│   │   ├── commerce.ts           # Commerce features (catalog, cart, checkout)
+│   │   ├── accounts.ts           # Account features (auth, profiles, upgrades)
+│   │   ├── content.ts            # Content features (blog, careers, CMS)
+│   │   ├── marketing.ts          # Marketing features (campaigns, A/B tests)
+│   │   ├── support.ts            # Support features (chat, tickets, FAQ)
+│   │   ├── compliance.ts         # Compliance features (tax, certificates)
+│   │   ├── logistics.ts          # Logistics features (shipping, tracking)
+│   │   ├── analytics.ts          # Analytics features (tracking, reports)
+│   │   ├── experimental.ts       # Experimental/beta features
 │   │   └── releases/             # Release-based groupings (optional)
-│   │       ├── mvp.js            # MVP feature set
-│   │       ├── q1-2024.js        # Q1 2024 releases
-│   │       └── roadmap.js        # Future feature planning
-│   └── index.js
+│   │       ├── mvp.ts            # MVP feature set
+│   │       ├── q1-2024.ts        # Q1 2024 releases
+│   │       └── roadmap.ts        # Future feature planning
+│   └── index.ts
 │
 ├── public/                        # Static assets (CDN-ready)
 │   ├── favicon.ico
 │   ├── robots.txt
 │   ├── sitemap.xml               # Generated sitemap
 │   ├── manifest.json             # PWA manifest
-│   ├── service-worker.js         # PWA service worker
+│   ├── service-worker.ts         # PWA service worker
 │   ├── .well-known/              # Security files
 │   │   └── security.txt
 │   ├── icons/                    # App icons
@@ -131,41 +140,82 @@ smsp-storefront/
 │       ├── id/
 │       └── en/
 │
+├── migrations/                    # Database migrations (12-factor: Backing services)
+│   ├── README.md                 # Migration guidelines
+│   ├── scripts/
+│   │   ├── migrate-up.ts        # Run pending migrations
+│   │   ├── migrate-down.ts      # Rollback migrations
+│   │   ├── create-migration.ts  # Generate new migration
+│   │   └── migration-status.ts  # Check migration status
+│   └── versions/                # Migration files by timestamp
+│       ├── 20240107120000-initial-schema.ts
+│       └── [timestamp-description].ts
+│
+├── benchmarks/                   # Performance benchmarks
+│   ├── README.md                # Benchmark guidelines
+│   ├── baselines/              # Performance baselines
+│   │   └── baseline.json       # Current performance metrics
+│   ├── suites/                 # Benchmark test suites
+│   │   ├── api/
+│   │   │   ├── product-search.bench.ts
+│   │   │   └── checkout-flow.bench.ts
+│   │   ├── rendering/
+│   │   │   ├── product-list.bench.ts
+│   │   │   └── homepage.bench.ts
+│   │   └── database/
+│   │       └── query-performance.bench.ts
+│   └── run-benchmarks.ts       # Benchmark runner
+│
 ├── src/
 │   ├── __tests__/                # Integration tests
 │   │   ├── domains/
 │   │   ├── workflows/
 │   │   ├── api/
 │   │   └── helpers/
-│   │       ├── test-utils.js
-│   │       └── test-factories.js
+│   │       ├── test-utils.ts
+│   │       └── test-factories.ts
+│   │
+│   ├── health/                   # Health check endpoints
+│   │   ├── checks/              # Individual health checks
+│   │   │   ├── database-check.ts
+│   │   │   ├── database-check.spec.ts
+│   │   │   ├── redis-check.ts
+│   │   │   ├── redis-check.spec.ts
+│   │   │   ├── external-api-check.ts
+│   │   │   ├── external-api-check.spec.ts
+│   │   │   └── disk-space-check.ts
+│   │   ├── health-controller.ts
+│   │   ├── health-controller.spec.ts
+│   │   ├── readiness-probe.ts   # Kubernetes readiness
+│   │   ├── liveness-probe.ts    # Kubernetes liveness
+│   │   └── index.ts
 │   │
 │   ├── domains/                   # Domain layer (DDD core) with TDD
 │   │   ├── account/              # Account Bounded Context
 │   │   │   ├── entities/
 │   │   │   │   ├── account-types/
-│   │   │   │   │   ├── individual-account.js
-│   │   │   │   │   ├── individual-account.test.js
-│   │   │   │   │   ├── company-account.js
-│   │   │   │   │   └── company-account.test.js
-│   │   │   │   ├── account.js
-│   │   │   │   ├── account.test.js
-│   │   │   │   ├── user.js
-│   │   │   │   ├── user.test.js
-│   │   │   │   └── index.js
+│   │   │   │   │   ├── individual-account.ts
+│   │   │   │   │   ├── individual-account.spec.ts
+│   │   │   │   │   ├── company-account.ts
+│   │   │   │   │   └── company-account.spec.ts
+│   │   │   │   ├── account.ts
+│   │   │   │   ├── account.spec.ts
+│   │   │   │   ├── user.ts
+│   │   │   │   ├── user.spec.ts
+│   │   │   │   └── index.ts
 │   │   │   ├── value-objects/
-│   │   │   │   ├── account-id.js
-│   │   │   │   ├── account-id.test.js
-│   │   │   │   ├── ktp-number.js
-│   │   │   │   ├── ktp-number.test.js
-│   │   │   │   ├── npwp-number.js
-│   │   │   │   ├── npwp-number.test.js
+│   │   │   │   ├── account-id.ts
+│   │   │   │   ├── account-id.spec.ts
+│   │   │   │   ├── ktp-number.ts
+│   │   │   │   ├── ktp-number.spec.ts
+│   │   │   │   ├── npwp-number.ts
+│   │   │   │   ├── npwp-number.spec.ts
 │   │   │   │   └── [other VOs with tests]
 │   │   │   ├── services/
-│   │   │   │   ├── account-upgrade-service.js
-│   │   │   │   ├── account-upgrade-service.test.js
-│   │   │   │   ├── upgrade-eligibility-service.js
-│   │   │   │   ├── upgrade-eligibility-service.test.js
+│   │   │   │   ├── account-upgrade-service.ts
+│   │   │   │   ├── account-upgrade-service.spec.ts
+│   │   │   │   ├── upgrade-eligibility-service.ts
+│   │   │   │   ├── upgrade-eligibility-service.spec.ts
 │   │   │   │   └── [other services with tests]
 │   │   │   ├── repositories/
 │   │   │   │   └── [repository interfaces]
@@ -173,26 +223,26 @@ smsp-storefront/
 │   │   │   │   └── [domain events with tests]
 │   │   │   ├── exceptions/
 │   │   │   │   └── [custom exceptions]
-│   │   │   └── index.js
+│   │   │   └── index.ts
 │   │   │
 │   │   ├── [other domains following same pattern]
 │   │   │
 │   │   ├── marketing/            # Enhanced Marketing Context
 │   │   │   ├── entities/
-│   │   │   │   ├── campaign.js
-│   │   │   │   ├── campaign.test.js
-│   │   │   │   ├── ab-test.js
-│   │   │   │   ├── ab-test.test.js
-│   │   │   │   ├── email-campaign.js
-│   │   │   │   ├── email-campaign.test.js
+│   │   │   │   ├── campaign.ts
+│   │   │   │   ├── campaign.spec.ts
+│   │   │   │   ├── ab-test.ts
+│   │   │   │   ├── ab-test.spec.ts
+│   │   │   │   ├── email-campaign.ts
+│   │   │   │   ├── email-campaign.spec.ts
 │   │   │   │   └── [other entities with tests]
 │   │   │   ├── services/
-│   │   │   │   ├── ab-testing-service.js
-│   │   │   │   ├── ab-testing-service.test.js
-│   │   │   │   ├── email-campaign-service.js
-│   │   │   │   ├── email-campaign-service.test.js
-│   │   │   │   ├── lead-scoring-service.js
-│   │   │   │   ├── lead-scoring-service.test.js
+│   │   │   │   ├── ab-testing-service.ts
+│   │   │   │   ├── ab-testing-service.spec.ts
+│   │   │   │   ├── email-campaign-service.ts
+│   │   │   │   ├── email-campaign-service.spec.ts
+│   │   │   │   ├── lead-scoring-service.ts
+│   │   │   │   ├── lead-scoring-service.spec.ts
 │   │   │   │   └── [other services with tests]
 │   │   │   └── [standard domain structure]
 │   │   │
@@ -201,16 +251,16 @@ smsp-storefront/
 │   │       ├── specifications/
 │   │       └── utils/
 │   │           ├── indonesia/     # Indonesian-specific utilities
-│   │           │   ├── ktp-validator.js
-│   │           │   ├── ktp-validator.test.js
-│   │           │   ├── npwp-validator.js
-│   │           │   ├── npwp-validator.test.js
-│   │           │   ├── postal-code-mapper.js
-│   │           │   ├── postal-code-mapper.test.js
-│   │           │   ├── island-router.js
-│   │           │   ├── island-router.test.js
-│   │           │   ├── tax-calculator.js
-│   │           │   └── tax-calculator.test.js
+│   │           │   ├── ktp-validator.ts
+│   │           │   ├── ktp-validator.spec.ts
+│   │           │   ├── npwp-validator.ts
+│   │           │   ├── npwp-validator.spec.ts
+│   │           │   ├── postal-code-mapper.ts
+│   │           │   ├── postal-code-mapper.spec.ts
+│   │           │   ├── island-router.ts
+│   │           │   ├── island-router.spec.ts
+│   │           │   ├── tax-calculator.ts
+│   │           │   └── tax-calculator.spec.ts
 │   │           └── [other utils]
 │   │
 │   ├── application/              # Application layer (Use Cases) with TDD
@@ -223,45 +273,81 @@ smsp-storefront/
 │   │   │
 │   │   ├── integrations/        # External service integrations
 │   │   │   ├── email/           # Email service integrations
-│   │   │   │   ├── sendgrid-integration.js
-│   │   │   │   ├── sendgrid-integration.test.js
-│   │   │   │   ├── mailchimp-integration.js
-│   │   │   │   └── mailchimp-integration.test.js
+│   │   │   │   ├── sendgrid-integration.ts
+│   │   │   │   ├── sendgrid-integration.spec.ts
+│   │   │   │   ├── mailchimp-integration.ts
+│   │   │   │   └── mailchimp-integration.spec.ts
 │   │   │   └── [other integrations with tests]
 │   │   │
 │   │   ├── search/              # Search infrastructure
 │   │   │   ├── elasticsearch/
-│   │   │   │   ├── client.js
-│   │   │   │   ├── client.test.js
+│   │   │   │   ├── client.ts
+│   │   │   │   ├── client.spec.ts
 │   │   │   │   ├── indexing/
-│   │   │   │   │   ├── product-indexer.js
-│   │   │   │   │   └── product-indexer.test.js
+│   │   │   │   │   ├── product-indexer.ts
+│   │   │   │   │   └── product-indexer.spec.ts
 │   │   │   │   └── queries/
-│   │   │   │       ├── product-search.js
-│   │   │   │       └── product-search.test.js
+│   │   │   │       ├── product-search.ts
+│   │   │   │       └── product-search.spec.ts
 │   │   │   └── algolia/        # Alternative search provider
 │   │   │
 │   │   ├── seo/                # SEO infrastructure
-│   │   │   ├── sitemap-generator.js
-│   │   │   ├── sitemap-generator.test.js
-│   │   │   ├── schema-generator.js
-│   │   │   ├── schema-generator.test.js
-│   │   │   ├── meta-manager.js
-│   │   │   └── meta-manager.test.js
+│   │   │   ├── sitemap-generator.ts
+│   │   │   ├── sitemap-generator.spec.ts
+│   │   │   ├── schema-generator.ts
+│   │   │   ├── schema-generator.spec.ts
+│   │   │   ├── meta-manager.ts
+│   │   │   └── meta-manager.spec.ts
 │   │   │
 │   │   ├── analytics/          # Analytics infrastructure
 │   │   │   ├── google-analytics/
-│   │   │   │   ├── ga4-client.js
-│   │   │   │   └── ga4-client.test.js
+│   │   │   │   ├── ga4-client.ts
+│   │   │   │   └── ga4-client.spec.ts
 │   │   │   ├── mixpanel/
 │   │   │   ├── custom-events/
 │   │   │   └── conversion-tracking/
 │   │   │
 │   │   ├── pwa/               # PWA infrastructure
-│   │   │   ├── offline-handler.js
-│   │   │   ├── offline-handler.test.js
-│   │   │   ├── cache-strategy.js
-│   │   │   └── cache-strategy.test.js
+│   │   │   ├── offline-handler.ts
+│   │   │   ├── offline-handler.spec.ts
+│   │   │   ├── cache-strategy.ts
+│   │   │   └── cache-strategy.spec.ts
+│   │   │
+│   │   ├── cache/             # Caching infrastructure
+│   │   │   ├── providers/
+│   │   │   │   ├── redis/
+│   │   │   │   │   ├── redis-cache.ts
+│   │   │   │   │   ├── redis-cache.spec.ts
+│   │   │   │   │   └── redis-config.ts
+│   │   │   │   ├── memory/
+│   │   │   │   │   ├── memory-cache.ts
+│   │   │   │   │   └── memory-cache.spec.ts
+│   │   │   │   └── cdn/
+│   │   │   │       ├── cdn-cache.ts
+│   │   │   │       └── cdn-cache.spec.ts
+│   │   │   ├── strategies/
+│   │   │   │   ├── cache-aside.ts
+│   │   │   │   ├── cache-aside.spec.ts
+│   │   │   │   ├── write-through.ts
+│   │   │   │   └── write-through.spec.ts
+│   │   │   ├── cache-manager.ts
+│   │   │   ├── cache-manager.spec.ts
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── rate-limiting/     # Rate limiting infrastructure
+│   │   │   ├── strategies/
+│   │   │   │   ├── token-bucket.ts
+│   │   │   │   ├── token-bucket.spec.ts
+│   │   │   │   ├── sliding-window.ts
+│   │   │   │   └── sliding-window.spec.ts
+│   │   │   ├── middleware/
+│   │   │   │   ├── api-rate-limiter.ts
+│   │   │   │   ├── api-rate-limiter.spec.ts
+│   │   │   │   ├── auth-rate-limiter.ts
+│   │   │   │   └── auth-rate-limiter.spec.ts
+│   │   │   ├── rate-limit-manager.ts
+│   │   │   ├── rate-limit-manager.spec.ts
+│   │   │   └── index.ts
 │   │   │
 │   │   └── [other infrastructure with tests]
 │   │
@@ -274,10 +360,10 @@ smsp-storefront/
 │   │   │   │   ├── account/
 │   │   │   │   │   ├── auth/
 │   │   │   │   │   │   ├── LoginForm/
-│   │   │   │   │   │   │   ├── LoginForm.js
-│   │   │   │   │   │   │   ├── LoginForm.test.js
-│   │   │   │   │   │   │   ├── LoginForm.stories.js
-│   │   │   │   │   │   │   └── index.js
+│   │   │   │   │   │   │   ├── LoginForm.tsx
+│   │   │   │   │   │   │   ├── LoginForm.spec.tsx
+│   │   │   │   │   │   │   ├── LoginForm.stories.tsx
+│   │   │   │   │   │   │   └── index.ts
 │   │   │   │   │   │   └── [other components with tests & stories]
 │   │   │   │   └── [other domains following same pattern]
 │   │   │   │
@@ -289,18 +375,18 @@ smsp-storefront/
 │   │   │
 │   │   ├── hooks/              # React Hooks with tests
 │   │   │   ├── account/
-│   │   │   │   ├── use-auth.js
-│   │   │   │   ├── use-auth.test.js
+│   │   │   │   ├── use-auth.ts
+│   │   │   │   ├── use-auth.spec.ts
 │   │   │   │   └── [other hooks with tests]
 │   │   │   └── [other domains]
 │   │   │
 │   │   └── [other presentation layer items]
 │   │
-│   └── middleware.js            # Next.js middleware root
+│   └── middleware.ts            # Next.js middleware root
 │
 ├── e2e/                        # E2E tests (Playwright)
 │   ├── fixtures/
-│   │   ├── test-data.js
+│   │   ├── test-data.ts
 │   │   └── page-objects/
 │   ├── specs/
 │   │   ├── critical/           # Critical user paths (must always pass)
@@ -310,17 +396,17 @@ smsp-storefront/
 │   │   ├── support/            # Support domain tests
 │   │   └── smoke/              # Quick smoke tests for deployments
 │   ├── visual/                 # Visual regression tests
-│   │   ├── homepage.spec.js
-│   │   ├── product-pages.spec.js
+│   │   ├── homepage.spec.ts
+│   │   ├── product-pages.spec.ts
 │   │   └── [other visual tests]
 │   └── helpers/
-│       └── test-helpers.js
+│       └── test-helpers.ts
 │
 ├── scripts/                    # Utility scripts (12-factor: Admin processes)
 │   ├── test/
-│   │   ├── run-unit-tests.js
-│   │   ├── run-visual-tests.js
-│   │   └── generate-coverage.js
+│   │   ├── run-unit-tests.ts
+│   │   ├── run-visual-tests.ts
+│   │   └── generate-coverage.ts
 │   ├── build/
 │   ├── deploy/
 │   │   ├── digitalocean-deploy.sh
@@ -358,8 +444,8 @@ smsp-storefront/
 ├── package-lock.json
 ├── jest.config.js             # Jest testing configuration
 ├── jest.setup.js              # Jest setup with testing-library
-├── playwright.config.js       # E2E testing configuration
-├── .eslintrc.js              # ESLint with testing rules
+├── playwright.config.ts       # E2E testing configuration
+├── eslint.config.mjs          # ESLint with testing rules
 ├── .prettierrc               # Prettier configuration
 ├── .gitignore
 ├── .env.example              # Environment template
@@ -379,11 +465,13 @@ smsp-storefront/
 - **Test Coverage**: Enforced via git hooks and CI/CD pipeline
 - **Visual Testing**: Storybook stories for all components
 - **Test Organization**: Clear separation of unit, integration, and E2E tests
+- **Performance Testing**: Benchmark suites with baseline tracking
+- **Consistent Naming**: Standardized `.spec.ts` suffix for all test files
 
 ### 2. Feature Flag System
 
-```javascript
-// config/features/commerce.js
+```typescript
+// config/features/commerce.ts
 export const COMMERCE_FEATURES = {
   FF_PRODUCT_CATALOG: true,
   FF_ADVANCED_SEARCH: false,
@@ -391,9 +479,9 @@ export const COMMERCE_FEATURES = {
   FF_CHECKOUT_FLOW: false,
   FF_PAYMENT_GATEWAY: false,
   FF_RFQ_SYSTEM: false,
-};
+} as const;
 
-// config/features/index.js
+// config/features/index.ts
 import { COMMERCE_FEATURES } from './commerce';
 import { ACCOUNT_FEATURES } from './accounts';
 import { EXPERIMENTAL_FEATURES } from './experimental';
@@ -404,7 +492,7 @@ export const FEATURES = {
   ...EXPERIMENTAL_FEATURES,
   // Override with environment-specific flags
   ...(process.env.FEATURE_OVERRIDES ? JSON.parse(process.env.FEATURE_OVERRIDES) : {})
-};
+} as const;
 ```
 
 ### 3. DigitalOcean Optimization
@@ -429,7 +517,7 @@ export const FEATURES = {
 
 ### 6. Agile Feature Management
 
-```javascript
+```typescript
 // Domain-based feature toggling
 import { FEATURES } from '@/config/features';
 
@@ -461,18 +549,95 @@ Example scenarios:
 - Quickly disable a problematic feature without reverting code
 - Enable B2B features for specific pilot customers
 
+### 7. Enhanced 12-Factor App Compliance
+
+The directory structure now fully supports all 12 factors:
+
+#### I. Codebase
+
+- Single codebase tracked in Git
+- Multiple deployments via environment configs
+
+#### II. Dependencies
+
+- Explicitly declared in `package.json`
+- No system-wide packages assumed
+
+#### III. Config
+
+- Environment-based configuration with schema validation
+- `.env.*` files for different environments
+- Zod schema for config validation
+
+#### IV. Backing Services
+
+- **Database migrations**: Version-controlled schema changes
+- **Cache infrastructure**: Pluggable cache providers
+- **Health checks**: Monitor backing service connections
+- Service connections treated as attached resources
+
+#### V. Build, Release, Run
+
+- Docker configurations for consistent builds
+- Separate build/release stages in CI/CD
+- Deployment scripts in `scripts/deploy/`
+
+#### VI. Processes
+
+- Stateless application design
+- Session data in external stores (Redis)
+- No file system dependencies for state
+
+#### VII. Port Binding
+
+- Next.js self-contained web server
+- Configurable port via environment
+
+#### VIII. Concurrency
+
+- Horizontal scaling ready
+- Process types defined in Docker configs
+- Rate limiting for resource protection
+
+#### IX. Disposability
+
+- **Graceful shutdown handlers** in health checks
+- Fast startup with optimized builds
+- Proper cleanup in middleware
+
+#### X. Dev/Prod Parity
+
+- Docker ensures environment consistency
+- Same backing services across environments
+- Minimal time/personnel/tool gaps
+
+#### XI. Logs
+
+- Structured logging to stdout
+- Monitoring configurations for aggregation
+- No local log file management
+
+#### XII. Admin
+
+- Migration scripts in `migrations/`
+- Admin scripts in `scripts/`
+- One-off tasks run in identical environments
+
 ## Development Workflow
 
 ### 1. TDD Workflow
 
 ```bash
 # 1. Write failing test
-npm run test:watch -- account.test.js
+npm run test:watch -- account.spec.ts
 
 # 2. Write minimal code to pass
 # 3. Refactor with confidence
 # 4. Run full suite before commit
 npm run test
+
+# 5. Run performance benchmarks for critical paths
+npm run benchmark
 ```
 
 ### 2. Visual Testing Workflow
@@ -501,6 +666,38 @@ npm run test:visual:update
 
 # Quick enable/disable via environment
 FEATURE_OVERRIDES='{"FF_NEW_FEATURE":true}' npm run dev
+```
+
+### 4. Database Migration Workflow
+
+```bash
+# Create a new migration
+npm run migration:create -- add-user-preferences
+
+# Run pending migrations
+npm run migration:up
+
+# Rollback last migration
+npm run migration:down
+
+# Check migration status
+npm run migration:status
+```
+
+### 5. Performance Monitoring
+
+```bash
+# Run all benchmarks
+npm run benchmark
+
+# Run specific benchmark suite
+npm run benchmark -- api/product-search
+
+# Compare with baseline
+npm run benchmark:compare
+
+# Update baseline after improvements
+npm run benchmark:update-baseline
 ```
 
 ## Deployment (DigitalOcean)
@@ -552,8 +749,37 @@ make deploy-production
 
 This structure ensures:
 
-- **True TDD workflow** with colocated tests
-- **Production readiness** for DigitalOcean
-- **Scalable architecture** for all 6 phases
+- **True TDD workflow** with colocated tests and consistent naming
+- **Production readiness** for DigitalOcean with enhanced infrastructure
+- **Scalable architecture** for all 6 phases with performance monitoring
 - **Excellent developer experience** for team collaboration
 - **Indonesian market focus** with dedicated utilities
+- **Full 12-factor app compliance** with all principles implemented
+- **Enhanced reliability** with health checks, rate limiting, and caching
+- **Database lifecycle management** with migration versioning
+- **Performance optimization** with benchmark tracking
+
+## Summary of v2.1 Enhancements
+
+### Infrastructure Additions
+
+1. **Health Checks** (`src/health/`): Comprehensive health monitoring with readiness/liveness probes
+2. **Rate Limiting** (`src/infrastructure/rate-limiting/`): API protection with configurable strategies
+3. **Caching** (`src/infrastructure/cache/`): Multi-provider caching with various strategies
+4. **Migrations** (`migrations/`): Database version control with up/down capabilities
+5. **Benchmarks** (`benchmarks/`): Performance baseline tracking and comparison
+
+### Improved Conventions
+
+- Standardized test file naming (`.spec.js`)
+- Performance test files (`.bench.js`)
+- Consistent directory structure across all domains
+
+### Enhanced 12-Factor Compliance
+
+- Better backing service management
+- Explicit disposability patterns
+- Improved build/release/run separation
+- Enhanced admin process handling
+
+These enhancements make the platform more robust, scalable, and ready for production deployment while maintaining excellent developer experience.

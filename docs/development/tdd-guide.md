@@ -2,6 +2,8 @@
 
 This guide provides practical guidance for implementing Test-Driven Development in the SMS Perkasa B2B Platform.
 
+**Last Updated**: January 2025 (v2.1 - Updated for new test naming conventions and infrastructure)
+
 ## What is TDD?
 
 Test-Driven Development is a software development approach where tests are written before the actual code. The process follows a simple cycle:
@@ -18,15 +20,22 @@ Test-Driven Development is a software development approach where tests are writt
 - **Refactoring Safety**: Changes can be made confidently
 - **Fewer Bugs**: Issues are caught early in development
 
+## Test Naming Conventions
+
+- **Unit Tests**: Use `.spec.js` suffix, colocated with source files
+- **Performance Tests**: Use `.bench.js` suffix for benchmark tests
+- **Visual Tests**: Use `.spec.js` suffix in the `e2e/visual/` directory
+- **Integration Tests**: Use `.spec.js` suffix in `__tests__/` directories
+
 ## TDD Workflow Example
 
 Let's implement a product pricing calculator using TDD:
 
 ### Step 1: Red - Write a Failing Test
 
-```typescript
-// product-pricing-calculator.test.ts
-import { ProductPricingCalculator } from './product-pricing-calculator';
+```javascript
+// product-pricing-calculator.spec.js
+const { ProductPricingCalculator } = require('./product-pricing-calculator');
 
 describe('ProductPricingCalculator', () => {
   it('should calculate price for retail quantity', () => {
@@ -44,7 +53,7 @@ describe('ProductPricingCalculator', () => {
 });
 ```
 
-Run the test: `npm test product-pricing-calculator.test.ts`
+Run the test: `npm test product-pricing-calculator.spec.js`
 
 The test fails because `ProductPricingCalculator` doesn't exist yet.
 
@@ -52,14 +61,10 @@ The test fails because `ProductPricingCalculator` doesn't exist yet.
 
 Write the minimal code to make the test pass:
 
-```typescript
-// product-pricing-calculator.ts
-export class ProductPricingCalculator {
-  calculate(params: {
-    basePrice: number;
-    quantity: number;
-    customerType: string;
-  }) {
+```javascript
+// product-pricing-calculator.js
+class ProductPricingCalculator {
+  calculate(params) {
     return {
       unitPrice: params.basePrice,
       totalPrice: params.basePrice * params.quantity,
@@ -67,6 +72,8 @@ export class ProductPricingCalculator {
     };
   }
 }
+
+module.exports = { ProductPricingCalculator };
 ```
 
 Run the test again - it should pass!
@@ -75,7 +82,7 @@ Run the test again - it should pass!
 
 Now add tests for wholesale pricing:
 
-```typescript
+```javascript
 it('should apply 5% discount for wholesale quantity', () => {
   const calculator = new ProductPricingCalculator();
   const result = calculator.calculate({
@@ -92,16 +99,14 @@ it('should apply 5% discount for wholesale quantity', () => {
 
 ### Step 4: Implement Wholesale Logic
 
-```typescript
-export class ProductPricingCalculator {
-  private readonly WHOLESALE_THRESHOLD = 5000;
-  private readonly WHOLESALE_DISCOUNT = 0.05;
+```javascript
+class ProductPricingCalculator {
+  constructor() {
+    this.WHOLESALE_THRESHOLD = 5000;
+    this.WHOLESALE_DISCOUNT = 0.05;
+  }
 
-  calculate(params: {
-    basePrice: number;
-    quantity: number;
-    customerType: string;
-  }) {
+  calculate(params) {
     let discount = 0;
     let unitPrice = params.basePrice;
 
@@ -117,21 +122,25 @@ export class ProductPricingCalculator {
     };
   }
 }
+
+module.exports = { ProductPricingCalculator };
 ```
 
 ### Step 5: Refactor
 
 Now that tests are passing, refactor for better code:
 
-```typescript
-export class ProductPricingCalculator {
-  private readonly pricingTiers = [
-    { threshold: 20000, discount: 0.10, name: 'bulk' },
-    { threshold: 5000, discount: 0.05, name: 'wholesale' },
-    { threshold: 0, discount: 0, name: 'retail' }
-  ];
+```javascript
+class ProductPricingCalculator {
+  constructor() {
+    this.pricingTiers = [
+      { threshold: 20000, discount: 0.10, name: 'bulk' },
+      { threshold: 5000, discount: 0.05, name: 'wholesale' },
+      { threshold: 0, discount: 0, name: 'retail' }
+    ];
+  }
 
-  calculate(params: PricingParams): PricingResult {
+  calculate(params) {
     const tier = this.getPricingTier(params.quantity);
     const unitPrice = this.applyDiscount(params.basePrice, tier.discount);
 
@@ -143,27 +152,16 @@ export class ProductPricingCalculator {
     };
   }
 
-  private getPricingTier(quantity: number) {
-    return this.pricingTiers.find(tier => quantity >= tier.threshold)!;
+  getPricingTier(quantity) {
+    return this.pricingTiers.find(tier => quantity >= tier.threshold);
   }
 
-  private applyDiscount(basePrice: number, discount: number): number {
+  applyDiscount(basePrice, discount) {
     return basePrice * (1 - discount);
   }
 }
 
-interface PricingParams {
-  basePrice: number;
-  quantity: number;
-  customerType: string;
-}
-
-interface PricingResult {
-  unitPrice: number;
-  totalPrice: number;
-  discount: number;
-  tierName: string;
-}
+module.exports = { ProductPricingCalculator };
 ```
 
 ## TDD Best Practices
@@ -174,7 +172,7 @@ Begin with the simplest test case and gradually add complexity.
 
 ### 2. One Assertion Per Test
 
-```typescript
+```javascript
 // ❌ Bad - Multiple assertions testing different things
 it('should validate and format price', () => {
   expect(validatePrice(-100)).toBe(false);
@@ -193,7 +191,7 @@ it('should format price with currency symbol', () => {
 
 ### 3. Test Behavior, Not Implementation
 
-```typescript
+```javascript
 // ❌ Bad - Testing implementation details
 it('should call calculateDiscount method', () => {
   const spy = jest.spyOn(calculator, 'calculateDiscount');
@@ -210,7 +208,7 @@ it('should apply discount for bulk orders', () => {
 
 ### 4. Use Descriptive Test Names
 
-```typescript
+```javascript
 // ❌ Bad
 it('should work', () => {});
 it('test case 1', () => {});
@@ -222,7 +220,7 @@ it('should throw error when quantity is negative', () => {});
 
 ### 5. Follow AAA Pattern
 
-```typescript
+```javascript
 it('should calculate bulk pricing for large orders', () => {
   // Arrange
   const calculator = new ProductPricingCalculator();
@@ -245,8 +243,8 @@ it('should calculate bulk pricing for large orders', () => {
 
 ### Step 1: Test First
 
-```typescript
-// ProductCard.test.tsx
+```javascript
+// ProductCard.spec.js
 import { render, screen } from '@testing-library/react';
 import { ProductCard } from './ProductCard';
 
@@ -269,17 +267,9 @@ describe('ProductCard', () => {
 
 ### Step 2: Implement Component
 
-```typescript
-// ProductCard.tsx
-interface ProductCardProps {
-  product: {
-    name: string;
-    price: number;
-    unit: string;
-  };
-}
-
-export function ProductCard({ product }: ProductCardProps) {
+```javascript
+// ProductCard.js
+export function ProductCard({ product }) {
   return (
     <div className="product-card">
       <h3>{product.name}</h3>
@@ -296,9 +286,9 @@ export function ProductCard({ product }: ProductCardProps) {
 
 ### Step 1: Define Entity Behavior
 
-```typescript
-// product.test.ts
-import { Product } from './product';
+```javascript
+// product.spec.js
+const { Product } = require('./product');
 
 describe('Product Entity', () => {
   describe('creation', () => {
@@ -333,16 +323,16 @@ describe('Product Entity', () => {
 
 ### Step 2: Implement Entity
 
-```typescript
-// product.ts
-import { Result } from '@/shared/result';
+```javascript
+// product.js
+const { Result } = require('@/shared/result');
 
-export class Product {
-  private constructor(
-    private readonly props: ProductProps
-  ) {}
+class Product {
+  constructor(props) {
+    this.props = props;
+  }
 
-  static create(props: ProductProps): Result<Product> {
+  static create(props) {
     if (props.price < 0) {
       return Result.fail('Price must be positive');
     }
@@ -354,27 +344,21 @@ export class Product {
     return Result.ok(new Product(props));
   }
 
-  get name(): string { return this.props.name; }
-  get sku(): string { return this.props.sku; }
-  get price(): number { return this.props.price; }
-  get unit(): string { return this.props.unit; }
-  get category(): string { return this.props.category; }
+  get name() { return this.props.name; }
+  get sku() { return this.props.sku; }
+  get price() { return this.props.price; }
+  get unit() { return this.props.unit; }
+  get category() { return this.props.category; }
 }
 
-interface ProductProps {
-  name: string;
-  sku: string;
-  price: number;
-  unit: string;
-  category: string;
-}
+module.exports = { Product };
 ```
 
 ## Common TDD Patterns
 
 ### 1. Testing Validation
 
-```typescript
+```javascript
 describe('IndonesianPhoneNumber', () => {
   it.each([
     ['+628123456789', true],
@@ -390,7 +374,7 @@ describe('IndonesianPhoneNumber', () => {
 
 ### 2. Testing Async Operations
 
-```typescript
+```javascript
 describe('ProductRepository', () => {
   it('should fetch product by ID', async () => {
     const repository = new ProductRepository();
@@ -405,7 +389,7 @@ describe('ProductRepository', () => {
 
 ### 3. Testing with Mocks
 
-```typescript
+```javascript
 describe('OrderService', () => {
   it('should send email after order creation', async () => {
     const mockEmailService = {
@@ -421,6 +405,140 @@ describe('OrderService', () => {
         to: orderData.customerEmail
       })
     );
+  });
+});
+```
+
+## Performance Testing with TDD
+
+### Writing Performance Benchmarks
+
+Performance tests use the `.bench.js` suffix and are located in the `benchmarks/` directory:
+
+```javascript
+// benchmarks/suites/api/product-search.bench.js
+const { ProductSearchService } = require('@/services/product-search');
+const { benchmark } = require('@/benchmarks/helpers');
+
+describe('ProductSearchService Performance', () => {
+  const searchService = new ProductSearchService();
+  
+  benchmark('should search products within 100ms', async () => {
+    const results = await searchService.search('besi beton');
+    return results;
+  }, {
+    maxDuration: 100, // milliseconds
+    iterations: 1000
+  });
+
+  benchmark('should handle concurrent searches', async () => {
+    const searches = Array(10).fill(null).map(() => 
+      searchService.search('steel plate')
+    );
+    return Promise.all(searches);
+  }, {
+    maxDuration: 500,
+    iterations: 100
+  });
+});
+```
+
+### Running Performance Tests
+
+```bash
+# Run all benchmarks
+npm run benchmark
+
+# Run specific benchmark suite
+npm run benchmark -- api/product-search
+
+# Compare with baseline
+npm run benchmark:compare
+```
+
+## Testing Infrastructure Components
+
+### Health Check Testing
+
+```javascript
+// src/health/checks/database-check.spec.js
+const { DatabaseHealthCheck } = require('./database-check');
+
+describe('DatabaseHealthCheck', () => {
+  it('should report healthy when database is accessible', async () => {
+    const check = new DatabaseHealthCheck();
+    const result = await check.execute();
+    
+    expect(result.status).toBe('healthy');
+    expect(result.latency).toBeLessThan(100);
+  });
+
+  it('should report unhealthy on connection failure', async () => {
+    const check = new DatabaseHealthCheck({
+      connectionString: 'invalid://connection'
+    });
+    const result = await check.execute();
+    
+    expect(result.status).toBe('unhealthy');
+    expect(result.error).toBeDefined();
+  });
+});
+```
+
+### Rate Limiting Testing
+
+```javascript
+// src/infrastructure/rate-limiting/strategies/token-bucket.spec.js
+const { TokenBucket } = require('./token-bucket');
+
+describe('TokenBucket', () => {
+  it('should allow requests within rate limit', () => {
+    const bucket = new TokenBucket({ 
+      capacity: 10, 
+      refillRate: 2 // 2 tokens per second 
+    });
+    
+    for (let i = 0; i < 10; i++) {
+      expect(bucket.consume()).toBe(true);
+    }
+    
+    // 11th request should fail
+    expect(bucket.consume()).toBe(false);
+  });
+});
+```
+
+### Cache Testing
+
+```javascript
+// src/infrastructure/cache/providers/redis/redis-cache.spec.js
+const { RedisCache } = require('./redis-cache');
+
+describe('RedisCache', () => {
+  let cache;
+  
+  beforeEach(() => {
+    cache = new RedisCache({ mock: true });
+  });
+  
+  it('should store and retrieve values', async () => {
+    await cache.set('product:123', { name: 'Steel Bar', price: 85000 });
+    const value = await cache.get('product:123');
+    
+    expect(value).toEqual({ name: 'Steel Bar', price: 85000 });
+  });
+  
+  it('should respect TTL', async () => {
+    await cache.set('temp:123', 'temporary', { ttl: 1 }); // 1 second
+    
+    // Value should exist immediately
+    expect(await cache.get('temp:123')).toBe('temporary');
+    
+    // Wait for expiration
+    await new Promise(resolve => setTimeout(resolve, 1100));
+    
+    // Value should be gone
+    expect(await cache.get('temp:123')).toBeNull();
   });
 });
 ```
@@ -450,4 +568,5 @@ After tests pass:
 
 - [Test-Driven Development by Example - Kent Beck](https://www.amazon.com/Test-Driven-Development-Kent-Beck/dp/0321146530)
 - [Growing Object-Oriented Software, Guided by Tests](https://www.amazon.com/Growing-Object-Oriented-Software-Guided-Tests/dp/0321503627)
-- [TDD in TypeScript](https://www.typescriptlang.org/docs/handbook/testing.html)
+- [Jest Documentation](https://jestjs.io/docs/getting-started)
+- [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/)
