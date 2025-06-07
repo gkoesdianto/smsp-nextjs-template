@@ -771,8 +771,8 @@ This structure ensures:
 
 ### Improved Conventions
 
-- Standardized test file naming (`.spec.js`)
-- Performance test files (`.bench.js`)
+- Standardized test file naming (`.spec.ts`)
+- Performance test files (`.bench.ts`)
 - Consistent directory structure across all domains
 
 ### Enhanced 12-Factor Compliance
