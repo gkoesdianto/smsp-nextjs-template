@@ -132,11 +132,6 @@ smsp-storefront/
 │   │   ├── business.ts           # Business constants
 │   │   └── indonesia.ts          # Indonesian-specific constants
 │   ├── environment/
-│   │   ├── .env.example
-│   │   ├── .env.development
-│   │   ├── .env.test             # Test environment vars
-│   │   ├── .env.staging
-│   │   ├── .env.production
 │   │   └── schema.ts             # Environment validation with Zod
 │   ├── features/                 # Feature flag configuration
 │   │   ├── index.ts              # Feature flag aggregator
@@ -536,6 +531,11 @@ smsp-storefront/
 ├── .prettierrc               # Prettier configuration
 ├── .gitignore
 ├── .env.example              # Environment template
+├── .env.local                # Local environment variables (git-ignored)
+├── .env.development          # Development environment variables
+├── .env.test                 # Test environment variables
+├── .env.staging              # Staging environment variables
+├── .env.production           # Production environment variables
 ├── Dockerfile                # Production Dockerfile
 ├── docker-compose.yml        # Local development
 ├── docker-compose.test.yml   # Test environment
@@ -859,6 +859,8 @@ When changing project structure:
 
 ### Environment Configuration
 
+- Environment files (`.env.*`) located in the project root directory
+- Schema validation in `config/environment/schema.ts` using Zod
 - Dual environment schema approach (MVP vs Production)
 - Runtime validation using Zod
 - Separation of public (client-side) and server-side configs
@@ -1023,8 +1025,8 @@ The directory structure now fully supports all 12 factors:
 #### III. Config
 
 - Environment-based configuration with schema validation
-- `.env.*` files for different environments
-- Zod schema for config validation
+- `.env.*` files in root directory for different environments
+- Zod schema for config validation in `config/environment/schema.ts`
 
 #### IV. Backing Services
 

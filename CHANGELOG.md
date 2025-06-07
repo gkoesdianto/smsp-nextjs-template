@@ -10,6 +10,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Documentation sync checking script (`npm run docs:check-sync`) to verify consistency across documentation files
+
+### Fixed
+
+- Corrected documentation to accurately show `.env.*` files in root directory instead of `config/environment/`
+  - Updated `docs/architecture/project-structure.md` to reflect correct file locations
+  - Added all environment file types to root directory structure
+  - Clarified that only `schema.ts` remains in `config/environment/`
 - Initial Next.js 15.1.0 project setup with App Router
 - Domain-Driven Design (DDD) architecture implementation
   - Created 8 domain contexts: account, commerce, approval, compliance, logistics, support, content, marketing
