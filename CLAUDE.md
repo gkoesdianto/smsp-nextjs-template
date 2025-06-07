@@ -18,7 +18,7 @@ This document provides project-specific context and instructions for Claude Code
 
 ## Project Overview
 
-This is a Next.js 15 e-commerce storefront project built with:
+This is a Next.js 15 e-commerce storefront project (v2.2) built with:
 
 - **Framework**: Next.js 15.1.0 with App Router
 - **UI Library**: React 18 with shadcn/ui components
@@ -31,26 +31,71 @@ This is a Next.js 15 e-commerce storefront project built with:
 - **Visual Testing**: Playwright visual regression, Storybook for components
 - **Architecture**: Domain-Driven Design (DDD)
 - **Development Approach**: Test-Driven Development (TDD)
+- **Deployment**: DigitalOcean App Platform optimized
+- **Compliance**: Full 12-factor app methodology
 
-## Project Structure
+## Project Structure (v2.2)
 
 ```txt
-src/
-├── app/                    # Next.js app router pages
-├── application/           # Application services layer
-├── config/               # Configuration files
-├── domains/              # DDD domain layer
-│   ├── account/
-│   ├── approval/
-│   ├── commerce/
-│   ├── compliance/
-│   ├── content/
-│   ├── logistics/
-│   ├── marketing/
-│   └── support/
-├── infrastructure/       # External services, APIs
-├── presentation/        # UI components, hooks
-└── types/              # TypeScript type definitions
+smsp-storefront/
+├── .github/                      # GitHub Actions and templates
+├── .husky/                       # Git hooks for TDD enforcement
+├── .docker/                      # Docker configurations
+├── .digitalocean/               # DigitalOcean specific configs
+├── .storybook/                  # Storybook configuration
+├── .playwright/                 # Playwright test configuration
+│   └── screenshots/            # Visual regression baselines
+├── .vscode/                     # VSCode settings for team
+├── config/                      # Configuration files
+│   ├── constants/              # API endpoints, features, business rules
+│   ├── environment/            # Environment configs with Zod validation
+│   └── features/               # Feature flags by domain
+├── public/                      # Static assets (CDN-ready)
+│   ├── icons/
+│   ├── images/
+│   ├── documents/
+│   └── locales/                # i18n static translations
+├── migrations/                  # Database migrations
+├── benchmarks/                  # Performance benchmarks
+├── src/
+│   ├── app/                    # Next.js App Router pages
+│   ├── __tests__/              # Integration tests
+│   ├── health/                 # Health check endpoints
+│   ├── domains/                # DDD domain layer
+│   │   ├── account/
+│   │   ├── approval/
+│   │   ├── commerce/
+│   │   ├── compliance/
+│   │   ├── content/
+│   │   ├── logistics/
+│   │   ├── marketing/
+│   │   ├── support/
+│   │   └── shared/            # Shared kernel
+│   ├── application/           # Application services layer
+│   ├── infrastructure/        # External services, APIs
+│   │   ├── repositories/      # Repository implementations
+│   │   ├── integrations/      # External service integrations
+│   │   ├── search/            # Search infrastructure
+│   │   ├── seo/               # SEO infrastructure
+│   │   ├── analytics/         # Analytics infrastructure
+│   │   ├── pwa/               # PWA infrastructure
+│   │   ├── cache/             # Caching infrastructure
+│   │   └── rate-limiting/     # Rate limiting
+│   ├── presentation/          # UI layer
+│   │   ├── components/        # React components
+│   │   │   ├── features/      # Feature-specific components
+│   │   │   ├── shared/        # Shared components
+│   │   │   └── ui/            # Base UI components (shadcn)
+│   │   ├── layouts/           # Layout components
+│   │   ├── pages/             # Page-level compositions
+│   │   └── hooks/             # React hooks
+│   └── types/                 # TypeScript type definitions
+├── e2e/                       # E2E tests (Playwright)
+│   ├── specs/
+│   └── visual/                # Visual regression tests
+├── scripts/                   # Utility scripts
+├── docs/                      # Documentation
+└── monitoring/                # Monitoring configs
 ```
 
 ## Development Commands
@@ -97,6 +142,22 @@ npm run storybook
 
 # Build Storybook for deployment
 npm run build-storybook
+
+# Database migrations
+npm run migration:create -- [migration-name]  # Create new migration
+npm run migration:up                          # Run pending migrations
+npm run migration:down                        # Rollback last migration
+npm run migration:status                      # Check migration status
+
+# Performance benchmarks
+npm run benchmark                             # Run all benchmarks
+npm run benchmark -- [suite-name]            # Run specific benchmark
+npm run benchmark:compare                     # Compare with baseline
+npm run benchmark:update-baseline            # Update baseline
+
+# Deployment commands
+make deploy-staging                          # Deploy to staging
+make deploy-production                       # Deploy to production
 ```
 
 ## Test-Driven Development (TDD) Guidelines
@@ -209,9 +270,13 @@ describe('EntityName', () => {
 
 - **Files**: kebab-case with `.ts` or `.tsx` extension (e.g., `product-repository.ts`)
 - **Test Files**: kebab-case with `.spec.ts` or `.spec.tsx` suffix (e.g., `product-repository.spec.ts`)
+- **Performance Tests**: kebab-case with `.bench.ts` suffix (e.g., `product-search.bench.ts`)
+- **Story Files**: kebab-case with `.stories.tsx` suffix (e.g., `button.stories.tsx`)
 - **Directories**: kebab-case (e.g., `value-objects/`)
 - **Components**: PascalCase folders (e.g., `ProductGrid/`)
 - **Types**: PascalCase for interfaces and types (e.g., `IProductRepository`, `ProductType`)
+- **Constants**: UPPER_SNAKE_CASE for exported constants
+- **Feature Flags**: camelCase naming (e.g., `productCatalog`, `shoppingCart`)
 
 ## Code Style Guidelines
 
@@ -297,3 +362,95 @@ describe('EntityName', () => {
   - Review visual diffs before merging PRs
   - Update baselines only for intentional design changes
 - **Future Enhancement**: Chromatic integration planned when project scales
+
+## Infrastructure and Production Features
+
+### Health Checks
+
+- Comprehensive health monitoring at `/health` endpoints
+- Readiness and liveness probes for Kubernetes
+- Individual checks for database, Redis, external APIs, disk space
+
+### Rate Limiting
+
+- API protection with configurable strategies (token bucket, sliding window)
+- Separate limits for authentication and general API endpoints
+- Middleware integration for automatic enforcement
+
+### Caching Infrastructure
+
+- Multi-provider support (Redis, memory, CDN)
+- Cache-aside and write-through strategies
+- Automatic cache invalidation
+
+### Database Migrations
+
+- Version-controlled schema changes
+- Up/down migration support
+- Migration status tracking
+- Automatic migration running in CI/CD
+
+### Performance Benchmarking
+
+- Baseline performance tracking
+- API, rendering, and database query benchmarks
+- Automated performance regression detection
+
+## Configuration Structure
+
+### Environment Configuration
+
+- Dual environment schema approach (MVP vs Production)
+- Runtime validation using Zod
+- Separation of public (client-side) and server-side configs
+- Helper functions: `isProduction`, `isDevelopment`, `isTest`
+
+### Feature Flag System
+
+Feature flags are organized by domain in `config/features/`:
+
+```typescript
+// Example from config/features/commerce.ts
+export const COMMERCE_FEATURES: CommerceFeatures = {
+  productCatalog: true,      // Phase 1 MVP
+  shoppingCart: false,       // Phase 2
+  advancedSearch: false,     // Phase 3
+  bulkOrdering: false,       // Phase 4
+};
+```
+
+### Usage
+
+```typescript
+import { isCommerceFeatureEnabled } from '@/config/features';
+
+if (isCommerceFeatureEnabled('productCatalog')) {
+  // Feature is enabled
+}
+```
+
+### Indonesia-Specific Configuration
+
+- Comprehensive constants for Indonesian market
+- Province data, phone formats, document formats (KTP, NPWP)
+- Tax rates and calculations
+- Banking information
+- National holidays
+- E-invoicing requirements
+
+## 12-Factor App Compliance
+
+This project follows all 12 factors:
+
+1. **Codebase**: Single codebase in Git
+2. **Dependencies**: Explicitly declared in package.json
+3. **Config**: Environment-based with validation
+4. **Backing Services**: Treated as attached resources
+5. **Build, Release, Run**: Docker-based separation
+6. **Processes**: Stateless application design
+7. **Port Binding**: Self-contained Next.js server
+8. **Concurrency**: Horizontal scaling ready
+9. **Disposability**: Fast startup, graceful shutdown
+10. **Dev/Prod Parity**: Docker ensures consistency
+11. **Logs**: Structured logging to stdout
+12. **Admin Processes**: Scripts in `scripts/` directory

@@ -33,7 +33,7 @@ This document outlines the enhanced, TDD-focused, production-ready directory str
 - **Directories**: Use kebab-case for all directories (e.g., `value-objects/`)
 - **Components**: Component directories use PascalCase only for the folder name (e.g., `ProductGrid/`)
 - **Constants**: UPPER_SNAKE_CASE for exported constants
-- **Feature Flags**: UPPER_SNAKE_CASE with `FF_` prefix (e.g., `FF_ENABLE_CHAT`)
+- **Feature Flags**: camelCase naming (e.g., `productCatalog`, `shoppingCart`)
 
 ## Complete Directory Structure
 
@@ -530,27 +530,23 @@ smsp-storefront/
 
 ```typescript
 // config/features/commerce.ts
-export const COMMERCE_FEATURES = {
-  FF_PRODUCT_CATALOG: true,
-  FF_ADVANCED_SEARCH: false,
-  FF_CART_PERSISTENCE: true,
-  FF_CHECKOUT_FLOW: false,
-  FF_PAYMENT_GATEWAY: false,
-  FF_RFQ_SYSTEM: false,
+export const COMMERCE_FEATURES: CommerceFeatures = {
+  productCatalog: true,
+  productDetails: true,
+  shoppingCart: false,
+  checkout: false,
+  advancedSearch: false,
+  bulkOrdering: false,
 } as const;
 
 // config/features/index.ts
 import { COMMERCE_FEATURES } from './commerce';
 import { ACCOUNT_FEATURES } from './accounts';
-import { EXPERIMENTAL_FEATURES } from './experimental';
+// ... other imports
 
-export const FEATURES = {
-  ...COMMERCE_FEATURES,
-  ...ACCOUNT_FEATURES,
-  ...EXPERIMENTAL_FEATURES,
-  // Override with environment-specific flags
-  ...(process.env.FEATURE_OVERRIDES ? JSON.parse(process.env.FEATURE_OVERRIDES) : {})
-} as const;
+// Type-safe feature check functions
+export const isCommerceFeatureEnabled = (feature: keyof typeof COMMERCE_FEATURES): boolean => 
+  COMMERCE_FEATURES[feature];
 ```
 
 ### 3. DigitalOcean Optimization
@@ -577,14 +573,18 @@ export const FEATURES = {
 
 ```typescript
 // Domain-based feature toggling
-import { FEATURES } from '@/config/features';
+import { isCommerceFeatureEnabled } from '@/config/features';
 
-if (FEATURES.FF_PRODUCT_CATALOG) {
+if (isCommerceFeatureEnabled('productCatalog')) {
   // Render product catalog
 }
 
-// Environment-based overrides
-// Set FEATURE_OVERRIDES='{"FF_PAYMENT_GATEWAY":true}' in staging
+// Direct import for specific domains
+import { COMMERCE_FEATURES } from '@/config/features/commerce';
+
+if (COMMERCE_FEATURES.shoppingCart) {
+  // Render shopping cart
+}
 
 // Release grouping (optional)
 import { MVP_FEATURES } from '@/config/features/releases/mvp';
@@ -723,7 +723,7 @@ npm run test:visual:update
 # 6. Monitor and iterate
 
 # Quick enable/disable via environment
-FEATURE_OVERRIDES='{"FF_NEW_FEATURE":true}' npm run dev
+FEATURE_OVERRIDES='{"shoppingCart":true}' npm run dev
 ```
 
 ### 4. Database Migration Workflow
