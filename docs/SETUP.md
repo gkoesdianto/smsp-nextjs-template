@@ -193,23 +193,80 @@ The project uses a comprehensive environment configuration system with:
 - Security headers configuration ready
 - CORS and CSRF protection planned
 
-## Next Steps
+## Feature Development
 
-1. **Testing Infrastructure** (Task 2) - IN PROGRESS
-   - ✅ Jest and React Testing Library setup (completed)
-   - ✅ Storybook for component documentation and testing (completed)
-   - ✅ Playwright for E2E and visual regression tests (completed)
-   - ✅ TDD methodology implementation (demonstrated with Button component)
-   - ✅ Visual regression testing workflow (completed)
+### Domain-Based Feature Management
 
-2. **UI Component Library** (Task 3)
-   - shadcn/ui installation and configuration
-   - Custom theme for SMS Perkasa branding
+The project uses a flexible, domain-based feature flag system that allows independent feature enablement across environments:
 
-3. **GraphQL Integration** (Task 9)
-   - Apollo Client setup
-   - GraphQL schema definition
-   - Query and mutation implementations
+```javascript
+// config/features/commerce.js
+export const COMMERCE_FEATURES = {
+  FF_PRODUCT_CATALOG: true,      // Basic product browsing
+  FF_ADVANCED_SEARCH: false,     // Elasticsearch integration
+  FF_CART_PERSISTENCE: true,     // Shopping cart functionality
+  FF_CHECKOUT_FLOW: false,       // Full checkout process
+  FF_PAYMENT_GATEWAY: false,     // Payment processing
+  FF_RFQ_SYSTEM: false,         // Request for quote
+};
+
+// Enable features via environment variables
+FEATURE_OVERRIDES='{"FF_PAYMENT_GATEWAY":true}' npm run dev
+```
+
+### Feature Domains
+
+1. **Commerce Features** (`config/features/commerce.js`)
+   - Product catalog and browsing
+   - Shopping cart functionality
+   - Checkout and payment processing
+   - Request for Quote (RFQ) system
+
+2. **Account Features** (`config/features/accounts.js`)
+   - User authentication
+   - Individual vs company accounts
+   - Account upgrade workflows
+   - Multi-user management
+
+3. **Content Features** (`config/features/content.js`)
+   - Blog and article management
+   - Career postings
+   - Company information pages
+
+4. **Marketing Features** (`config/features/marketing.js`)
+   - Campaign management
+   - A/B testing framework
+   - Lead capture and scoring
+   - Email marketing integration
+
+5. **Support Features** (`config/features/support.js`)
+   - Live chat (Chatwoot)
+   - Ticket system
+   - FAQ management
+
+6. **Compliance Features** (`config/features/compliance.js`)
+   - Tax calculation (e-Faktur)
+   - Certificate management
+   - Regulatory compliance
+
+7. **Logistics Features** (`config/features/logistics.js`)
+   - Shipping calculation
+   - Multi-warehouse management
+   - Inter-island routing
+
+8. **Analytics Features** (`config/features/analytics.js`)
+   - Google Analytics integration
+   - Custom event tracking
+   - Conversion monitoring
+
+### Feature Development Workflow
+
+1. **Add Feature Flag**: Define in appropriate domain file
+2. **Develop with TDD**: Write tests first, then implementation
+3. **Deploy Disabled**: Ship with feature flag off
+4. **Test in Staging**: Enable for testing environments
+5. **Gradual Rollout**: Progressive production enablement
+6. **Monitor & Iterate**: Track metrics and adjust
 
 ## Conventions
 

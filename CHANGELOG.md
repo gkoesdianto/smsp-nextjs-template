@@ -72,6 +72,52 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Sensitive configuration excluded from version control
 - Type-safe configuration with runtime validation
 
+### Infrastructure Updates
+
+- Enhanced project directory structure to v2.0
+  - TDD-first approach with colocated test files
+  - Domain-based feature flag system (replacing phase-based approach)
+  - Storybook and Playwright visual regression integration
+  - DigitalOcean deployment optimizations
+  - Enhanced developer experience with VSCode configs and Git hooks
+  - Indonesian market-specific utilities
+  - PWA support structure
+
+### Feature Management
+
+- Implemented domain-based feature flags for flexible development:
+  - `commerce.js` - Product catalog, cart, checkout features
+  - `accounts.js` - Authentication and user management features
+  - `content.js` - Blog and CMS features
+  - `marketing.js` - Campaign and lead management features
+  - `support.js` - Chat and ticket system features
+  - `compliance.js` - Tax and regulatory features
+  - `logistics.js` - Shipping and inventory features
+  - `analytics.js` - Tracking and reporting features
+  - `experimental.js` - Beta features for testing
+- Environment variable overrides for quick feature toggling
+- Optional release groupings without rigid phase coupling
+
 ## [0.1.0] - Initial Release (Planned)
 
-- Phase 1 MVP: Static product catalog and company information site
+### MVP Features (Domain-Based)
+
+**Commerce Domain**:
+
+- Static product catalog with categories
+- Basic product search and filtering
+- Product detail pages with specifications
+
+**Content Domain**:
+
+- Company information pages
+- Static content management
+- SEO optimization
+
+**Marketing Domain**:
+
+- Homepage with marketing sections
+- Lead capture forms
+- Basic analytics tracking
+
+This release focuses on establishing the foundation with key commerce and content features, with other domains prepared for gradual feature enablement.

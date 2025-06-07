@@ -87,40 +87,73 @@ src/
 - [CLAUDE.md](CLAUDE.md) - AI assistant guidelines
 - [CHANGELOG.md](CHANGELOG.md) - Version history
 
-## Features (Planned)
+## Features
 
-### Phase 1: MVP (Current)
-- [ ] Static product catalog
-- [ ] Company information pages
-- [ ] Product search and filtering
-- [ ] Mobile-responsive design
-- [ ] SEO optimization
+The platform uses a domain-based feature flag system for agile development and gradual rollouts:
 
-### Phase 2: Content & Search
-- [ ] Blog/CMS system
+### Commerce Domain
+- [ ] Product catalog with real-time inventory
 - [ ] Advanced search with Elasticsearch
-- [ ] Marketing landing pages
+- [ ] Shopping cart with persistence
+- [ ] Checkout and order management
+- [ ] Request for Quote (RFQ) system
+- [ ] Bulk pricing and tiered discounts
+
+### Account Management
+- [ ] User authentication (Email/Google/Phone)
+- [ ] Individual vs Company accounts
+- [ ] Account upgrade workflows
+- [ ] Multi-user company management
+- [ ] Role-based permissions (RBAC)
+- [ ] Credit limit management
+
+### Content & Marketing
+- [ ] Blog/CMS system
+- [ ] Career postings
+- [ ] Marketing campaign management
+- [ ] A/B testing framework
+- [ ] Lead capture and scoring
 - [ ] Email marketing integration
 
-### Phase 3: Customer Support
-- [ ] Live chat (Chatwoot)
-- [ ] WhatsApp Business integration
+### Customer Support
+- [ ] Live chat (Chatwoot integration)
+- [ ] WhatsApp Business API
 - [ ] Support ticket system
 - [ ] FAQ management
+- [ ] Agent assignment and routing
 
-### Phase 4: E-commerce
-- [ ] User authentication
-- [ ] Shopping cart
-- [ ] Order management
-- [ ] Payment integration (Midtrans)
-- [ ] Multi-user company accounts
-
-### Phase 5: Advanced Features
-- [ ] Approval workflows
-- [ ] Budget management
-- [ ] Tax compliance (e-Faktur)
+### Compliance & Logistics
+- [ ] Indonesian tax calculation (PPN)
+- [ ] E-Faktur integration
+- [ ] Certificate management (SNI)
 - [ ] Multi-warehouse inventory
-- [ ] Analytics dashboard
+- [ ] Inter-island shipping optimization
+- [ ] Carrier integration (JNE, TIKI, Anteraja)
+
+### Analytics & Monitoring
+- [ ] Google Analytics 4 integration
+- [ ] Custom event tracking
+- [ ] Conversion monitoring
+- [ ] Performance metrics
+- [ ] User behavior analytics
+
+### Feature Management
+
+Enable features independently via environment variables:
+```bash
+# Enable payment gateway in staging
+FEATURE_OVERRIDES='{"FF_PAYMENT_GATEWAY":true}' npm run dev
+```
+
+Features are organized by domain in `config/features/`:
+- `commerce.js` - Product, cart, checkout features
+- `accounts.js` - Authentication and user management
+- `content.js` - CMS and blog features
+- `marketing.js` - Campaign and lead management
+- `support.js` - Chat and ticket features
+- `compliance.js` - Tax and regulatory features
+- `logistics.js` - Shipping and inventory features
+- `analytics.js` - Tracking and reporting features
 
 ## Indonesian Market Features
 
