@@ -1,8 +1,14 @@
-# SMS Perkasa B2B Platform - Production-Ready Directory Structure v2.1
+# SMS Perkasa B2B Platform - Production-Ready Directory Structure v2.2
 
 This document outlines the enhanced, TDD-focused, production-ready directory structure for the SMS Perkasa B2B steel products platform. This structure is optimized for Test-Driven Development, 12-factor app methodology, DigitalOcean deployment, and collaborative development.
 
-## Key Enhancements from v2.0
+## Key Enhancements from v2.1
+
+1. **Enhanced Presentation Layer**: Added layouts and pages sections for better component organization
+2. **Improved Storybook Structure**: Clear separation of layout and page-level component stories
+3. **Domain-Aligned Page Organization**: Page components organized by DDD domains
+
+## Previous Enhancements (v2.0 → v2.1)
 
 1. **Enhanced Production Readiness**: Health checks, rate limiting, caching infrastructure
 2. **Database Lifecycle Management**: Migration scripts and versioning
@@ -372,6 +378,58 @@ smsp-storefront/
 │   │   │   │
 │   │   │   └── ui/              # Base UI Components (shadcn) with stories
 │   │   │       └── [UI components with stories]
+│   │   │
+│   │   ├── layouts/            # Layout Components with tests & stories
+│   │   │   ├── MainLayout/
+│   │   │   │   ├── MainLayout.tsx
+│   │   │   │   ├── MainLayout.spec.tsx
+│   │   │   │   ├── MainLayout.stories.tsx
+│   │   │   │   └── index.ts
+│   │   │   ├── AuthLayout/
+│   │   │   │   ├── AuthLayout.tsx
+│   │   │   │   ├── AuthLayout.spec.tsx
+│   │   │   │   ├── AuthLayout.stories.tsx
+│   │   │   │   └── index.ts
+│   │   │   ├── AdminLayout/
+│   │   │   │   ├── AdminLayout.tsx
+│   │   │   │   ├── AdminLayout.spec.tsx
+│   │   │   │   ├── AdminLayout.stories.tsx
+│   │   │   │   └── index.ts
+│   │   │   └── CheckoutLayout/
+│   │   │       ├── CheckoutLayout.tsx
+│   │   │       ├── CheckoutLayout.spec.tsx
+│   │   │       ├── CheckoutLayout.stories.tsx
+│   │   │       └── index.ts
+│   │   │
+│   │   ├── pages/              # Page-level Component Compositions with stories
+│   │   │   ├── commerce/
+│   │   │   │   ├── ProductListingPage/
+│   │   │   │   │   ├── ProductListingPage.tsx
+│   │   │   │   │   ├── ProductListingPage.spec.tsx
+│   │   │   │   │   ├── ProductListingPage.stories.tsx
+│   │   │   │   │   └── index.ts
+│   │   │   │   ├── ProductDetailPage/
+│   │   │   │   │   ├── ProductDetailPage.tsx
+│   │   │   │   │   ├── ProductDetailPage.spec.tsx
+│   │   │   │   │   ├── ProductDetailPage.stories.tsx
+│   │   │   │   │   └── index.ts
+│   │   │   │   └── CartPage/
+│   │   │   │       ├── CartPage.tsx
+│   │   │   │       ├── CartPage.spec.tsx
+│   │   │   │       ├── CartPage.stories.tsx
+│   │   │   │       └── index.ts
+│   │   │   ├── account/
+│   │   │   │   ├── LoginPage/
+│   │   │   │   │   ├── LoginPage.tsx
+│   │   │   │   │   ├── LoginPage.spec.tsx
+│   │   │   │   │   ├── LoginPage.stories.tsx
+│   │   │   │   │   └── index.ts
+│   │   │   │   └── ProfilePage/
+│   │   │   │       ├── ProfilePage.tsx
+│   │   │   │       ├── ProfilePage.spec.tsx
+│   │   │   │       ├── ProfilePage.stories.tsx
+│   │   │   │       └── index.ts
+│   │   │   └── [other domains following same pattern]
 │   │   │
 │   │   ├── hooks/              # React Hooks with tests
 │   │   │   ├── account/
@@ -758,6 +816,34 @@ This structure ensures:
 - **Enhanced reliability** with health checks, rate limiting, and caching
 - **Database lifecycle management** with migration versioning
 - **Performance optimization** with benchmark tracking
+
+## Summary of v2.2 Enhancements
+
+### Presentation Layer Additions
+
+1. **Layouts** (`src/presentation/layouts/`): Dedicated section for layout components
+   - MainLayout: Primary application layout
+   - AuthLayout: Authentication flow layouts
+   - AdminLayout: Administrative interface layouts
+   - CheckoutLayout: E-commerce checkout flow layouts
+
+2. **Pages** (`src/presentation/pages/`): Page-level component compositions
+   - Organized by DDD domains (commerce, account, etc.)
+   - Each page has tests and Storybook stories
+   - Clear separation from feature components
+
+### Improved Component Organization
+
+- **Components**: Atomic and feature-specific components
+- **Layouts**: Structural components for page layouts
+- **Pages**: Full page compositions combining components and layouts
+
+### Benefits
+
+- Better separation of concerns in the presentation layer
+- Clearer Storybook organization with Layout and Page categories
+- Improved reusability of layout components
+- Easier testing of page-level integrations
 
 ## Summary of v2.1 Enhancements
 
