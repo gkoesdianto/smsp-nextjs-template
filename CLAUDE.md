@@ -5,11 +5,13 @@ This document provides project-specific context and instructions for Claude Code
 ## IMPORTANT: Documentation First Approach
 
 **Before starting any task**, Claude Code should:
+
 1. Read the relevant documentation from the `docs/` folder
 2. Understand the existing patterns and conventions
 3. Plan the implementation according to documented guidelines
 
 **After completing any task**, Claude Code should:
+
 1. Update any affected documentation
 2. Create new documentation if implementing new patterns
 3. Ensure documentation stays in sync with the code

@@ -89,20 +89,24 @@ src/
 ## Documentation
 
 ### Development
+
 - [Setup Guide](docs/development/setup.md) - Detailed setup instructions
 - [Testing Strategy](docs/development/testing-strategy.md) - Testing guidelines
 - [TDD Guide](docs/development/tdd-guide.md) - Test-Driven Development guide
 - [Visual Testing](docs/development/visual-testing.md) - Visual regression testing
 
 ### Architecture
+
 - [Directory Structure](docs/architecture/directory-structure.md) - Project organization
 - [Phase Planning](docs/architecture/phase-planning.md) - Development roadmap
 - [Refactoring Analysis](docs/architecture/refactoring-analysis.md) - Structure migration
 
 ### Deployment
+
 - [DigitalOcean Guide](docs/deployment/digitalocean-guide.md) - Deployment instructions
 
 ### Project
+
 - [CLAUDE.md](CLAUDE.md) - AI assistant guidelines
 - [CHANGELOG.md](CHANGELOG.md) - Version history
 

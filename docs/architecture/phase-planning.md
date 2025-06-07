@@ -35,6 +35,7 @@ gantt
 ## Phase 1: MVP Foundation (3 months)
 
 ### Goals
+
 - Launch basic e-commerce functionality
 - Establish brand presence online
 - Begin collecting user data and feedback
@@ -42,6 +43,7 @@ gantt
 ### Core Features
 
 #### Product Catalog
+
 - [ ] Product listing with categories
 - [ ] Basic search functionality
 - [ ] Product detail pages
@@ -49,18 +51,21 @@ gantt
 - [ ] Stock status display
 
 #### Content Management
+
 - [ ] Static pages (About, Contact, Terms)
 - [ ] Basic blog functionality
 - [ ] SEO optimization
 - [ ] Sitemap generation
 
 #### User Interface
+
 - [ ] Responsive design (mobile-first)
 - [ ] Indonesian language support
 - [ ] Basic accessibility features
 - [ ] Print-friendly product sheets
 
 ### Technical Foundation
+
 ```javascript
 // Feature flags for Phase 1
 export const PHASE_1_FEATURES = {
@@ -74,7 +79,8 @@ export const PHASE_1_FEATURES = {
 };
 ```
 
-### Success Metrics
+### Phase 1 Success Metrics
+
 - Site launch within 3 months
 - 1000+ monthly visitors
 - 50+ WhatsApp inquiries
@@ -82,32 +88,37 @@ export const PHASE_1_FEATURES = {
 
 ## Phase 2: Enhanced B2C Experience (3 months)
 
-### Goals
+### Phase 2 Goals
+
 - Improve user experience
 - Increase engagement
 - Prepare for B2B features
 
-### New Features
+### Phase 2 New Features
 
 #### Enhanced Search & Discovery
+
 - [ ] Advanced filtering (price, specs, availability)
 - [ ] Search suggestions
 - [ ] Product comparisons
 - [ ] Recently viewed products
 
 #### User Accounts
+
 - [ ] Basic registration/login
 - [ ] Profile management
 - [ ] Wishlist functionality
 - [ ] Email notifications
 
 #### Customer Engagement
+
 - [ ] Live chat integration
 - [ ] Product reviews/ratings
 - [ ] FAQ system
 - [ ] Newsletter signup
 
-### Technical Additions
+### Phase 2 Technical Additions
+
 ```javascript
 // Additional Phase 2 features
 export const PHASE_2_FEATURES = {
@@ -122,7 +133,8 @@ export const PHASE_2_FEATURES = {
 };
 ```
 
-### Success Metrics
+### Phase 2 Success Metrics
+
 - 5000+ registered users
 - 20% returning visitor rate
 - 100+ product reviews
@@ -130,32 +142,37 @@ export const PHASE_2_FEATURES = {
 
 ## Phase 3: B2B Foundation (4 months)
 
-### Goals
+### Phase 3 Goals
+
 - Enable B2B transactions
 - Implement tiered pricing
 - Support business accounts
 
-### Core B2B Features
+### Phase 3 Core B2B Features
 
 #### Account Management
+
 - [ ] Business account registration
 - [ ] KTP/NPWP validation
 - [ ] Account verification workflow
 - [ ] Multi-user accounts
 
 #### B2B Commerce
+
 - [ ] Tiered pricing (retail/wholesale/distributor)
 - [ ] Minimum order quantities
 - [ ] Quotation system
 - [ ] Basic order management
 
 #### Business Features
+
 - [ ] Tax invoices (Faktur Pajak)
 - [ ] Bulk pricing calculator
 - [ ] Delivery scheduling
 - [ ] Payment terms (NET 30/60)
 
-### Implementation
+### Phase 3 Implementation
+
 ```javascript
 // Phase 3 B2B features
 export const PHASE_3_FEATURES = {
@@ -170,7 +187,8 @@ export const PHASE_3_FEATURES = {
 };
 ```
 
-### Success Metrics
+### Phase 3 Success Metrics
+
 - 200+ verified business accounts
 - 50+ B2B transactions/month
 - Average order value > Rp 10,000,000
@@ -178,32 +196,37 @@ export const PHASE_3_FEATURES = {
 
 ## Phase 4: Advanced B2B Features (3 months)
 
-### Goals
+### Phase 4 Goals
+
 - Streamline B2B operations
 - Improve efficiency
 - Enable self-service
 
-### Advanced Features
+### Phase 4 Advanced Features
 
 #### Order Management
+
 - [ ] Bulk order upload (CSV/Excel)
 - [ ] Recurring orders
 - [ ] Order templates
 - [ ] Advanced order tracking
 
 #### Integration & Automation
+
 - [ ] REST API for partners
 - [ ] Webhook notifications
 - [ ] Automated invoicing
 - [ ] Inventory sync
 
 #### Account Features
+
 - [ ] Credit limit management
 - [ ] Account hierarchies
 - [ ] Approval workflows
 - [ ] Spending analytics
 
-### Technical Enhancements
+### Phase 4 Technical Enhancements
+
 ```javascript
 // Phase 4 advanced features
 export const PHASE_4_FEATURES = {
@@ -218,7 +241,8 @@ export const PHASE_4_FEATURES = {
 };
 ```
 
-### Success Metrics
+### Phase 4 Success Metrics
+
 - 500+ B2B accounts
 - 30% orders via bulk upload
 - API integration with 10+ partners
@@ -226,32 +250,37 @@ export const PHASE_4_FEATURES = {
 
 ## Phase 5: Enterprise Integration (4 months)
 
-### Goals
+### Phase 5 Goals
+
 - Enterprise-grade features
 - Deep integrations
 - Advanced analytics
 
-### Enterprise Features
+### Phase 5 Enterprise Features
 
 #### ERP Integration
+
 - [ ] SAP connector
 - [ ] Oracle integration
 - [ ] Custom ERP APIs
 - [ ] Real-time sync
 
 #### Advanced Analytics
+
 - [ ] Custom dashboards
 - [ ] Predictive analytics
 - [ ] Demand forecasting
 - [ ] ROI tracking
 
 #### Compliance & Security
+
 - [ ] Advanced audit trails
 - [ ] Role-based permissions
 - [ ] Data encryption
 - [ ] Compliance reporting
 
-### Implementation Strategy
+### Phase 5 Implementation Strategy
+
 ```javascript
 // Phase 5 enterprise features
 export const PHASE_5_FEATURES = {
@@ -265,7 +294,8 @@ export const PHASE_5_FEATURES = {
 };
 ```
 
-### Success Metrics
+### Phase 5 Success Metrics
+
 - 50+ enterprise accounts
 - 5+ ERP integrations live
 - 90% automation rate
@@ -273,32 +303,37 @@ export const PHASE_5_FEATURES = {
 
 ## Phase 6: Platform Ecosystem (3 months)
 
-### Goals
+### Phase 6 Goals
+
 - Create marketplace ecosystem
 - Enable partner growth
 - Mobile-first expansion
 
-### Ecosystem Features
+### Phase 6 Ecosystem Features
 
 #### Partner Portal
+
 - [ ] Vendor onboarding
 - [ ] Multi-vendor support
 - [ ] Commission management
 - [ ] Partner analytics
 
 #### Mobile Applications
+
 - [ ] React Native apps
 - [ ] Offline capabilities
 - [ ] Push notifications
 - [ ] Mobile-specific features
 
 #### Advanced Platform
+
 - [ ] AI-powered recommendations
 - [ ] Voice search
 - [ ] AR product visualization
 - [ ] Blockchain supply chain
 
-### Final Feature Set
+### Phase 6 Final Feature Set
+
 ```javascript
 // Phase 6 complete platform
 export const PHASE_6_FEATURES = {
@@ -313,7 +348,8 @@ export const PHASE_6_FEATURES = {
 };
 ```
 
-### Success Metrics
+### Phase 6 Success Metrics
+
 - 10+ active vendors
 - 50k+ mobile app downloads
 - 25% orders via mobile
@@ -329,10 +365,10 @@ import { FEATURES } from '@/config/features';
 
 export function useFeature(featureName: string): boolean {
   // Check environment overrides first
-  const overrides = process.env.FEATURE_OVERRIDES 
-    ? JSON.parse(process.env.FEATURE_OVERRIDES) 
+  const overrides = process.env.FEATURE_OVERRIDES
+    ? JSON.parse(process.env.FEATURE_OVERRIDES)
     : {};
-  
+
   // Return override if exists, otherwise default
   return overrides[featureName] ?? FEATURES[featureName] ?? false;
 }
@@ -340,7 +376,7 @@ export function useFeature(featureName: string): boolean {
 // Usage in components
 function ProductCatalog() {
   const hasAdvancedSearch = useFeature('FF_ADVANCED_SEARCH');
-  
+
   return (
     <div>
       {hasAdvancedSearch ? (
@@ -383,6 +419,7 @@ function ProductCatalog() {
 ### Risk Mitigation
 
 #### Rollback Strategy
+
 ```javascript
 // Quick rollback via environment variable
 FEATURE_OVERRIDES='{"FF_PROBLEMATIC_FEATURE":false}'
@@ -392,6 +429,7 @@ await updateFeatureFlag('FF_PROBLEMATIC_FEATURE', false);
 ```
 
 #### Monitoring Setup
+
 ```javascript
 // Track feature usage
 analytics.track('feature_used', {
