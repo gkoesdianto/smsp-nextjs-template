@@ -29,17 +29,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Updated CLAUDE.md with project guidelines
 - Development tooling
   - ESLint configuration
+  - Tailwind CSS 4.1.8 setup
   - Git flow branching strategy
-- Testing Infrastructure
+- Comprehensive testing infrastructure
   - Jest and React Testing Library configuration
-  - 80% code coverage thresholds
-  - Custom test utilities and Next.js mocks
-  - TDD workflow implementation
-- Component Documentation
-  - Storybook 8.6.14 with Next.js integration
-  - Essential addons (controls, actions, links, a11y)
-  - Story-driven development setup
-  - Sample Button component with tests and stories
+  - Test coverage requirements (80% threshold)
+  - Custom test utilities and render helpers
+  - Sample Button component with TDD implementation
+  - Storybook 8.6.14 for component documentation
+    - Next.js integration
+    - Essential addons (controls, actions, links, a11y)
+    - Viewport presets for responsive testing
+    - Story-driven development setup
+  - Playwright 1.52.0 for E2E and visual regression testing
+    - Multi-browser support (Chromium, Firefox, WebKit)
+    - Separate configurations for E2E and visual tests
+    - Test utilities for accessibility and performance testing
+    - GitHub Actions workflow for automated testing
+    - Sample E2E tests demonstrating TDD approach
+    - Visual regression test examples with baseline management
+    - Indonesian test data fixtures
 
 ### Changed
 
