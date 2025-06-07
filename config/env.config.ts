@@ -47,33 +47,33 @@ const envSchema = z.object({
   GOOGLE_CLIENT_ID: z.string().min(1),
   GOOGLE_CLIENT_SECRET: z.string().min(1),
 
-  // Midtrans Payment Gateway
-  MIDTRANS_SERVER_KEY: z.string().min(1),
-  MIDTRANS_CLIENT_KEY: z.string().min(1),
-  MIDTRANS_MERCHANT_ID: z.string().min(1),
-  MIDTRANS_ENVIRONMENT: z.enum(['sandbox', 'production']).default('sandbox'),
-  MIDTRANS_NOTIFICATION_URL: z.string().url(),
-  NEXT_PUBLIC_MIDTRANS_CLIENT_KEY: z.string().min(1),
-  NEXT_PUBLIC_MIDTRANS_SNAP_URL: z.string().url(),
+  // Midtrans Payment Gateway (Phase 2)
+  MIDTRANS_SERVER_KEY: z.string().min(1).optional(),
+  MIDTRANS_CLIENT_KEY: z.string().min(1).optional(),
+  MIDTRANS_MERCHANT_ID: z.string().min(1).optional(),
+  MIDTRANS_ENVIRONMENT: z.enum(['sandbox', 'production']).default('sandbox').optional(),
+  MIDTRANS_NOTIFICATION_URL: z.string().url().optional(),
+  NEXT_PUBLIC_MIDTRANS_CLIENT_KEY: z.string().min(1).optional(),
+  NEXT_PUBLIC_MIDTRANS_SNAP_URL: z.string().url().optional(),
 
-  // Shipping Providers
-  JNE_API_KEY: z.string().min(1),
-  JNE_API_URL: z.string().url(),
-  JNE_ACCOUNT_NUMBER: z.string().min(1),
-  TIKI_API_KEY: z.string().min(1),
-  TIKI_API_URL: z.string().url(),
-  TIKI_AGENT_KEY: z.string().min(1),
-  ANTERAJA_API_KEY: z.string().min(1),
-  ANTERAJA_API_URL: z.string().url(),
-  ANTERAJA_SECRET_KEY: z.string().min(1),
+  // Shipping Providers (Phase 2)
+  JNE_API_KEY: z.string().min(1).optional(),
+  JNE_API_URL: z.string().url().optional(),
+  JNE_ACCOUNT_NUMBER: z.string().min(1).optional(),
+  TIKI_API_KEY: z.string().min(1).optional(),
+  TIKI_API_URL: z.string().url().optional(),
+  TIKI_AGENT_KEY: z.string().min(1).optional(),
+  ANTERAJA_API_KEY: z.string().min(1).optional(),
+  ANTERAJA_API_URL: z.string().url().optional(),
+  ANTERAJA_SECRET_KEY: z.string().min(1).optional(),
 
-  // Indonesian Tax Integration
-  EFAKTUR_API_URL: z.string().url(),
-  EFAKTUR_KODE_AKTIVASI: z.string().min(1),
-  EFAKTUR_PASSWORD: z.string().min(1),
-  EFAKTUR_NPWP: z.string().regex(/^\d{15}$/),
-  EFAKTUR_CERTIFICATE_PATH: z.string().min(1),
-  EFAKTUR_CERTIFICATE_PASSWORD: z.string().min(1),
+  // Indonesian Tax Integration (Phase 3)
+  EFAKTUR_API_URL: z.string().url().optional(),
+  EFAKTUR_KODE_AKTIVASI: z.string().min(1).optional(),
+  EFAKTUR_PASSWORD: z.string().min(1).optional(),
+  EFAKTUR_NPWP: z.string().regex(/^\d{15}$/).optional(),
+  EFAKTUR_CERTIFICATE_PATH: z.string().min(1).optional(),
+  EFAKTUR_CERTIFICATE_PASSWORD: z.string().min(1).optional(),
 
   // Email Service
   SENDGRID_API_KEY: z.string().min(1),
@@ -85,10 +85,10 @@ const envSchema = z.object({
   ZENZIVA_API_URL: z.string().url(),
   SMS_SENDER_ID: z.string().min(1).max(11),
 
-  // WhatsApp Business API
-  WHATSAPP_API_URL: z.string().url(),
-  WHATSAPP_ACCESS_TOKEN: z.string().min(1),
-  WHATSAPP_PHONE_NUMBER_ID: z.string().min(1),
+  // WhatsApp Business API (Phase 3)
+  WHATSAPP_API_URL: z.string().url().optional(),
+  WHATSAPP_ACCESS_TOKEN: z.string().min(1).optional(),
+  WHATSAPP_PHONE_NUMBER_ID: z.string().min(1).optional(),
 
   // Monitoring (Sentry)
   SENTRY_DSN: z.string().url(),
@@ -102,11 +102,11 @@ const envSchema = z.object({
   DO_MONITORING_TOKEN: z.string().min(1),
   DO_METRICS_ENDPOINT: z.string().url(),
 
-  // Feature Flags
-  UNLEASH_API_URL: z.string().url(),
-  UNLEASH_API_TOKEN: z.string().min(1),
-  UNLEASH_APP_NAME: z.string().min(1),
-  UNLEASH_ENVIRONMENT: z.string().min(1),
+  // Feature Flags (Phase 4)
+  UNLEASH_API_URL: z.string().url().optional(),
+  UNLEASH_API_TOKEN: z.string().min(1).optional(),
+  UNLEASH_APP_NAME: z.string().min(1).optional(),
+  UNLEASH_ENVIRONMENT: z.string().min(1).optional(),
 
   // GraphQL
   GRAPHQL_ENDPOINT: z.string().url(),
@@ -148,11 +148,11 @@ const envSchema = z.object({
   GOOGLE_ANALYTICS_ID: z.string().min(1),
   FACEBOOK_PIXEL_ID: z.string().min(1),
 
-  // Indonesian Business Validation
-  DUKCAPIL_API_URL: z.string().url(),
-  DUKCAPIL_API_KEY: z.string().min(1),
-  OSS_API_URL: z.string().url(),
-  OSS_API_KEY: z.string().min(1),
+  // Indonesian Business Validation (Phase 3)
+  DUKCAPIL_API_URL: z.string().url().optional(),
+  DUKCAPIL_API_KEY: z.string().min(1).optional(),
+  OSS_API_URL: z.string().url().optional(),
+  OSS_API_KEY: z.string().min(1).optional(),
 });
 
 /**

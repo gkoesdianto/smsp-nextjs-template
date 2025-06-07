@@ -6,3 +6,4 @@
 export * from './app.config';
 export * from './constants';
 export * from './env.config';
+export * from './types';
