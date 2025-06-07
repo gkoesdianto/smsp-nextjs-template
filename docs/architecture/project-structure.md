@@ -302,6 +302,12 @@ smsp-storefront/
 │   │   └── interfaces/          # Port interfaces
 │   │
 │   ├── infrastructure/           # Infrastructure layer with TDD
+│   │   ├── config/              # Centralized configuration module
+│   │   │   ├── interfaces.ts   # Configuration interfaces for type safety
+│   │   │   ├── configuration-service.ts
+│   │   │   ├── configuration-service.spec.ts
+│   │   │   └── index.ts
+│   │   │
 │   │   ├── repositories/         # Repository implementations
 │   │   │   └── [implementations with integration tests]
 │   │   │
@@ -1008,7 +1014,52 @@ Example scenarios:
 - Quickly disable a problematic feature without reverting code
 - Enable B2B features for specific pilot customers
 
-### 7. Enhanced 12-Factor App Compliance
+### 7. Infrastructure Configuration Management
+
+The infrastructure layer includes a centralized configuration module (`src/infrastructure/config/`) that provides:
+
+#### Type-Safe Configuration Access
+
+```typescript
+// src/infrastructure/config/configuration-service.ts
+import { configurationService } from '@infrastructure/config';
+
+// Get specific configuration
+const dbConfig = configurationService.getDatabaseConfig();
+const emailConfig = configurationService.getEmailConfig();
+
+// Use in infrastructure components
+class EmailService {
+  constructor(private config = configurationService.getEmailConfig()) {
+    // Initialize with type-safe config
+  }
+}
+```
+
+#### Benefits
+
+1. **Type Safety**: All configuration values are strongly typed via interfaces
+2. **Centralization**: Single source of truth for configuration mapping
+3. **Testability**: Easy to mock in tests without complex environment setup
+4. **Decoupling**: Infrastructure components don't depend on env structure
+5. **Validation**: Leverages existing Zod schema validation from env.config.ts
+
+#### Configuration Categories
+
+- **Application**: Core app settings (name, version, URL, CORS)
+- **Database**: PostgreSQL connection and pooling
+- **Redis**: Cache and session storage
+- **Storage**: DigitalOcean Spaces for file storage
+- **Email/SMS**: Communication services
+- **Payment**: Midtrans integration (Phase 2)
+- **Shipping**: JNE, TIKI, AnterAja (Phase 2)
+- **Search**: MeiliSearch configuration
+- **Monitoring**: Sentry and DO monitoring
+- **Auth**: NextAuth and JWT settings
+- **Analytics**: GA4 and Facebook Pixel
+- **Feature Flags**: Unleash integration (Phase 4)
+
+### 8. Enhanced 12-Factor App Compliance
 
 The directory structure now fully supports all 12 factors:
 

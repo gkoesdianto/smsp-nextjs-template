@@ -130,6 +130,16 @@ The project follows Domain-Driven Design with these layers:
 
 For detailed architecture, see [Project Structure](./docs/architecture/project-structure.md).
 
+### Infrastructure Configuration Usage
+
+When working with infrastructure components, use the configuration service:
+
+```typescript
+import { configurationService } from '@infrastructure/config';
+```
+
+See [Project Structure - Infrastructure Configuration](./docs/architecture/project-structure.md#infrastructure-configuration-management) for details.
+
 ### Testing Quick Reference
 
 Follow TDD cycle: Red → Green → Refactor
