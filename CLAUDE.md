@@ -49,7 +49,7 @@ This document provides Claude Code with project-specific context and navigation 
 - **Styling**: TailwindCSS 3.x + CSS Modules
 - **State**: Zustand 4.x
 - **Data**: Apollo Client 3.x for GraphQL
-- **Language**: TypeScript 5.x (NO JavaScript files allowed)
+- **Language**: TypeScript 5.x (NO JavaScript files allowed except for configuration files)
 - **Testing**: Jest + React Testing Library, Playwright
 - **Architecture**: Domain-Driven Design (DDD)
 - **Development**: Test-Driven Development (TDD)
@@ -74,6 +74,7 @@ npm run storybook       # Start Storybook
 - **Files**: kebab-case with `.ts` or `.tsx` (e.g., `product-repository.ts`)
 - **Test Files**: MUST use `.spec.ts` or `.spec.tsx` suffix (e.g., `product-repository.spec.ts`)
 - **Story Files**: Use `.stories.tsx` suffix (e.g., `button.stories.tsx`)
+- **Configuration Files**: May use `.js`, `.ts`, `.mjs`, or `.cjs` extensions for compatibility (e.g., `jest.config.js`, `playwright.config.ts`)
 - **Components**: PascalCase folders (e.g., `ProductGrid/`)
 - **Types**: PascalCase (e.g., `IProductRepository`, `ProductType`)
 
@@ -84,10 +85,12 @@ For complete naming conventions, see [Project Structure - Naming Conventions](./
 ### Code Style Requirements
 
 1. **ALWAYS write tests first** - No production code without a failing test
-2. **TypeScript only** - Never create .js files
+2. **TypeScript only** - Never create .js files (except config files)
 3. **Follow DDD principles** - Keep domains isolated
 4. **Use absolute imports** - From `@/` prefix
 5. **Pass all checks** - Run `npm run lint` and `npm run typecheck`
+
+**Note**: Configuration files (jest.config.js, *.config.mjs, etc.) may use JavaScript for tooling compatibility.
 
 ### Documentation Update Protocol
 

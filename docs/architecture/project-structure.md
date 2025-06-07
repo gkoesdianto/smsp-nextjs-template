@@ -2,8 +2,8 @@
 
 This document outlines the enhanced, TDD-focused, production-ready directory structure for the SMS Perkasa B2B steel products platform. This structure is optimized for Test-Driven Development, 12-factor app methodology, DigitalOcean deployment, and collaborative development.
 
-**Version**: 2.2  
-**Last Updated**: January 2025  
+**Version**: 2.2
+**Last Updated**: January 2025
 **Audience**: Development Team, DevOps Engineers, Technical Architects
 
 ## 📋 Table of Contents
@@ -62,6 +62,7 @@ This document outlines the enhanced, TDD-focused, production-ready directory str
 - **Test Files**: Use `.spec.ts` suffix consistently, colocated with source (standardized from `.test.ts`)
 - **Performance Tests**: Use `.bench.ts` suffix for benchmark files
 - **Story Files**: Use `.stories.tsx` suffix for Storybook stories
+- **Configuration Files**: May use `.js`, `.ts`, `.mjs`, or `.cjs` extensions for compatibility
 - **Directories**: Use kebab-case for all directories (e.g., `value-objects/`)
 - **Components**: Component directories use PascalCase only for the folder name (e.g., `ProductGrid/`)
 - **Constants**: UPPER_SNAKE_CASE for exported constants
@@ -724,6 +725,7 @@ describe('EntityName', () => {
 - **Test Files**: kebab-case with `.spec.ts` or `.spec.tsx` suffix (e.g., `product-repository.spec.ts`)
 - **Performance Tests**: kebab-case with `.bench.ts` suffix (e.g., `product-search.bench.ts`)
 - **Story Files**: kebab-case with `.stories.tsx` suffix (e.g., `button.stories.tsx`)
+- **Configuration Files**: May use `.js`, `.ts`, `.mjs`, or `.cjs` extensions for compatibility
 - **Directories**: kebab-case (e.g., `value-objects/`)
 - **Components**: PascalCase folders (e.g., `ProductGrid/`)
 - **Types**: PascalCase for interfaces and types (e.g., `IProductRepository`, `ProductType`)
@@ -733,7 +735,7 @@ describe('EntityName', () => {
 ## 🎨 Code Style Guidelines
 
 1. **Always write tests first** following TDD principles
-2. Use TypeScript for all files - no JavaScript files in the codebase
+2. Use TypeScript for all source files - JavaScript allowed only for config files
 3. Follow DDD principles for domain logic
 4. Keep components in the presentation layer
 5. Use absolute imports from `@/` prefix
@@ -952,7 +954,7 @@ import { ACCOUNT_FEATURES } from './accounts';
 // ... other imports
 
 // Type-safe feature check functions
-export const isCommerceFeatureEnabled = (feature: keyof typeof COMMERCE_FEATURES): boolean => 
+export const isCommerceFeatureEnabled = (feature: keyof typeof COMMERCE_FEATURES): boolean =>
   COMMERCE_FEATURES[feature];
 ```
 
@@ -1290,7 +1292,7 @@ This structure ensures:
 - **Layouts**: Structural components for page layouts
 - **Pages**: Full page compositions combining components and layouts
 
-### Benefits
+### Benefits v2.2
 
 - Better separation of concerns in the presentation layer
 - Clearer Storybook organization with Layout and Page categories
