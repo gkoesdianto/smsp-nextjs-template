@@ -1,1610 +1,857 @@
 <context>
-# Product Requirements Document (PRD)
-# SMS Perkasa B2B Steel E-commerce Platform
-
 # Overview
-SMS Perkasa is transforming Indonesia's steel and building materials industry by providing a modern B2B e-commerce platform. The platform addresses critical pain points in the Indonesian steel market: complex multi-island logistics, lack of price transparency, and inefficient procurement processes. By digitizing the steel trading experience, SMS Perkasa enables construction companies, manufacturers, and infrastructure projects to source materials efficiently while managing compliance and logistics seamlessly.
+SMS Perkasa is revolutionizing the Indonesian steel and building materials market by creating a comprehensive B2B e-commerce platform that addresses critical industry challenges. The platform serves contractors, construction companies, and industrial manufacturers who currently struggle with unreliable supply chains, price inconsistency, and fragmented supplier networks.
 
-# Development Methodology: Test-Driven Development (TDD)
+The solution provides a centralized marketplace with real-time inventory visibility, transparent pricing, multi-island logistics coordination, and complete regulatory compliance. By digitalizing the procurement process, SMS Perkasa reduces order processing time by 70% while ensuring product authenticity and competitive pricing.
 
-## TDD Principles
-This project will follow Test-Driven Development methodology throughout all phases:
-1. **Red-Green-Refactor Cycle**: Write failing tests first, implement code to pass tests, then refactor
-2. **Test First, Code Second**: Every feature starts with test specifications
-3. **Continuous Testing**: Automated tests run on every commit
-4. **100% Test Coverage Goal**: Critical business logic must have complete test coverage
-5. **Living Documentation**: Tests serve as executable specifications
-
-## Testing Strategy
-- **Unit Tests**: For all domain entities, value objects, and business logic
-- **Integration Tests**: For API endpoints, database operations, and external services
-- **E2E Tests**: For critical user journeys and workflows (using Playwright)
-- **Visual Regression Tests**: 
-  - Component-level: Storybook + Chromatic for design system consistency
-  - Page-level: Playwright screenshots for full-page visual testing
-- **Performance Tests**: For API response times and page load speeds
-- **Security Tests**: For authentication, authorization, and data protection
-
-## TDD Benefits for SMS Perkasa
-- **Reduced Bugs**: Catch issues early in development cycle
-- **Faster Development**: Clear specifications reduce rework
-- **Confident Refactoring**: Tests ensure changes don't break existing functionality
-- **Better Design**: TDD drives modular, testable architecture
-- **Documentation**: Tests document expected behavior
+Target users include individual contractors needing small quantities, SME construction companies requiring regular supplies, and large enterprises with complex procurement workflows. The platform supports both Bahasa Indonesia and English, accommodating local and international business needs.
 
 # Core Features
 
-## Product Catalog & Search
-**What it does**: Comprehensive steel product catalog with advanced filtering by specifications, grades, certifications, and availability across multiple warehouses.
-**Why it's important**: Buyers need precise product matching based on technical specifications and compliance requirements.
-**How it works**: GraphQL-powered search with real-time inventory from multiple warehouse locations, bulk pricing tiers.
-**Test Requirements**:
-- Search accuracy tests: Specification matching, grade filtering
-- Performance tests: Search response time < 500ms
-- Integration tests: GraphQL query validation
-- Load tests: 1000+ concurrent searches
-- Data integrity tests: Inventory accuracy
+## Phase 1: MVP - Product Catalog & Information (Foundation)
+### Product Catalog System
+- Read-only product browsing with categories for steel structures, plates, coils, and construction materials
+- Detailed product specifications including dimensions, grades, certifications (SNI standards)
+- Real-time stock availability across multiple warehouses
+- High-quality product images and technical drawings
+- Bulk pricing tiers visible for different quantity thresholds
 
-## Request for Quote (RFQ) System
-**What it does**: Digital quotation request system where customers submit product specifications and receive customized quotes from SMS Perkasa's sales team.
-**Why it's important**: Large B2B orders require custom pricing based on specifications, quantities, and delivery requirements that go beyond standard catalog pricing.
-**How it works**: Customers submit RFQs with detailed specifications through the website, sales team reviews and prepares quotations, customers can accept quotes which convert to purchase orders. Alternatively, customers can request quotes via phone/WhatsApp/web chat.
-**Test Requirements**:
-- Workflow tests: RFQ submission, review, approval cycle
-- Validation tests: Required fields, data formats
-- Integration tests: Email notifications, status updates
-- State machine tests: Quote lifecycle transitions
-- Permission tests: Role-based RFQ access
+### Company Information Hub
+- About Us page establishing credibility and company history
+- Contact information with multiple communication channels
+- Comprehensive FAQ section addressing common buyer concerns
+- Ordering guides explaining the B2B purchase process
+- How-to content for steel selection and project planning
 
-## Multi-Warehouse Inventory Management
-**What it does**: Real-time inventory visibility across multiple warehouse locations with optimized fulfillment routing.
-**Why it's important**: Indonesia's geography requires strategic inventory placement and efficient inter-island shipping.
-**How it works**: Location-based inventory checks, shipping cost calculation, and automated fulfillment optimization from nearest warehouses.
-**Test Requirements**:
-- Algorithm tests: Warehouse selection logic
-- Real-time tests: Inventory sync accuracy
-- Geographic tests: Distance calculations
-- Cost optimization tests: Shipping route selection
-- Concurrency tests: Stock allocation conflicts
+### Mobile-First Responsive Design
+- Touch-optimized interfaces for field workers using mobile devices
+- Fast-loading pages optimized for Indonesian network conditions
+- Offline-capable product catalog for areas with poor connectivity
+- Progressive Web App capabilities for app-like experience
 
-## B2B Customer Management & Account Types
-**What it does**: Flexible account system supporting both individual buyers and multi-user company accounts, with seamless upgrade paths, role-based permissions, credit management, and comprehensive analytics.
-**Why it's important**: The Indonesian steel market includes both large enterprises with complex procurement teams and smaller contractors/individual buyers who may grow into larger businesses over time.
-**How it works**: Dual registration system with individual accounts (KTP/personal ID) and company accounts (NPWP validation), account upgrade workflow, flexible payment options for individuals (COD, prepaid), and full enterprise features (credit terms, multi-user, approval workflows) for company accounts.
-**Test Requirements**:
-- Account lifecycle tests: Registration, upgrade, deactivation
-- Permission matrix tests: Role-based access control
-- Validation tests: KTP/NPWP verification
-- Migration tests: Individual to company upgrade
-- Multi-user tests: Concurrent access, data isolation
+### Basic SEO & Performance
+- Search engine optimization for Indonesian and English keywords
+- Structured data for products using Schema.org
+- XML sitemap generation for all products and pages
+- Core Web Vitals optimization for fast loading
+- CDN integration for static assets
 
-## Indonesian Tax Compliance
-**What it does**: Automated e-Faktur generation, VAT calculation, and tax reporting integration with DJP systems.
-**Why it's important**: Indonesian law requires specific tax documentation and reporting for B2B transactions.
-**How it works**: Real-time tax calculation, e-Faktur API integration, and automated monthly tax report generation.
-**Test Requirements**:
-- Calculation tests: VAT accuracy, rounding rules
-- Format tests: E-Faktur XML validation
-- Integration tests: DJP API responses
-- Compliance tests: Tax regulation adherence
-- Report tests: Monthly summaries accuracy
+## Phase 2: Content Management & Advanced Search
+### Blog CMS System
+- Industry news and steel market updates
+- Technical guides and best practices
+- Project showcases and case studies
+- Author management with expert profiles
+- Draft/publish workflow with approval process
 
-## Logistics & Shipping
-**What it does**: Multi-carrier shipping integration with rate comparison and inter-island routing optimization.
-**Why it's important**: Complex Indonesian geography requires sophisticated logistics planning and cost optimization.
-**How it works**: Integration with JNE, TIKI, Anteraja APIs, automated route optimization, and real-time tracking.
-**Test Requirements**:
-- API integration tests: Carrier rate queries
-- Route optimization tests: Multi-island scenarios
-- Tracking tests: Status update accuracy
-- Cost calculation tests: Weight, volume, distance
-- Fallback tests: Carrier unavailability handling
+### Advanced Search with Elasticsearch
+- Full-text search across products with Indonesian language support
+- Faceted filtering by specifications, certifications, availability
+- Search suggestions and typo tolerance
+- Saved searches and alerts for specific products
+- Voice search capability for hands-free operation
 
-## Certificate Management
-**What it does**: Digital storage and validation of SNI certificates, mill certificates, and compliance documents.
-**Why it's important**: Construction projects require valid certificates for regulatory compliance and quality assurance.
-**How it works**: Certificate upload, expiry tracking, automated validation, and integration with product catalog.
-**Test Requirements**:
-- Validation tests: Certificate format, authenticity
-- Expiry tests: Alert timing, renewal reminders
-- Storage tests: Document security, retrieval
-- Integration tests: Product-certificate linking
-- Compliance tests: Regulatory requirement checks
+### Career Portal
+- Job listings with department categorization
+- Online application system with resume upload
+- Company culture content to attract talent
+- Employee testimonials and growth stories
+- Integration with recruitment workflow
 
-## SEO & Discovery
-**What it does**: Ensures products and services are discoverable through search engines and optimized for B2B steel industry searches.
-**Why it's important**: 70% of B2B buyers start their research with search engines, using specific technical terms like "besi beton ulir 16mm SNI" or "plat kapal SS400".
-**How it works**: Technical SEO implementation, structured data for steel products, local SEO for warehouse locations, optimized product URLs with specifications, rich snippets for pricing and availability, and mobile-first indexing compliance.
+### Email Marketing Foundation
+- Newsletter subscription management
+- Automated welcome series for new subscribers
+- Product update notifications
+- Industry news digests
+- Transactional email templates
 
-## Customer Support & Contact
-**What it does**: Multi-channel support system for pre-sales inquiries, technical consultations, and order assistance.
-**Why it's important**: B2B steel purchases often require technical consultation, custom specifications, and price negotiations before ordering.
-**How it works**: Integrated contact forms with department routing, Chatwoot and WhatsApp Business API for instant messaging, click-to-call from product pages, live chat with product context, ticket system for complex inquiries, and dedicated account manager assignment for company accounts.
+## Phase 3: Customer Support & Engagement
+### Live Chat Integration (Chatwoot)
+- Real-time customer support during business hours
+- Automated responses for common questions
+- Chat history and context preservation
+- Multi-department routing (sales, technical, logistics)
+- Offline message handling with email notifications
 
-## Trust & Credibility
-**What it does**: Showcases company credentials, certifications, partnerships, and track record to build buyer confidence.
-**Why it's important**: B2B buyers need assurance of supplier reliability, especially for large orders and critical projects.
-**How it works**: Company profile pages with history and values, certification display (ISO, SNI dealer authorization), client testimonials and case studies, partnership logos, warehouse facility photos, and financial stability indicators.
+### WhatsApp Business Integration
+- Click-to-chat functionality throughout the site
+- Automated product inquiry responses
+- Order status updates via WhatsApp
+- Document sharing for quotations and invoices
+- Multi-agent support for high volume
+
+### Support Ticket System
+- Issue tracking with priority levels
+- SLA management and escalation rules
+- Customer portal for ticket status tracking
+- Knowledge base integration
+- Performance metrics and reporting
+
+### FAQ Management System
+- Categorized questions by topic
+- Search functionality within FAQs
+- Helpful/not helpful voting
+- Related article suggestions
+- Admin interface for content management
+
+## Phase 4: E-commerce & User Accounts
+### Authentication System
+- Separate flows for individual and company accounts
+- Email/password and Google OAuth options
+- Phone number verification with OTP
+- Two-factor authentication for security
+- Password recovery and account management
+
+### Shopping Cart Functionality
+- Persistent cart for logged-in users
+- Guest checkout option
+- Bulk vs retail pricing calculation
+- Quantity-based discounts
+- Cart sharing for approval workflows
+
+### Checkout Process
+- Multi-step checkout with progress indicator
+- Shipping address management
+- Delivery date selection based on location
+- Order summary with tax calculations
+- Terms acceptance and PO upload option
+
+### Payment Integration
+- Virtual Account generation (BCA, Mandiri, BNI)
+- E-wallet integration (GoPay, OVO, DANA)
+- NET 30/60/90 terms for verified businesses
+- Payment status tracking and reconciliation
+- Automated payment reminders
+
+### Order Management
+- Order history with filtering and search
+- Order status tracking with timeline
+- Invoice and receipt downloads
+- Reorder functionality
+- Order cancellation within time limits
+
+## Phase 5: B2B Advanced Features
+### Multi-User Company Accounts
+- Role-based access control (Admin, Buyer, Finance, Approver)
+- User invitation and onboarding workflow
+- Activity logging and audit trails
+- Department-based permissions
+- Centralized billing management
+
+### RFQ System with Negotiation
+- Multi-product quote requests
+- File attachment support for specifications
+- Quote versioning and comparison
+- Negotiation tracking with history
+- Quote-to-order conversion workflow
+
+### Approval Workflows
+- Configurable approval chains by amount/department
+- Multi-level escalation rules
+- Delegation during absence
+- Mobile approval capabilities
+- Integration with email/SMS notifications
+
+### Budget & Department Management
+- Department budget allocation and tracking
+- Real-time spending visibility
+- Configurable budget alerts
+- Cost center assignment
+- Detailed reporting by department
+
+### Tax Compliance Integration
+- Automatic VAT/PPN calculation
+- DJP e-Faktur API integration
+- Tax invoice generation and validation
+- Monthly tax reporting
+- Compliance dashboard
 
 # User Experience
 
 ## User Personas
 
-### Primary: Individual Contractor/Buyer (Budi)
-- **Goals**: Quick material sourcing for small projects, competitive pricing, reliable delivery
-- **Pain Points**: Limited credit access, minimum order quantities, price transparency
-- **Needs**: Cash/prepaid payment options, smaller quantities, simple ordering process, ability to grow into business account
+### 1. Budi - Individual Contractor
+- Needs: Small quantities, quick delivery, transparent pricing
+- Pain points: Minimum order quantities, cash flow constraints
+- Uses: Mobile phone primarily, WhatsApp communication preferred
 
-### Primary: Procurement Manager (Ahmad)
-- **Goals**: Source bulk steel efficiently, negotiate best prices, ensure timely delivery
-- **Pain Points**: Managing multiple suppliers, complex pricing, certificate requirements
-- **Needs**: Bulk ordering interface, price comparison tools, credit terms management
+### 2. Siti - SME Procurement Manager
+- Needs: Regular supplies, reliable delivery, bulk discounts
+- Pain points: Managing multiple suppliers, price comparisons
+- Uses: Desktop during work hours, needs approval from boss
 
-### Secondary: Project Manager (Dewi)
-- **Goals**: Ensure material availability for projects, manage delivery schedules, maintain compliance
-- **Pain Points**: Certificate tracking, scheduled deliveries, budget constraints
-- **Needs**: Project-based ordering, delivery scheduling, certificate management
+### 3. Ahmad - Enterprise Procurement Team Lead
+- Needs: Multi-user access, approval workflows, tax compliance
+- Pain points: Complex approval chains, audit requirements
+- Uses: Integrated with company ERP, strict security requirements
 
-### Tertiary: Finance Manager (Hendra)
-- **Goals**: Optimize cash flow, ensure tax compliance, manage payment terms
-- **Pain Points**: Complex invoicing, e-Faktur requirements, credit management
-- **Needs**: NET payment terms, automated tax documents, credit line visibility
-
-## Account Types & Upgrade Path
-
-### Individual Account
-**Target Users**: Independent contractors, small workshop owners, freelance builders
-**Registration Requirements**:
-- Full name and KTP (Indonesian ID)
-- Phone number verification
-- Email address
-- Delivery address
-
-**Features Available**:
-- Browse full product catalog
-- View retail pricing (higher than bulk)
-- Create orders with smaller quantities
-- Payment options: CBD, bank transfer, e-wallet
-- Basic order history and tracking
-- Request quotes for larger quantities
-- Save favorite products
-- Single delivery address
-
-**Limitations**:
-- No credit terms (prepaid/CBD only)
-- Higher per-unit pricing
-- Limited to retail quantities
-- No multi-user access
-- No approval workflows
-- Basic reporting only
-
-### Company Account
-**Target Users**: Construction companies, manufacturers, government contractors
-**Registration Requirements**:
-- Company legal name
-- NPWP (tax ID) validation
-- SIUP/NIB (business license)
-- Company address verification
-- Director/authorized person KTP
-
-**Features Available**:
-- All individual account features PLUS:
-- Bulk pricing tiers
-- Credit terms (NET 14/30/45/60/90)
-- Multi-user access with roles
-- Department management
-- Approval workflows
-- Multiple shipping addresses
-- Advanced analytics and reporting
-- Dedicated account manager
-- Priority customer support
-- Contract pricing negotiations
-
-### Account Upgrade Process
-
-#### Upgrade Triggers
-- Individual user requests upgrade
-- Order volume exceeds threshold (e.g., 10M IDR/month)
-- User attempts to access company-only features
-- Sales team identifies growth potential
-
-#### Upgrade Flow
-1. **Initiation**: User clicks "Upgrade to Business Account" or receives upgrade invitation
-2. **Business Verification**:
-   - Upload NPWP and business documents
-   - Fill company information form
-   - Specify business type and industry
-3. **Credit Assessment** (Optional):
-   - Submit financial documents
-   - Credit check with Pefindo
-   - Set initial credit limit
-4. **Account Migration**:
-   - Preserve order history and preferences
-   - Convert pricing to bulk tiers
-   - Enable company features
-5. **Team Setup**:
-   - Invite additional users
-   - Set roles and permissions
-   - Configure departments
-6. **Onboarding**:
-   - Welcome call from account manager
-   - Platform training session
-   - Setup approval workflows
-
-#### Data Retention During Upgrade
-- All order history preserved
-- Saved products and lists maintained
-- Contact information carried over
-- Shipping addresses retained
-- Payment history transferred
-- Seamless transition with no data loss
-
-## B2B Multi-User Role System
-
-### Role Definitions
-
-#### Company Admin
-- **Permissions**: Full access to all features, user management, company settings
-- **Responsibilities**: Manage users, set credit limits per department, configure approval workflows
-- **Key Features**: User invitation/removal, role assignment, company profile management, master data control
-
-#### Procurement Manager
-- **Permissions**: Create orders, manage RFQs, view pricing, access product catalog
-- **Responsibilities**: Source products, negotiate prices, manage supplier relationships
-- **Key Features**: Cart management, RFQ creation, order tracking, price comparison, purchase history
-
-#### Buyer/Purchaser
-- **Permissions**: Browse catalog, create carts, submit orders for approval
-- **Responsibilities**: Day-to-day ordering, product research, quote requests
-- **Key Features**: Product search, cart creation, order submission (with approval), saved lists
-
-#### Finance Officer
-- **Permissions**: View all transactions, manage payments, access tax documents
-- **Responsibilities**: Payment processing, tax compliance, budget monitoring
-- **Key Features**: Invoice management, payment history, tax document access, credit utilization reports
-
-#### Approver/Manager
-- **Permissions**: Approve/reject orders, set approval limits, view team purchases
-- **Responsibilities**: Review and approve purchases, ensure budget compliance
-- **Key Features**: Approval queue, spending analytics, budget vs actual reports, delegation settings
-
-#### Viewer/Auditor
-- **Permissions**: Read-only access to orders, reports, and documents
-- **Responsibilities**: Compliance checking, audit support, report generation
-- **Key Features**: Transaction history, document access, audit trails, export capabilities
-
-### Approval Workflow System
-
-#### Approval Rules Configuration
-- **Threshold-based**: Orders above certain amounts require approval
-- **Category-based**: Specific product categories require approval
-- **Department budgets**: Automatic approval within budget limits
-- **Multi-level approval**: Escalation for high-value orders
-- **Delegated authority**: Temporary approval rights during absence
-
-#### Approval Process Flow
-1. Buyer creates order and submits for approval
-2. System checks approval rules (amount, category, budget)
-3. Routes to appropriate approver based on rules
-4. Approver receives notification (email, SMS, in-app)
-5. Approver can approve, reject, or request changes
-6. Upon approval, order proceeds to processing
-7. All parties receive status updates
-
-### Department & Cost Center Management
-
-#### Department Structure
-- Create unlimited departments/divisions
-- Assign users to one or multiple departments
-- Set department-specific budgets and limits
-- Track spending by department
-- Consolidated reporting across departments
-
-#### Budget Controls
-- Monthly/quarterly/annual budget allocation
-- Real-time budget utilization tracking
-- Automatic order blocking when budget exceeded
-- Budget alert notifications at thresholds (80%, 90%, 100%)
-- Carry-forward or reset options
-
-### Company Account Features
-
-#### Master Account Settings
-- Company legal information (NPWP, SIUP, NIB)
-- Multiple shipping addresses with nicknames
-- Preferred payment methods and terms
-- Default tax settings and billing address
-- Company-wide product catalogs or restrictions
-
-#### User Management Dashboard
-- Invite users via email with role pre-selection
-- Bulk user import (CSV) for large companies
-- User activity monitoring and last login tracking
-- Permission matrix overview
-- Quick enable/disable user access
-
-#### Consolidated Analytics
-- Company-wide spending analytics
-- Department performance comparisons
-- User activity reports
-- Supplier spend analysis
-- Cost saving opportunities identification
+### 4. Linda - Finance Department Head
+- Needs: Budget control, tax documentation, payment terms
+- Pain points: Manual invoice processing, compliance reporting
+- Uses: Reporting dashboards, export capabilities
 
 ## Key User Flows
 
-### Individual Account Registration
-1. Click "Create Account" and select "Individual"
-2. Enter personal details (name, KTP, phone)
-3. Verify phone number via OTP
-4. Set password and email
-5. Add delivery address
-6. Complete profile setup
-7. Start browsing products
+### Product Discovery Flow
+1. User lands on homepage seeing featured categories
+2. Browses category or uses search for specific products
+3. Applies filters for specifications and availability
+4. Views detailed product information and certifications
+5. Initiates inquiry via WhatsApp or contact form
 
-### Individual Order Flow
-1. Login with individual account
-2. Browse products and view retail pricing
-3. Add items to cart (within quantity limits)
-4. Proceed to checkout
-5. Select payment method (CBD/transfer/e-wallet)
-6. Confirm delivery address
-7. Place order
-8. Receive order confirmation
-9. Make payment
-10. Track delivery status
+### B2B Purchase Flow
+1. Company user logs in with appropriate role
+2. Adds products to cart with quantity selection
+3. System calculates bulk pricing and delivery options
+4. Submits order for approval if required
+5. Approver reviews and approves via email link
+6. Finance processes payment via virtual account
+7. Receives order confirmation and tracking information
 
-### Account Upgrade Journey
-1. Individual user sees "Upgrade to Business" banner
-2. Clicks upgrade and reviews benefits
-3. Uploads business documents (NPWP, SIUP)
-4. Fills company registration form
-5. System validates documents
-6. Admin reviews and approves upgrade
-7. User receives upgrade confirmation
-8. Accesses new business features
-9. Invites team members (optional)
-10. Starts using bulk pricing
-
-### Bulk Order Flow
-1. Login with company account
-2. Search products by specification/grade
-3. View bulk pricing tiers
-4. Add to cart with quantities
-5. Select warehouse/delivery location
-6. Choose payment terms
-7. Submit order for approval
-8. Receive order confirmation
-
-### RFQ Process
-1. Create RFQ with product specifications
-2. Add quantities and delivery requirements
-3. Submit RFQ to SMS Perkasa sales team
-4. Sales team reviews and prepares quotation
-5. Receive quotation via email/system notification
-6. Review and negotiate if needed
-7. Accept quote to convert to purchase order
-
-### Credit Application
-1. Register company account
-2. Upload business documents (SIUP, NPWP)
-3. Submit credit application
-4. Receive credit assessment
-5. Get assigned credit limit and terms
-
-### Company Onboarding & User Setup
-1. Company admin registers master account
-2. Completes company profile (legal docs, addresses)
-3. Creates departments and cost centers
-4. Sets up approval workflows and rules
-5. Invites team members with assigned roles
-6. Team members accept invitations and set passwords
-7. Admin assigns users to departments
-8. Users start browsing and ordering
-
-### Multi-User Order with Approval
-1. Buyer searches and adds products to cart
-2. Reviews pricing and selects delivery address
-3. Submits order for approval
-4. System checks approval rules
-5. Approver receives notification
-6. Approver reviews order details and budget impact
-7. Approver approves/rejects with comments
-8. Buyer receives decision notification
-9. Approved order proceeds to processing
-10. All stakeholders receive order confirmation
-
-### Department Budget Management
-1. Finance manager sets quarterly budget
-2. Assigns budget to each department
-3. Department buyers place orders
-4. System tracks budget utilization real-time
-5. Alerts sent at 80% utilization
-6. Orders blocked if budget exceeded
-7. Manager can request budget increase
-8. Finance approves/denies increase
-9. Budget reports generated monthly
+### RFQ Flow
+1. Buyer creates RFQ with multiple products
+2. Attaches specifications and requirements
+3. Sales team receives and prepares quotation
+4. Negotiation happens through platform messages
+5. Final quote approved and converted to order
 
 ## UI/UX Considerations
-- Mobile-responsive design for field access
-- Indonesian language with English option
-- Fast load times on slower connections
-- Offline browsing capability
-- Clear pricing differentiation (retail vs bulk)
-- Easy certificate verification
-- Account type indicator in header
-- Upgrade prompts for eligible individuals
-- Simplified checkout for individual buyers
-- Progressive disclosure of enterprise features
-- Visual comparison of account benefits
-- Seamless upgrade experience
+- Bilingual interface with easy language switching
+- High contrast design for outdoor visibility
+- Large touch targets for mobile users
+- Offline capability for poor connectivity areas
+- Accessibility compliance for diverse users
+- Loading states and error handling in Indonesian
+- Progressive disclosure for complex forms
 </context>
 <PRD>
 # Technical Architecture
 
 ## System Components
 
-### Frontend (Next.js 15 with App Router)
-- Server and client components using Next.js 15 App Router
-- Apollo Client for GraphQL integration
-- Zustand for client state management
-- TailwindCSS + ShadCN UI components
-- Progressive Web App capabilities
-- Domain-Driven Design (DDD) architecture with clean separation of concerns
+### Frontend Architecture
+- **Framework**: Next.js 15.1.0 with App Router for optimal performance and SEO
+- **Language**: TypeScript 5.x with strict mode for type safety
+- **UI Library**: React 18 with concurrent features
+- **Component Library**: shadcn/ui for consistent, accessible components
+- **Styling**: Tailwind CSS 3.x with custom design system
+- **State Management**: Zustand 4.x for lightweight, performant state handling
+- **Data Fetching**: Apollo Client 3.x with GraphQL for efficient data loading
+- **Forms**: React Hook Form with Zod validation
+- **Internationalization**: next-i18next for Bahasa Indonesia and English
 
-### Backend Services & Architecture
-- GraphQL API for product catalog and commerce operations
-- REST APIs for third-party integrations (payment, shipping, tax)
-- WebSocket for real-time chat and updates
-- Domain-Driven Design with bounded contexts:
-  - Account Domain (user management, authentication)
-  - Commerce Domain (products, orders, quotes)
-  - Approval Domain (workflows, budgets)
-  - Compliance Domain (tax, certificates)
-  - Logistics Domain (shipping, warehouses)
-  - Support Domain (chat, tickets)
-  - Content Domain (blog, careers)
-  - Marketing Domain (campaigns, leads)
+### Backend Architecture (Future Phases)
+- **API**: GraphQL with Apollo Server
+- **Database**: PostgreSQL 14+ with read replicas
+- **Caching**: Redis for session and data caching
+- **Search**: Elasticsearch with Indonesian language analyzer
+- **Queue**: Bull for background job processing
+- **File Storage**: DigitalOcean Spaces for images and documents
 
-### Infrastructure & Directory Structure
-- CDN for static assets (images, documents)
-- Multi-region deployment support
-- Redis caching for sessions and frequently accessed data
-- PostgreSQL for transactional data
-- Elasticsearch for product search
+### Testing Infrastructure
+- **Unit Testing**: Jest with React Testing Library
+- **Integration Testing**: Jest with test database
+- **E2E Testing**: Playwright for critical user paths
+- **Visual Testing**: Storybook with Chromatic/Percy
+- **Performance Testing**: Lighthouse CI
+- **Accessibility Testing**: axe-core integration
 
-### DDD Layer Structure
-- **Domain Layer** (`/src/domains/`): Pure business logic, entities, value objects
-- **Application Layer** (`/src/application/`): Use cases, commands, queries, DTOs
-- **Infrastructure Layer** (`/src/infrastructure/`): External integrations, repositories
-- **Presentation Layer** (`/src/presentation/`): UI components, pages, API routes
+### Domain-Driven Design Structure
+```
+src/
+├── domains/           # Business logic layer
+│   ├── account/      # User and company accounts
+│   ├── commerce/     # Products, cart, orders
+│   ├── logistics/    # Shipping and delivery
+│   ├── marketing/    # Campaigns and content
+│   ├── support/      # Customer service
+│   └── compliance/   # Tax and regulations
+├── application/      # Use cases and orchestration
+├── infrastructure/   # External services and integrations
+└── presentation/     # UI components and pages
+```
 
 ## Data Models
 
-### Account Model (Base)
-```javascript
-{
-  id: String,
-  type: Enum, // INDIVIDUAL, COMPANY
-  email: String,
-  phone: String,
-  status: Enum, // ACTIVE, SUSPENDED, PENDING_UPGRADE
-  createdAt: DateTime,
-  upgradeEligible: Boolean,
-  monthlyVolume: Money
-}
-```
-
-### IndividualAccount Model
-```javascript
-{
-  accountId: String,
-  fullName: String,
-  ktpNumber: String,
-  ktpVerified: Boolean,
-  address: Address,
-  orderHistory: [Order],
-  favoriteProducts: [ProductId],
-  lifetimeValue: Money,
-  upgradePrompts: [UpgradePrompt]
-}
-```
-
-### Product Model
-```javascript
-{
-  id: String,
-  name: String,
-  category: Category,
-  specifications: {
-    grade: String,
-    dimensions: Object,
-    weight: Number,
-    standard: String // SNI, JIS, ASTM
-  },
-  certificates: [Certificate],
-  pricing: {
-    retail: Money, // For individual accounts
-    bulkTiers: [PricingTier], // For company accounts
-    minimumOrder: {
-      individual: Number,
-      company: Number
-    }
-  },
-  inventory: [WarehouseStock]
-}
-```
-
-### Company Model (B2B Customer)
-```javascript
-{
-  id: String,
-  companyName: String,
-  npwp: String,
-  siup: String,
-  nib: String,
-  creditLimit: Money,
-  paymentTerms: Enum, // CBD, NET14, NET30, NET45, NET60, NET90
-  addresses: [Address],
-  departments: [Department],
-  approvalRules: [ApprovalRule],
-  settings: CompanySettings
-}
-```
-
-### User Model (Company User)
-```javascript
-{
-  id: String,
-  email: String,
-  name: String,
-  phone: String,
-  companyId: String,
-  role: Enum, // ADMIN, PROCUREMENT_MANAGER, BUYER, FINANCE, APPROVER, VIEWER
-  departments: [DepartmentId],
-  permissions: [Permission],
-  approvalLimit: Money,
-  isActive: Boolean,
-  lastLogin: DateTime
-}
-```
-
-### Department Model
-```javascript
-{
-  id: String,
-  name: String,
-  companyId: String,
-  budget: {
-    amount: Money,
-    period: Enum, // MONTHLY, QUARTERLY, ANNUAL
-    utilized: Money,
-    startDate: Date
-  },
-  costCenter: String,
-  manager: UserId,
-  members: [UserId]
-}
-```
-
-### ApprovalRule Model
-```javascript
-{
-  id: String,
-  companyId: String,
-  name: String,
-  conditions: {
-    minAmount: Money,
-    maxAmount: Money,
-    categories: [CategoryId],
-    departments: [DepartmentId]
-  },
-  approvers: [UserId],
-  escalation: {
-    enabled: Boolean,
-    threshold: Money,
-    escalateTo: [UserId]
-  },
-  active: Boolean
-}
-```
-
-### Order Model
-```javascript
-{
-  id: String,
-  accountType: Enum, // INDIVIDUAL, COMPANY
-  account: Account, // References either IndividualAccount or Company
-  createdBy: User, // For company accounts
-  individual: IndividualAccount, // For individual accounts
-  department: Department, // For company accounts only
-  items: [OrderItem],
-  totalAmount: Money,
-  tax: TaxDetails,
-  shipping: ShippingDetails,
-  payment: {
-    method: Enum, // CBD, TRANSFER, EWALLET, CREDIT
-    terms: PaymentTerms, // Only for company accounts
-    status: PaymentStatus
-  },
-  status: OrderStatus,
-  approvalStatus: { // Only for company accounts
-    required: Boolean,
-    currentApprover: User,
-    approvalChain: [ApprovalStep],
-    finalApprovedBy: User,
-    approvedAt: DateTime
-  },
-  documents: [Document], // PO, Invoice, e-Faktur
-  auditTrail: [AuditEntry]
-}
-```
-
-### AuditEntry Model
-```javascript
-{
-  id: String,
-  action: Enum, // CREATED, MODIFIED, APPROVED, REJECTED, CANCELLED
-  performedBy: User,
-  timestamp: DateTime,
-  details: String,
-  ipAddress: String
-}
-```
-
-### SupportTicket Model
-```javascript
-{
-  id: String,
-  account: Account,
-  type: Enum, // TECHNICAL, PRICING, ORDER, DELIVERY, COMPLAINT
-  priority: Enum, // LOW, MEDIUM, HIGH, URGENT
-  subject: String,
-  description: String,
-  attachments: [File],
-  status: Enum, // OPEN, IN_PROGRESS, RESOLVED, CLOSED
-  assignedTo: StaffUser,
-  product: Product, // If inquiry is product-specific
-  order: Order, // If related to an order
-  channel: Enum, // WEB, WHATSAPP, PHONE, EMAIL
-  resolution: String,
-  satisfactionRating: Number
-}
-```
-
-## Technical Implementation Details
-
-### Domain-Driven Design Structure
-Each bounded context follows this pattern:
-- **Entities**: Core business objects with identity
-- **Value Objects**: Immutable objects without identity
-- **Aggregates**: Cluster of domain objects treated as a unit
-- **Repositories**: Interfaces for data access
-- **Services**: Domain logic that doesn't fit in entities
-- **Events**: Domain events for cross-context communication
-- **Exceptions**: Domain-specific error handling
-
-### Key Implementation Patterns
-1. **Repository Pattern**: All data access through interfaces
-2. **Use Case Pattern**: Each user action as a command/query
-3. **DTO Pattern**: Data transfer between layers
-4. **Event-Driven**: Loose coupling between contexts
-5. **Dependency Injection**: For testability and flexibility
-6. **Test-Driven Development**: Write tests before implementation
-
-### Visual Regression Testing Strategy
-
-1. **Component-Level Testing (Storybook + Chromatic)**:
-   - All UI components must have Storybook stories
-   - Chromatic captures visual snapshots on every commit
-   - Automated visual diff detection for component changes
-   - Review process for intentional visual changes
-   - Component library documentation and testing in one place
-
-2. **Page-Level Testing (Playwright)**:
-   - Full-page screenshots for all critical user journeys
-   - Responsive testing at multiple viewport sizes (360px, 768px, 1024px, 1920px)
-   - Cross-browser visual testing (Chrome, Firefox, Safari)
-   - Baseline images stored in repository
-   - Automated visual comparison on CI/CD pipeline
-
-3. **Visual Regression Workflow**:
-   - Developers create/update visual tests alongside feature development
-   - CI runs visual tests and flags any differences
-   - Visual changes reviewed in PR process
-   - Approved changes update baseline images
-   - Rejected changes require fixes before merge
-
-### Test Automation Strategy
-1. **Continuous Integration (CI)**:
-   - Run all tests on every commit
-   - Block merges if tests fail
-   - Generate coverage reports
-   - Performance benchmarks
-   - Visual regression checks
-
-2. **Test Pyramid**:
-   - Unit Tests (70%): Fast, isolated, numerous
-   - Integration Tests (20%): API and database
-   - E2E Tests (10%): Critical user journeys
-
-3. **Test Organization**:
-   - Tests mirror source structure
-   - `__tests__` directories at each level
-   - Shared test utilities and fixtures
-   - Mock services for external dependencies
-
-4. **Test Data Management**:
-   - Factories for test data generation
-   - Database seeders for integration tests
-   - Fixtures for consistent test scenarios
-   - Cleanup after each test run
-
-5. **Performance Testing**:
-   - Load tests for API endpoints
-   - Stress tests for concurrent users
-   - Benchmark critical algorithms
-   - Monitor test execution time
-
-### Frontend Architecture
-- **App Router Structure**: SEO-optimized routing with domain grouping
-- **Component Organization**: Features grouped by domain under `/components/features/`
-- **State Management**: Zustand stores per domain context
-- **Data Fetching**: Apollo Client with caching strategy
-- **Form Handling**: React Hook Form with Zod validation
-- **UI Components**: ShadCN UI with custom theme
-
-## 12-Factor App Methodology
-
-### 1. Codebase
-- Single codebase tracked in Git (monorepo for frontend)
-- Multiple deploys from same codebase (staging, production)
-- Environment-specific configurations via environment variables
-
-### 2. Dependencies
-- Explicitly declared in `package.json`
-- No reliance on system packages
-- All dependencies vendored and version-locked
-- Dependency isolation through npm
-
-### 3. Config
-- Store config in environment variables
-- No config in code
-- Environment-specific settings:
-  ```
-  DATABASE_URL
-  REDIS_URL
-  ELASTICSEARCH_URL
-  NEXTAUTH_SECRET
-  API_ENDPOINTS
-  PAYMENT_GATEWAY_KEYS
-  ```
-- Use `.env.local` for development, DigitalOcean App Platform env vars for production
-
-### 4. Backing Services
-- Treat backing services as attached resources
-- Services accessed via URLs/credentials in env vars:
-  - PostgreSQL (DigitalOcean Managed Database)
-  - Redis (DigitalOcean Managed Redis)
-  - Elasticsearch (DigitalOcean Droplet or Elastic Cloud)
-  - S3-compatible storage (DigitalOcean Spaces)
-
-### 5. Build, Release, Run
-- **Build**: `npm run build` creates production bundle
-- **Release**: Combines build with config
-- **Run**: Executes release in execution environment
-- Strict separation between stages
-- Releases are immutable and tagged
-
-### 6. Processes
-- Execute app as stateless processes
-- No sticky sessions (use Redis for session storage)
-- File uploads go to DigitalOcean Spaces, not local filesystem
-- In-memory caching only for request lifecycle
-
-### 7. Port Binding
-- Export HTTP as a service via port binding
-- Next.js self-contained with built-in server
-- `PORT` environment variable for dynamic port assignment
-- No webserver dependency
-
-### 8. Concurrency
-- Scale out via process model
-- Horizontal scaling on DigitalOcean App Platform
-- Process types:
-  - Web processes (Next.js server)
-  - Worker processes (background jobs)
-  - Scheduled jobs (cron tasks)
-
-### 9. Disposability
-- Fast startup and graceful shutdown
-- Handle SIGTERM for graceful shutdown
-- Complete in-flight requests before shutdown
-- Job queue with at-least-once delivery guarantee
-
-### 10. Dev/Prod Parity
-- Keep development, staging, production similar
-- Same backing services across environments
-- Docker for local development matching production
-- Infrastructure as Code (Terraform)
-
-### 11. Logs
-- Treat logs as event streams
-- Write to stdout/stderr
-- No log files in application
-- DigitalOcean collects and aggregates logs
-- Structured logging (JSON format)
-
-### 12. Admin Processes
-- Run admin tasks as one-off processes
-- Database migrations via CI/CD pipeline
-- Admin scripts in `/scripts` directory
-- Same environment and codebase as app
-
-## CI/CD Pipeline
-
-### Continuous Integration
-**GitHub Actions Workflow**:
-```yaml
-name: CI/CD Pipeline
-on:
-  push:
-    branches: [main, develop]
-  pull_request:
-    branches: [main, develop]
-```
-
-#### CI Steps:
-1. **Code Quality Checks**
-   - ESLint for code linting
-   - Prettier for formatting
-   - TypeScript compilation check
-
-2. **Automated Testing**
-   - Unit tests (Jest) - must pass 100%
-   - Integration tests - minimum 80% coverage
-   - E2E tests (Playwright) for critical paths
-   - Visual regression tests:
-     - Playwright visual comparisons for full pages
-     - Chromatic for component visual testing
-   - Performance tests (Lighthouse CI)
-
-3. **Security Scanning**
-   - Dependency vulnerability scan (npm audit)
-   - SAST (Static Application Security Testing)
-   - Secret scanning
-   - OWASP dependency check
-
-4. **Build Verification**
-   - Production build test
-   - Bundle size analysis
-   - Docker image build
-
-### Continuous Deployment
-
-#### Deployment Stages:
-1. **Development** (feature branches)
-   - Deploy to review apps on DigitalOcean
-   - Automated on PR creation
-   - Destroyed on PR merge/close
-
-2. **Staging** (develop branch)
-   - Automated deployment on merge
-   - Full production-like environment
-   - Smoke tests post-deployment
-   - Performance monitoring
-
-3. **Production** (main branch)
-   - Manual approval required
-   - Blue-green deployment
-   - Automated rollback on failure
-   - Post-deployment verification
-
-#### Deployment Pipeline:
-```yaml
-deploy:
-  - Build Docker image
-  - Push to DigitalOcean Container Registry
-  - Update App Platform configuration
-  - Run database migrations
-  - Deploy new version
-  - Run health checks
-  - Switch traffic (blue-green)
-  - Monitor error rates
-  - Rollback if needed
-```
-
-### Monitoring & Rollback
-- Health check endpoints
-- Error rate monitoring (< 1% threshold)
-- Automated rollback triggers
-- Deployment notifications (Slack/Email)
-- Performance degradation alerts
-
-## DigitalOcean Deployment Architecture
-
-### Infrastructure Overview
-```
-┌─────────────────────────────────────────────────────────────┐
-│                   DigitalOcean Cloud                        │
-├─────────────────────────────────────────────────────────────┤
-│                                                             │
-│  ┌─────────────────┐        ┌──────────────────┐            │
-│  │   CloudFlare    │        │  Load Balancer   │            │
-│  │      CDN        │◄───────┤   (DO LB)        │            │
-│  └─────────────────┘        └────────┬─────────┘            │
-│                                       │                     │
-│  ┌────────────────────────────────────┴──────────┐          │
-│  │            App Platform (PaaS)                │          │
-│  ├────────────────┬───────────────┬──────────────┤          │
-│  │   Web App      │   Web App     │   Worker     │          │
-│  │  Instance 1    │  Instance 2   │  Processes   │          │
-│  └────────┬───────┴───────┬───────┴──────┬───────┘          │
-│           │               │              │                  │
-│  ┌────────┴───────────────┴──────────────┴───────┐          │
-│  │                VPC Network                    │          │
-│  ├─────────────┬──────────────┬──────────────────┤          │
-│  │ PostgreSQL  │    Redis     │  Elasticsearch   │          │
-│  │  Managed    │   Managed    │    Droplet       │          │
-│  │  Database   │   Cache      │    Cluster       │          │
-│  └─────────────┴──────────────┴──────────────────┘          │
-│                                                             │
-│  ┌───────────────────────────────────────────────┐          │
-│  │         DigitalOcean Spaces (S3)              │          │
-│  ├─────────────┬─────────────┬───────────────────┤          │
-│  │   Static    │   User      │    Backups        │          │
-│  │   Assets    │  Uploads    │    & Logs         │          │
-│  └─────────────┴─────────────┴───────────────────┘          │
-│                                                             │
-└─────────────────────────────────────────────────────────────┘
-```
-
-### DigitalOcean Services Configuration
-
-#### 1. App Platform
-- **Service Type**: Web Service
-- **Region**: SGP1 (Singapore) for Indonesia proximity
-- **Instance Size**: Professional (2 vCPU, 4GB RAM)
-- **Scaling**: Horizontal auto-scaling (2-10 instances)
-- **Health Checks**: `/api/health` endpoint
-- **Environment**: Production, Staging, Review Apps
-
-#### 2. Managed Databases
-**PostgreSQL**:
-- Version: 14+
-- Plan: 4GB RAM, 2 vCPUs
-- High Availability: Standby nodes
-- Automated backups: Daily, 7-day retention
-- Connection pooling enabled
-
-**Redis**:
-- Version: 6+
-- Plan: 2GB RAM
-- Eviction policy: allkeys-lru
-- Use cases: Sessions, cache, rate limiting
-
-#### 3. Elasticsearch Cluster
-- Version: 8.x
-- Droplet: 8GB RAM, 4 vCPUs
-- 3-node cluster for HA
-- Dedicated for product search
-- Snapshot backups to Spaces
-
-#### 4. Spaces (Object Storage)
-**Buckets**:
-- `smsp-assets`: Static files, images
-- `smsp-uploads`: User uploads, documents
-- `smsp-backups`: Database backups
-- `smsp-logs`: Archived logs
-
-**CDN Configuration**:
-- Enable Spaces CDN
-- Custom subdomain: `cdn.smsperkasa.com`
-- Cache headers optimization
-
-#### 5. Load Balancer
-- Algorithm: Round Robin
-- Health checks: HTTP `/health`
-- SSL termination
-- Sticky sessions: Disabled (use Redis)
-
-### Security Configuration
-
-#### Network Security
-- VPC isolation for databases
-- Firewall rules (Cloud Firewalls)
-- Private networking between services
-- No public database access
-
-#### SSL/TLS
-- Let's Encrypt certificates (auto-renewal)
-- Force HTTPS redirect
-- TLS 1.2+ only
-- HSTS headers enabled
-
-#### Access Control
-- Database connection via connection strings
-- API keys in environment variables
-- DigitalOcean Spaces access keys
-- No hardcoded credentials
-
-### Monitoring & Observability
-
-#### DigitalOcean Monitoring
-- CPU, Memory, Disk metrics
-- Database performance insights
-- Alert policies for resource usage
-- Uptime monitoring
-
-#### Application Monitoring
-- Application Performance Monitoring (APM)
-- Error tracking (Sentry integration)
-- Custom metrics to DigitalOcean
-- Real User Monitoring (RUM)
-
-#### Logging
-- Centralized logging
-- Log forwarding to DigitalOcean
-- Structured JSON logs
-- Log retention: 30 days
-
-### Disaster Recovery
-
-#### Backup Strategy
-- Database: Daily automated backups
-- Files: Hourly Spaces sync
-- Code: Git repository
-- Configs: Infrastructure as Code
-
-#### Recovery Procedures
-- RTO (Recovery Time Objective): 1 hour
-- RPO (Recovery Point Objective): 1 hour
-- Automated failover for databases
-- Multi-region backup storage
-
-### Cost Optimization
-- Reserved capacity for predictable workloads
-- Auto-scaling based on metrics
-- Scheduled scaling for known patterns
-- Regular resource utilization review
+### Core Entities
+1. **Product**: SKU, name, specifications, category, pricing tiers, stock levels, certifications
+2. **User**: Individual vs company type, contact info, verification status, preferences
+3. **Company**: Business details, NPWP, credit terms, multi-user support
+4. **Order**: Items, shipping, payment, status, approval chain
+5. **Cart**: Persistent storage, guest support, price calculations
+6. **Category**: Hierarchical structure, attributes, filters
+7. **Warehouse**: Location, stock levels, coverage area
+8. **RFQ**: Products, specifications, quotes, negotiation history
+
+### Value Objects
+- Money (IDR handling with proper rounding)
+- PhoneNumber (Indonesian format validation)
+- TaxNumber (NPWP/NIK validation)
+- Address (Indonesian postal codes)
+- DateRange (for delivery windows)
 
 ## APIs and Integrations
 
-### Internal APIs
-- GraphQL for product catalog and commerce operations
-- REST for third-party webhook handling
-- WebSocket for real-time chat and notifications
+### Payment Integrations
+- **Midtrans**: Virtual accounts, e-wallets, payment notifications
+- **Bank APIs**: BCA, Mandiri, BNI for VA generation
+- **E-Wallet APIs**: GoPay, OVO, DANA with deep linking
 
-### External Integrations
-- Payment: BCA, Mandiri, BNI virtual accounts
-- Shipping: JNE, TIKI, Anteraja APIs
-- Tax: DJP e-Faktur API
-- Credit: Pefindo for credit scoring
-- Auth: Google OAuth, Facebook Login
-- Support: WhatsApp Business API, Chatwoot
-- Analytics: Google Analytics 4, Google Search Console
-- SEO: Google Business Profile API
+### Logistics Integrations
+- **JNE API**: Rate calculation, tracking, label generation
+- **TIKI API**: Service options, delivery estimation
+- **AnterAja API**: Same-day delivery in major cities
+- **Internal**: Multi-island routing algorithm
+
+### Government Integrations
+- **DJP e-Faktur**: Tax invoice generation and validation
+- **Dukcapil API**: Business verification (future)
+
+### Communication Integrations
+- **SendGrid**: Transactional emails
+- **Twilio**: SMS notifications and OTP
+- **WhatsApp Business API**: Customer communication
+- **Chatwoot**: Live chat platform
+
+### Analytics and Monitoring
+- **Google Analytics 4**: User behavior tracking
+- **Sentry**: Error tracking and monitoring
+- **Posthog**: Product analytics
+- **FullStory**: Session replay (future)
+
+## Infrastructure Requirements
+
+### Hosting and Deployment
+- **Platform**: DigitalOcean App Platform
+- **Region**: Singapore (SGP1) for Indonesia proximity
+- **Database**: Managed PostgreSQL with automated backups
+- **Cache**: Managed Redis instance
+- **CDN**: DigitalOcean Spaces with CDN
+- **Domain**: Custom domain with SSL
+
+### Performance Requirements
+- Page load time: < 3 seconds on 3G
+- Core Web Vitals: All green metrics
+- Uptime: 99.9% availability
+- Concurrent users: Support 1000+ simultaneous users
+- API response time: < 200ms average
+
+### Security Requirements
+- HTTPS everywhere with HSTS
+- Content Security Policy headers
+- Rate limiting on all endpoints
+- SQL injection protection
+- XSS prevention
+- OWASP Top 10 compliance
+- PCI compliance ready (future)
+
+### Scalability Architecture
+- Horizontal scaling with load balancer
+- Database read replicas
+- Redis cache cluster
+- CDN for static assets
+- Microservices ready architecture
+- Event-driven communication
 
 # Development Roadmap
 
-## MVP Phase 1: Static Website & Product Showcase
-**Scope**:
-- Setup Next.js 15 with App Router (minimal DDD structure)
-- Homepage with all marketing sections
-- Product catalog pages with categories
-- Individual product detail pages (SKU pages)
-- Static company pages (About Us, Contact, FAQ)
-- Mobile-responsive design with ShadCN UI
-- Basic GraphQL integration for product data (read-only)
-- No authentication or user accounts yet
-- Focus on fast loading and browsability
+## Foundation Phase (Pre-MVP)
+### 1. Project Initialization
+- Initialize Next.js 15 project with TypeScript and App Router
+- Configure Git repository with branch protection rules
+- Setup code quality tools (ESLint, Prettier, Husky, lint-staged)
 
-**TDD Implementation**:
-- Write component tests before implementing UI components
-- Create Storybook stories for all UI components before implementation
-- Set up Playwright visual regression tests for responsive layouts
-- Configure Chromatic for component visual regression baselines
-- Test GraphQL queries with mock data
-- Performance tests for page load times
-- Accessibility tests for all public pages
+### 2. Infrastructure Setup
+- Implement GitHub Actions CI/CD pipeline with automated testing
+- Setup PostgreSQL database with Docker Compose for local development
+- Configure security headers and Content Security Policy
+- Implement Domain-Driven Design folder structure
 
-**Test Requirements**:
-- Component tests: All UI components must have unit tests and Storybook stories
-- Visual tests: Chromatic snapshots for all components, Playwright screenshots for pages
-- Integration tests: GraphQL queries and data fetching
-- E2E tests: Navigation flows and product browsing with Playwright
-- Performance tests: < 3s page load, Core Web Vitals
-- Mobile tests: Responsive behavior 360px-1920px with visual regression checks
+### 3. Testing & Development Framework
+- Configure Jest and React Testing Library for unit tests
+- Setup Storybook for component documentation and development
+- Configure Playwright for E2E and visual regression testing
+- Create test utilities and mock data factories
+- Implement code coverage reporting with thresholds
 
-**Key Deliverables**:
-- `/src/presentation/app/(public)/` - All public pages
-- `/src/__tests__/` - Test suites for all components
-- Homepage with hero, categories, featured products
-- Product listing with filters and search
-- Product/SKU detail pages with specifications
-- Contact Us, About Us, FAQ pages
-- Ordering guide and how-to pages
-- Basic UI components and layouts
-- GraphQL queries for product catalog
-- 80%+ test coverage for Phase 1 code
+### 4. Data Layer Foundation
+- Setup Apollo Client with GraphQL as primary data layer
+- Configure GraphQL code generation for type safety
+- Implement caching strategies and optimistic updates
+- Create base GraphQL queries and fragments
 
-## Phase 2: Content Management, Marketing & Advanced Search
-**Scope**:
-- Blog and content management system
-- Career pages with job postings
-- Advanced search with Elasticsearch integration
-- Marketing Domain implementation (campaigns, leads, landing pages)
-- Email marketing integration
-- Lead scoring and tracking
-- A/B testing framework
-- Landing page builder
-- Content Domain implementation (blog, careers, company info)
-- Marketing analytics dashboard
+### 5. UI Foundation
+- Install and configure shadcn/ui component library
+- Create design tokens and Tailwind configuration
+- Build base layout components (Header, Footer, Layout)
+- Configure internationalization (i18n) for Bahasa Indonesia/English
+- Implement loading, error, and empty states
+- Setup accessibility utilities and ARIA patterns
 
-**TDD Implementation**:
-- Content management CRUD operation tests
-- Elasticsearch query and indexing tests
-- Marketing campaign workflow tests
-- Lead scoring algorithm tests
-- A/B testing framework tests
-- Email campaign tests
+## Phase 1: MVP - Product Catalog (Months 1-2)
+### 1. Product Display Implementation
+- Create Product domain entities following DDD principles
+- Build product listing page with grid/list view toggles
+- Implement advanced filtering by specifications and categories
+- Create product detail pages with image galleries
+- Add category navigation with breadcrumbs
+- Display real-time stock availability indicators
+- Implement bulk pricing display logic with tier calculations
 
-**Test Requirements**:
-- Search tests: Query relevance, filtering, performance < 500ms
-- Content tests: CRUD operations, publishing workflows
-- Marketing tests: Campaign creation, lead tracking
-- Elasticsearch tests: Indexing, searching, faceting
-- A/B tests: Split testing logic, result analysis
-- Email tests: Template rendering, delivery tracking
+### 2. Company Information Pages
+- Build static pages (About, Contact, FAQ) with i18n support
+- Create contact form with email integration via SendGrid
+- Implement WhatsApp Business click-to-chat integration
+- Display business hours and location with timezone support
+- Showcase certifications and credentials
+- Create ordering guide and how-to content with search capability
 
-**Key Deliverables**:
-- `/src/domains/content/` - Content domain with tests
-- `/src/domains/marketing/` - Marketing domain with tests
-- Blog with categories and tags
-- Career section with job listings
-- Elasticsearch product search
-- Advanced filtering and faceting
-- Content editor interface
-- Marketing campaign manager
-- Lead capture and scoring system
-- Landing page templates
-- Email marketing integration
-- Test suites for all content and marketing features
+### 3. SEO and Performance Optimization
+- Implement meta tag management system with dynamic generation
+- Add structured data using Schema.org for products
+- Configure XML sitemap generation with priority settings
+- Setup image optimization pipeline with Next.js Image
+- Implement lazy loading for images and components
+- Configure performance monitoring with Lighthouse CI
 
-## Phase 3: SEO Optimization & Customer Support
-**Scope**:
-- Comprehensive SEO implementation
-- Meta tags and Open Graph optimization
-- XML sitemap generation
-- Structured data (Schema.org) for products
-- Live chat widget integration (Chatwoot)
-- WhatsApp Business integration
-- Contact forms with lead routing
-- Support ticket system
-- FAQ management system
-- Google Analytics and Search Console
-- Page speed optimization
-- Support Domain implementation
+### 4. Mobile Optimization Features
+- Design touch-friendly interface with larger tap targets
+- Implement offline browsing capability with service workers
+- Configure Progressive Web App manifest and icons
+- Create mobile-specific navigation with bottom bar
+- Optimize images for mobile with responsive sizes
+- Implement code splitting to reduce JavaScript bundles
 
-**TDD Implementation**:
-- Test SEO meta tag generation before implementation
-- Create tests for structured data validation
-- Mock external service integrations (chat, WhatsApp)
-- Test support ticket workflows
-- Lead routing algorithm tests
-- Performance benchmarks for optimization
+## Phase 2: Content & Search (Months 3-4)
+### 1. Content Management System
+- Build blog post CRUD operations with DDD entities
+- Integrate rich text editor (TipTap or Lexical)
+- Create media management system with DO Spaces integration
+- Implement author profiles with role-based permissions
+- Add category and tag management with hierarchical support
+- Configure SEO optimization for content with meta previews
 
-**Test Requirements**:
-- SEO tests: Meta tags, structured data, sitemap validity
-- Integration tests: Chat widget, WhatsApp API, forms
-- Performance tests: PageSpeed scores > 80
-- Analytics tests: Event tracking accuracy
-- Support tests: Ticket routing, escalation
-- API tests: Support system integrations
+### 2. Search Infrastructure Implementation
+- Setup Elasticsearch cluster with Indonesian language analyzer
+- Build product indexing pipeline with real-time updates
+- Create search UI with autocomplete and typo tolerance
+- Implement faceted filtering with dynamic aggregations
+- Add search analytics tracking for insights
+- Configure search relevance tuning and synonyms
 
-**Key Deliverables**:
-- `/src/domains/support/` - Support domain with tests
-- SEO-optimized meta tags for all pages
-- Dynamic sitemap.xml generation
-- Product and local business schema markup
-- Live chat widget on all pages
-- WhatsApp click-to-chat button
-- Support ticket management
-- Lead capture and routing system
-- FAQ management interface
-- Analytics tracking setup
-- Test suites for all SEO and support features
+### 3. Career Portal Development
+- Create job listing management with approval workflow
+- Build application form with file upload handling
+- Implement resume storage with virus scanning
+- Setup automated email notifications for applicants
+- Add department categorization with org structure
+- Create admin review interface with bulk actions
 
-## Phase 4: User Accounts & Basic Commerce
-**Scope**:
-- Implement Account domain (registration, login)
-- Shopping cart functionality
-- Basic checkout flow (order creation)
-- User dashboard (profile, order history)
-- Email notifications
-- Session management with NextAuth
-- Full DDD structure implementation
-- Contact form submissions to CRM
-- Basic inventory display
-- Wishlist functionality
+### 4. Marketing Foundation Setup
+- Design email template system with MJML
+- Implement newsletter subscription with double opt-in
+- Configure campaign tracking with UTM parameters
+- Build lead capture forms with validation
+- Setup conversion tracking and analytics
+- Create marketing dashboard with key metrics
 
-**TDD Implementation**:
-- Domain entity tests before implementation
-- Use case tests for all user actions
-- Repository interface tests with mocks
-- Authentication flow tests
-- Cart persistence tests
-- Email service tests with stubs
+## Phase 3: Customer Support (Months 5-6)
+### 1. Live Chat Integration
+- Integrate Chatwoot platform with custom configuration
+- Apply custom styling and branding to match design system
+- Configure department routing rules based on inquiry type
+- Implement offline message handling with email fallback
+- Setup chat transcript storage with search capability
+- Create agent performance metrics dashboard
 
-**Test Requirements**:
-- Unit tests: 100% coverage for domain entities
-- Integration tests: Auth flows, cart operations
-- E2E tests: Registration, login, checkout
-- Security tests: Password validation, session management
-- Email tests: Template rendering, delivery
+### 2. WhatsApp Business Integration
+- Configure WhatsApp Business API with verified account
+- Create message templates for common scenarios
+- Build automated response flows for FAQs
+- Enable media sharing for product images and documents
+- Implement conversation tracking with context preservation
+- Integrate with customer data for personalized support
 
-**Key Deliverables**:
-- `/src/domains/account/` - Account entities with tests
-- `/src/domains/commerce/` - Cart and Order entities with tests
-- `/src/__tests__/domains/` - Domain test suites
-- User registration (Individual & Company)
-- Authentication and authorization
-- Shopping cart with persistence
-- Checkout flow (no payment yet)
-- Order confirmation and history
-- Email notification system
-- 90%+ test coverage for business logic
+### 3. Support Ticket System
+- Build ticket creation with automatic routing logic
+- Implement priority and SLA management with escalation
+- Configure email integration for ticket creation/updates
+- Create customer portal for ticket tracking
+- Add internal notes and team collaboration features
+- Setup reporting dashboard with SLA metrics
 
-## Phase 5: Payment Integration & B2B Features
-**Scope**:
-- Payment gateway integration (BCA, Mandiri, BNI)
-- E-wallet integration (GoPay, OVO, DANA)
-- Account upgrade workflow
-- Multi-user company accounts
-- Bulk pricing implementation
-- RFQ (Request for Quote) system
-- Basic approval workflows
-- Department management
-- Credit terms for companies
+### 4. Knowledge Base Development
+- Create FAQ content management with version control
+- Implement full-text search with relevance scoring
+- Build hierarchical category organization
+- Add article rating and feedback system
+- Configure related content suggestions algorithm
+- Create analytics dashboard for content performance
 
-**TDD Implementation**:
-- Mock payment gateway responses
-- Test payment state machines
-- Approval workflow tests with various scenarios
-- Role permission matrix tests
-- Credit limit calculation tests
-- RFQ lifecycle tests
+## Phase 4: E-commerce Core (Months 7-9)
+### 1. Authentication System
+- Build user registration with individual/company flows
+- Implement company account verification with NPWP validation
+- Configure OAuth integration (Google, Microsoft)
+- Add OTP implementation via SMS/WhatsApp
+- Setup secure session management with refresh tokens
+- Create comprehensive account settings interface
 
-**Test Requirements**:
-- Payment tests: All gateway integrations, error handling
-- Security tests: PCI compliance, data encryption
-- Workflow tests: Approval chains, escalations
-- Permission tests: Role-based access control
-- Integration tests: External payment APIs
+### 2. Shopping Cart Implementation
+- Build add to cart with inventory validation
+- Implement persistent cart storage with Redis
+- Add guest cart support with session migration
+- Configure bulk pricing calculations with tier logic
+- Create cart sharing feature for approval workflows
+- Add quick reorder from order history
 
-**Key Deliverables**:
-- `/src/infrastructure/payment/` - Payment integrations with tests
-- `/src/domains/approval/` - Approval domain with tests
-- Payment gateway test suites and mocks
-- Complete checkout with payment
-- Company account features
-- Role-based access control
-- Bulk pricing tiers
-- Quote request and management
-- NET payment terms
-- Payment failure handling tests
+### 3. Checkout Process Development
+- Design multi-step checkout with progress indicators
+- Build address management with validation
+- Implement shipping calculation with multiple providers
+- Add tax computation with Indonesian VAT rules
+- Create order summary with cost breakdown
+- Configure confirmation emails with templates
 
-## Phase 6: Advanced Features & Compliance
-**Scope**:
-- Tax calculation and E-Faktur integration
-- Shipping integration (JNE, TIKI, Anteraja)
-- Certificate management system
-- Multi-warehouse inventory
-- Advanced inventory management
-- Progressive Web App features
-- Analytics and reporting dashboard
-- Advanced order management
-- Returns and refunds system
+### 4. Payment Processing Integration
+- Integrate Midtrans for virtual account generation
+- Implement e-wallet payments (GoPay, OVO, DANA)
+- Configure payment status webhooks with retry logic
+- Build reconciliation system for payment matching
+- Generate invoices with Indonesian format requirements
+- Setup automated payment reminders schedule
 
-**TDD Implementation**:
-- Tax calculation engine tests
-- Shipping rate calculation tests
-- Certificate validation tests
-- Inventory allocation algorithm tests
-- Returns workflow tests
-- PWA offline functionality tests
+### 5. Order Management System
+- Implement order placement with inventory reservation
+- Build status tracking with timeline visualization
+- Create order history with filtering and search
+- Enable invoice and receipt downloads
+- Add cancellation handling with refund logic
+- Configure multi-channel customer notifications
 
-**Test Requirements**:
-- Compliance tests: Tax calculations, E-Faktur format
-- Integration tests: Shipping APIs
-- Algorithm tests: Warehouse selection, routing
-- Performance tests: Report generation
-- Offline tests: PWA functionality
+## Phase 5: B2B Advanced (Months 10-12)
+### 1. Enterprise Company Accounts
+- Design multi-user architecture with tenant isolation
+- Implement role-based permissions (Admin, Buyer, Finance, Approver)
+- Build user invitation flow with onboarding wizard
+- Add comprehensive activity logging with audit trails
+- Create centralized billing with consolidated invoicing
+- Implement account hierarchy for subsidiaries/departments
 
-**Key Deliverables**:
-- `/src/domains/compliance/` - Tax and certificates with tests
-- `/src/domains/logistics/` - Shipping and warehouses with tests
-- E-Faktur API integration with mocks
-- Shipping cost calculator with test cases
-- Certificate verification with validation tests
-- Multi-warehouse inventory system
-- Returns and refunds workflow
-- PWA implementation with offline tests
-- 95%+ test coverage for critical paths
+### 2. RFQ (Request for Quote) System
+- Build quote request interface with product selection
+- Enable multi-product quotes with bundle pricing
+- Add file attachment support for specifications
+- Create negotiation platform with version tracking
+- Implement quote version control with comparison
+- Build quote-to-order conversion workflow
+
+### 3. Approval Workflow Engine
+- Create configurable workflow designer interface
+- Implement approval routing based on amount/category
+- Add escalation rules with timeout handling
+- Build mobile-first approval interface
+- Configure multi-channel notification system
+- Maintain detailed audit trails for compliance
+
+### 4. Financial Management Features
+- Implement budget management by department/project
+- Create department allocation with spending limits
+- Build spending analytics with visualization
+- Add cost center tracking for accounting
+- Generate financial reports (P&L, budget variance)
+- Enable data export in multiple formats (Excel, PDF)
+
+### 5. Tax & Compliance Integration
+- Build Indonesian tax calculation engine (PPN/PPh)
+- Integrate DJP e-Faktur API for tax invoices
+- Create compliance reporting dashboard
+- Implement document management with retention
+- Add audit support with trail generation
+- Configure regulatory update notifications
 
 # Logical Dependency Chain
 
-## Foundation (Must be built first) - Phase 1
-1. **Project Setup**: Next.js 15 with basic structure
-2. **UI Foundation**: ShadCN components and theme
-3. **Static Pages**: Homepage, product pages, company info
-4. **Product Display**: GraphQL queries for catalog
-5. **Mobile Responsive**: All pages work on mobile
+## 1. Foundation First (Week 1-2)
+**Must be completed before any feature development:**
+- Git repository with proper branch structure
+- Next.js 15 project initialization
+- TypeScript configuration with strict mode
+- CI/CD pipeline with GitHub Actions
+- Automated testing on every commit
+- Code quality tools (ESLint, Prettier)
+- Basic deployment pipeline to DigitalOcean
 
-## Content & Discovery Features - Phase 2
-1. **Content Management**: Blog and careers system
-2. **Advanced Search**: Elasticsearch integration
-3. **Marketing Tools**: Campaign and lead management
-4. **Landing Pages**: A/B testing framework
-5. **Email Marketing**: Campaign automation
+**Rationale**: Without proper infrastructure, development becomes chaotic and quality suffers. CI/CD enables continuous deployment and testing from day one.
 
-## SEO & Customer Engagement - Phase 3
-1. **SEO Implementation**: Meta tags, sitemap, schema
-2. **Live Chat**: Chatwoot widget integration
-3. **WhatsApp**: Click-to-chat functionality
-4. **Support System**: Ticket management
-5. **Analytics**: Google Analytics setup
+## 2. Testing Infrastructure (Week 2-3)
+**Required for Test-Driven Development:**
+- Jest configuration for unit tests
+- React Testing Library setup
+- Playwright for E2E tests
+- Storybook for component development
+- Test utilities and factories
+- Coverage reporting
 
-## User Features - Phase 4
-1. **User Accounts**: Registration and login
-2. **Shopping Cart**: Persistent cart functionality
-3. **Basic Checkout**: Order creation flow
-4. **User Dashboard**: Profile and order history
-5. **Email System**: Notifications and confirmations
+**Rationale**: TDD requires testing infrastructure before writing any feature code. This ensures quality from the start.
 
-## Commerce Enhancement - Phase 5
-1. **Payment Integration**: Multiple payment gateways
-2. **Company Accounts**: B2B features and roles
-3. **Bulk Pricing**: Tiered pricing display
-4. **RFQ System**: Quote requests
-5. **Approval Workflows**: For company orders
+## 3. Core Architecture (Week 3-4)
+**Foundation for all features:**
+- Domain-Driven Design structure
+- Base entities and value objects
+- Error handling patterns
+- Logging infrastructure
+- Performance monitoring
+- Security headers
 
-## Advanced Capabilities - Phase 6
-1. **Tax Integration**: E-Faktur and calculations
-2. **Shipping**: Carrier integrations
-3. **Multi-Warehouse**: Inventory management
-4. **Returns System**: Refunds and exchanges
-5. **PWA Features**: Offline capabilities
+**Rationale**: Establishes patterns that all developers will follow, preventing technical debt accumulation.
+
+## 4. UI Component Library (Week 4-5)
+**Enables rapid feature development:**
+- shadcn/ui integration
+- Design system tokens
+- Base layouts
+- Common components
+- Loading/error states
+- Accessibility utilities
+
+**Rationale**: Consistent UI components accelerate development and ensure uniform user experience.
+
+## 5. MVP Features (Week 5-8)
+**Delivers immediate value:**
+- Homepage with key sections
+- Product catalog (read-only)
+- Product search and filtering
+- Company information pages
+- Contact functionality
+- Mobile responsiveness
+
+**Rationale**: Gets working software in front of users quickly for feedback while maintaining quality through TDD.
+
+## 6. Deployment & Monitoring (Week 8-9)
+**Ensures production readiness:**
+- DigitalOcean configuration
+- Environment management
+- Monitoring setup
+- Error tracking
+- Performance optimization
+- Security hardening
+
+**Rationale**: Production infrastructure must be solid before launch to ensure reliability and performance.
+
+## 7. Iterative Enhancement (Ongoing)
+**Each phase builds on previous:**
+- Phase 2: Adds content and search to existing catalog
+- Phase 3: Enhances with support features
+- Phase 4: Adds transactional capabilities
+- Phase 5: Implements advanced B2B features
+
+**Rationale**: Each phase delivers complete, working features that provide immediate value while building toward the full vision.
+
+# Phase Dependencies and Transitions
+
+## Phase 1 → Phase 2 Prerequisites
+Before starting Phase 2, ensure:
+- Product catalog is fully functional with filtering
+- Basic SEO and performance monitoring are in place
+- GraphQL data layer is stable for content queries
+- i18n system works for multi-language content
+
+## Phase 2 → Phase 3 Prerequisites
+Before starting Phase 3, ensure:
+- Content management system is operational
+- Search functionality covers products and content
+- User engagement metrics are being tracked
+- Email system is configured and tested
+
+## Phase 3 → Phase 4 Prerequisites
+Before starting Phase 4, ensure:
+- Support channels are integrated and tested
+- Knowledge base has essential content
+- Customer data structure supports authentication
+- Communication templates are approved
+
+## Phase 4 → Phase 5 Prerequisites
+Before starting Phase 5, ensure:
+- Authentication system supports multiple users
+- Order management handles complex workflows
+- Payment processing is reliable and reconciled
+- Basic reporting infrastructure exists
+
+## Critical Path Considerations
+1. **Database Schema Evolution**: Plan migrations carefully between phases
+2. **API Versioning**: Implement versioning before Phase 2 to support app clients
+3. **Performance Baseline**: Establish metrics before adding complex features
+4. **Security Hardening**: Complete security audit after Phase 4 before B2B features
+5. **Data Migration**: Plan for data structure changes between phases
 
 # Risks and Mitigations
 
-## Technical Challenges
-**Risk**: Complex DDD implementation with multiple bounded contexts
-**Mitigation**: Start with 2-3 core domains (Account, Commerce), add others incrementally
+## Technical Risks
 
-**Risk**: GraphQL schema complexity with multiple domains
-**Mitigation**: Use schema federation, start with simple queries, evolve gradually
+### 1. Performance at Scale
+**Risk**: System may slow down with thousands of products and concurrent users
+**Mitigation**:
+- Implement caching strategy from the start
+- Use pagination and lazy loading
+- Set up performance monitoring early
+- Plan for horizontal scaling
+- Optimize database queries with indexes
 
-**Risk**: Indonesian tax and compliance integration
-**Mitigation**: Build tax calculation locally first, integrate E-Faktur API later
+### 2. Multi-Island Logistics Complexity
+**Risk**: Calculating accurate shipping costs across Indonesian archipelago
+**Mitigation**:
+- Start with major routes only
+- Partner with established logistics providers
+- Build flexible routing algorithm
+- Implement fallback options
+- Continuous testing with real scenarios
 
-**Risk**: Real-time chat and WebSocket complexity
-**Mitigation**: Start with simple contact forms, add live chat in Phase 3
+### 3. Payment Integration Challenges
+**Risk**: Indonesian payment gateways may have reliability issues
+**Mitigation**:
+- Implement multiple payment options
+- Build robust webhook handling
+- Create manual reconciliation tools
+- Implement retry mechanisms
+- Monitor transaction success rates
 
 ## Business Risks
-**Risk**: Customer adoption of digital platform
-**Mitigation**: Maintain phone support, provide training, gradual migration
 
-**Risk**: Payment gateway reliability
-**Mitigation**: Multiple gateway options, fallback mechanisms
+### 1. User Adoption
+**Risk**: B2B buyers may resist moving from traditional purchasing methods
+**Mitigation**:
+- Provide WhatsApp support for comfort
+- Offer training and onboarding
+- Start with tech-savvy early adopters
+- Maintain offline support options
+- Show clear ROI benefits
 
-**Risk**: Regulatory compliance changes
-**Mitigation**: Modular compliance layer, regular legal reviews
+### 2. Inventory Accuracy
+**Risk**: Real-time stock levels may not match physical inventory
+**Mitigation**:
+- Implement buffer stock logic
+- Regular synchronization checks
+- Manual override capabilities
+- Clear communication about availability
+- Partner accountability measures
 
-## MVP Scoping
-**Risk**: Over-engineering the DDD architecture
-**Mitigation**: Start simple with basic CRUD, refactor to full DDD patterns gradually
+### 3. Regulatory Compliance
+**Risk**: Indonesian regulations may change affecting operations
+**Mitigation**:
+- Build flexible tax calculation
+- Stay updated on regulations
+- Maintain compliance documentation
+- Build adaptable architecture
+- Engage legal counsel
 
-**Risk**: Feature creep delaying launch
-**Mitigation**: Focus on core commerce features first, use feature flags
+## Resource Risks
 
-**Risk**: Performance with complex domain logic
-**Mitigation**: Use proper caching strategies, optimize database queries
+### 1. Development Timeline
+**Risk**: Features may take longer than estimated
+**Mitigation**:
+- Focus on true MVP features
+- Use iterative development
+- Prioritize based on user value
+- Build reusable components
+- Regular progress reviews
+
+### 2. Technical Expertise
+**Risk**: Team may lack specific domain knowledge
+**Mitigation**:
+- Invest in team training
+- Hire domain experts as advisors
+- Use proven libraries and patterns
+- Document all decisions
+- Build knowledge base
+
+### 3. Third-Party Dependencies
+**Risk**: External services may have downtime or API changes
+**Mitigation**:
+- Implement circuit breakers
+- Build fallback mechanisms
+- Monitor service health
+- Maintain API version compatibility
+- Abstract external dependencies
 
 # Appendix
 
-## Technical Stack Details
+## Market Research Findings
 
-### Frontend Technologies
-- **Framework**: Next.js 15 with App Router
-- **UI Library**: React 18
-- **Styling**: TailwindCSS 3.x + CSS Modules
-- **Component Library**: ShadCN UI
-- **State Management**: Zustand 4.x
-- **Data Fetching**: Apollo Client 3.x
-- **Form Handling**: React Hook Form + Zod
+### Indonesian B2B E-commerce Growth
+- Market size: $13.4 billion by 2023
+- Annual growth rate: 25-30%
+- Key drivers: Digital transformation, COVID-19 acceleration
+- Main challenges: Logistics, payment trust, digital literacy
 
-### Testing Stack
-- **Unit Testing**: Jest + React Testing Library
-- **E2E Testing**: Playwright (with built-in visual regression)
-- **Component Visual Testing**: Storybook + Chromatic
-- **Visual Regression**: Playwright visual comparisons + Chromatic for components
-- **API Testing**: Supertest
-- **Performance Testing**: Lighthouse CI
-- **Load Testing**: k6 or Artillery
-- **Test Coverage**: Jest coverage reports
-- **Mocking**: MSW (Mock Service Worker)
-- **Test Data**: Faker.js for realistic data
+### Steel Industry Specifics
+- Market size: 16 million tons annually
+- Major consumers: Construction (70%), Manufacturing (20%), Infrastructure (10%)
+- Price volatility: 15-20% monthly fluctuations
+- Key pain points: Supply chain visibility, quality assurance
 
-### Backend Integration
-- **GraphQL Client**: Apollo Client with caching
-- **REST Client**: Axios for third-party APIs
-- **WebSocket**: Socket.io client for real-time
-- **Authentication**: NextAuth.js
-
-### Development Tools
-- **Language**: JavaScript (no TypeScript per requirements)
-- **Linting**: ESLint with custom rules
-- **Formatting**: Prettier
-- **Git Hooks**: Husky + lint-staged
-- **CI/CD**: GitHub Actions
-- **Test Runner**: Jest with watch mode
-- **Code Coverage**: Codecov or Coveralls
-- **Test Reports**: Jest HTML reporter
-
-### Infrastructure Requirements
-
-#### Development Environment
-- **Node.js**: 18.x or higher (LTS version)
-- **Package Manager**: npm (not yarn/pnpm)
-- **Docker**: For local development consistency
-- **Git**: Version control
-- **IDE**: VS Code with recommended extensions
-
-#### Production Environment (DigitalOcean)
-- **Compute**: DigitalOcean App Platform
-  - Professional tier (2 vCPU, 4GB RAM minimum)
-  - Auto-scaling enabled (2-10 instances)
-  - SGP1 region (Singapore) for Indonesia proximity
-
-- **Database**: DigitalOcean Managed PostgreSQL
-  - Version: 14+
-  - High Availability configuration
-  - Connection pooling enabled
-  - Daily automated backups
-
-- **Cache**: DigitalOcean Managed Redis
-  - Version: 6+
-  - 2GB RAM minimum
-  - Eviction policy: allkeys-lru
-
-- **Search**: Elasticsearch on Droplets
-  - Version: 8.x
-  - 3-node cluster (8GB RAM, 4 vCPUs each)
-  - Private networking
-
-- **Storage**: DigitalOcean Spaces
-  - S3-compatible object storage
-  - CDN enabled
-  - Multiple buckets for separation
-
-- **CDN**: CloudFlare
-  - Global edge locations
-  - DDoS protection
-  - Web Application Firewall (WAF)
-
-- **Monitoring**: DigitalOcean + Third-party
-  - DigitalOcean Monitoring
-  - Sentry for error tracking
-  - Custom APM solution
-
-#### DevOps Tools
-- **CI/CD**: GitHub Actions
-- **Container Registry**: DigitalOcean Container Registry
-- **Infrastructure as Code**: Terraform
-- **Secrets Management**: DigitalOcean App Platform env vars
-- **SSL Certificates**: Let's Encrypt (auto-managed)
-
-## Indonesian Market Requirements
-- All prices displayed with PPN (VAT)
-- NPWP validation for B2B customers
-- Bahasa Indonesia as primary language
-- Support for local payment methods
-- Inter-island shipping calculations
-
-## Compliance Checklist
-- SNI certificate display for regulated products
-- E-Faktur integration for tax invoices
-- Business license display (SIUP, NIB)
-- Data residency in Indonesia
-- POJK compliance for financial data
+### Competitor Analysis
+1. **Local Marketplaces**: Tokopedia, Bukalapak (general, not specialized)
+2. **Industry Platforms**: Limited specialized platforms
+3. **Traditional**: Phone/WhatsApp orders still dominant
+4. **Opportunity**: First-mover advantage in specialized B2B steel platform
 
 ## Technical Specifications
-- Response time: < 3s page load
-- Availability: 99.9% uptime
-- Mobile support: 360px minimum
-- Browser support: Modern browsers
-- API rate limits: 1000 req/min
-- SEO Performance:
-  - Core Web Vitals: Pass (LCP < 2.5s, FID < 100ms, CLS < 0.1)
-  - Mobile PageSpeed Score: > 80
-  - Structured data: Product, LocalBusiness, FAQ schemas
-  - XML sitemap: Auto-generated for products/categories
-  - Meta tags: Dynamic generation for all pages
 
-## Integration Priorities
-1. Payment gateways (Critical)
-2. Tax system (Required by law)
-3. Shipping providers (Customer expectation)
-4. Credit scoring (Risk management)
-5. ERP systems (Future enhancement)
+### API Rate Limits
+- Public endpoints: 100 requests/minute
+- Authenticated: 1000 requests/minute
+- Search: 30 requests/minute
+- Checkout: 10 requests/minute
 
-## Production Readiness Checklist
+### Performance Budgets
+- First Contentful Paint: < 1.5s
+- Time to Interactive: < 3.5s
+- Cumulative Layout Shift: < 0.1
+- JavaScript bundle: < 200KB initial
 
-### Pre-Launch Requirements
-- [ ] All environment variables documented
-- [ ] Secrets rotated and secured
-- [ ] Database migrations tested
-- [ ] Backup procedures verified
-- [ ] Monitoring alerts configured
-- [ ] Error tracking integrated
-- [ ] Load testing completed
-- [ ] Security scan passed
-- [ ] SSL certificates active
-- [ ] CDN configured
+### Browser Support
+- Chrome/Edge: Last 2 versions
+- Firefox: Last 2 versions
+- Safari: Last 2 versions
+- Mobile: iOS 12+, Android 8+
 
-### Performance Benchmarks
-- [ ] Page load time < 3 seconds
-- [ ] Time to First Byte (TTFB) < 600ms
-- [ ] API response time < 500ms
-- [ ] Database query optimization complete
-- [ ] CDN cache hit ratio > 80%
-- [ ] Core Web Vitals passing
+### Accessibility Standards
+- WCAG 2.1 Level AA compliance
+- Screen reader compatibility
+- Keyboard navigation support
+- Color contrast ratios met
+- Alt text for all images
 
-### Security Checklist
-- [ ] OWASP Top 10 addressed
-- [ ] Input validation on all forms
-- [ ] SQL injection prevention
-- [ ] XSS protection enabled
-- [ ] CSRF tokens implemented
-- [ ] Rate limiting configured
-- [ ] DDoS protection active
-- [ ] Security headers configured
-- [ ] Dependency vulnerabilities < 0
+## Integration Details
 
-### Operational Readiness
-- [ ] Runbook documented
-- [ ] On-call rotation established
-- [ ] Incident response plan ready
-- [ ] Rollback procedures tested
-- [ ] Health check endpoints live
-- [ ] Metrics dashboards created
-- [ ] Log aggregation working
-- [ ] Alerts and notifications tested
+### Payment Gateway Specifications
+- Midtrans: Server-to-server integration
+- Virtual Account: Auto-generation and reconciliation
+- E-Wallets: QR code and deep linking support
+- Settlement: T+1 for most methods
 
-### Compliance Verification
-- [ ] GDPR compliance (if applicable)
-- [ ] Indonesian data residency
-- [ ] Tax integration tested
-- [ ] Business licenses displayed
-- [ ] Terms of Service updated
-- [ ] Privacy Policy published
+### Shipping Provider APIs
+- JNE: RESTful API v2.0
+- TIKI: SOAP-based integration
+- AnterAja: RESTful with webhook support
+- All require: Origin, destination, weight, dimensions
 
-### Launch Procedures
-1. **Soft Launch**
-   - Internal testing with staff
-   - Limited beta with select customers
-   - Performance monitoring
-   - Bug fixing and optimization
+### Tax System Requirements
+- e-Faktur: SOAP API with certificate
+- Format: XML with digital signature
+- Validation: Real-time with DJP
+- Storage: 10-year retention requirement
 
-2. **Public Launch**
-   - Marketing campaign activation
-   - Support team ready
-   - Monitoring intensified
-   - Scaling policies verified
-
-3. **Post-Launch**
-   - Daily standup for first week
-   - Performance review after 1 week
-   - User feedback collection
-   - Continuous improvement cycle
+## Glossary
+- **NPWP**: Nomor Pokok Wajib Pajak (Tax ID Number)
+- **NIK**: Nomor Induk Kependudukan (National ID Number)
+- **PPN**: Pajak Pertambahan Nilai (Value Added Tax)
+- **SNI**: Standar Nasional Indonesia (Indonesian National Standard)
+- **RFQ**: Request for Quotation
+- **VA**: Virtual Account
+- **B2B**: Business to Business
+- **SME**: Small and Medium Enterprise
+- **SLA**: Service Level Agreement
+- **DJP**: Direktorat Jenderal Pajak (Directorate General of Taxes)
 </PRD>
