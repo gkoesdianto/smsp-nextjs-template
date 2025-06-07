@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Documentation sync checking script (`npm run docs:check-sync`) to verify consistency across documentation files
 - Initial Next.js 15.1.0 project setup with App Router
 - Domain-Driven Design (DDD) architecture implementation
   - Created 8 domain contexts: account, commerce, approval, compliance, logistics, support, content, marketing
@@ -26,8 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `env.config.ts` - Zod-validated environment variables
 - Project documentation
   - Setup documentation (docs/development/setup.md)
-  - Testing strategy documentation (docs/development/testing-strategy.md)
-  - TDD guide (docs/development/tdd-guide.md)
+  - Testing guide (docs/development/testing-guide.md) - Comprehensive testing documentation combining TDD and strategies
   - Visual testing guide (docs/development/visual-testing.md)
   - Phase planning documentation (docs/architecture/phase-planning.md)
   - DigitalOcean deployment guide (docs/deployment/digitalocean-guide.md)
@@ -57,6 +57,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Renamed `directory-structure.md` to `project-structure.md` for better clarity
+- Consolidated project structure documentation to avoid duplication:
+  - `project-structure.md` is now the single source of truth for project structure
+  - Other documentation files reference it for complete structure details
+  - Only relevant structure examples are kept in each doc
+- Streamlined README.md to avoid content duplication:
+  - Replaced duplicated sections with references to detailed documentation
+  - Removed detailed installation steps (reference setup.md)
+  - Removed full script list (reference setup.md and testing-guide.md)
+  - Removed feature details (reference phase-planning.md and setup.md)
+  - Removed infrastructure details (reference project-structure.md)
+  - Removed development guideline details (reference testing-guide.md and CLAUDE.md)
 - Fixed CSS import issue in globals.css (removed unused tw-animate-css)
 - Updated .gitignore to include .env.local and storybook-static
 - Downgraded React from v19 to v18.3.1 for ecosystem compatibility

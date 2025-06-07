@@ -48,19 +48,6 @@ type LogisticsFeatureKey = keyof typeof LOGISTICS_FEATURES;
 type AnalyticsFeatureKey = keyof typeof ANALYTICS_FEATURES;
 type ExperimentalFeatureKey = keyof typeof EXPERIMENTAL_FEATURES;
 
-// Mapping of domains to their feature keys
-interface FeatureKeyMap {
-  commerce: CommerceFeatureKey;
-  account: AccountFeatureKey;
-  content: ContentFeatureKey;
-  marketing: MarketingFeatureKey;
-  support: SupportFeatureKey;
-  compliance: ComplianceFeatureKey;
-  logistics: LogisticsFeatureKey;
-  analytics: AnalyticsFeatureKey;
-  experimental: ExperimentalFeatureKey;
-}
-
 // Aggregate feature check utility
 export const isFeatureEnabled = (domain: FeatureDomain, feature: string): boolean => {
   const features = {
@@ -78,7 +65,7 @@ export const isFeatureEnabled = (domain: FeatureDomain, feature: string): boolea
   const domainFeatures = features[domain];
   if (!domainFeatures) return false;
   
-  return (domainFeatures as any)[feature] ?? false;
+  return Boolean(domainFeatures[feature as keyof typeof domainFeatures]);
 }
 
 // Type-safe feature check functions for each domain
