@@ -25,7 +25,7 @@ This is a Next.js 15 e-commerce storefront project built with:
 - **Styling**: TailwindCSS 3.x + CSS Modules
 - **State Management**: Zustand 4.x
 - **Data Fetching**: Apollo Client 3.x for GraphQL
-- **Language**: TypeScript 5.x
+- **Language**: TypeScript 5.x (no JavaScript files allowed)
 - **Package Manager**: npm
 - **Testing**: Jest + React Testing Library, Playwright for E2E
 - **Visual Testing**: Playwright visual regression, Storybook for components
@@ -110,7 +110,7 @@ npm run build-storybook
 ### Testing Structure
 
 - Unit tests should be colocated with the code they test
-- Use `.test.ts` or `.spec.ts` suffix for test files
+- Use `.spec.ts` or `.spec.tsx` suffix for test files (standardized convention)
 - Integration tests go in `__tests__` directories
 - E2E tests go in `e2e/` directory at root
 - Visual regression tests go in `e2e/visual/` directory
@@ -207,7 +207,8 @@ describe('EntityName', () => {
 
 ## File Naming
 
-- **Files**: kebab-case (e.g., `product-repository.ts`)
+- **Files**: kebab-case with `.ts` or `.tsx` extension (e.g., `product-repository.ts`)
+- **Test Files**: kebab-case with `.spec.ts` or `.spec.tsx` suffix (e.g., `product-repository.spec.ts`)
 - **Directories**: kebab-case (e.g., `value-objects/`)
 - **Components**: PascalCase folders (e.g., `ProductGrid/`)
 - **Types**: PascalCase for interfaces and types (e.g., `IProductRepository`, `ProductType`)
@@ -215,13 +216,14 @@ describe('EntityName', () => {
 ## Code Style Guidelines
 
 1. **Always write tests first** following TDD principles
-2. Use TypeScript for all new files
+2. Use TypeScript for all files - no JavaScript files in the codebase
 3. Follow DDD principles for domain logic
 4. Keep components in the presentation layer
 5. Use absolute imports from `@/` prefix
 6. Follow existing naming conventions
 7. Ensure all code passes linting and type checking
 8. Maintain high test coverage (aim for >80%)
+9. All test files must use `.spec.ts` or `.spec.tsx` suffix
 
 ## Documentation Guidelines for Claude Code
 
