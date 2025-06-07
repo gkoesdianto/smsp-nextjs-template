@@ -1,476 +1,515 @@
-# SMS Perkasa B2B E-commerce Platform - Setup Documentation v2.2
+# Development Setup Guide - SMS Perkasa B2B Platform v2.2
+
+Comprehensive setup and configuration guide for the SMS Perkasa B2B e-commerce platform development environment.
+
+**Last Updated**: January 2025  
+**Version**: 2.2.0  
+**Audience**: Development Team
+
+## 📑 Table of Contents
+
+1. [Overview](#overview)
+2. [Prerequisites](#prerequisites)
+3. [Installation](#installation)
+4. [Configuration](#configuration)
+5. [Development](#development)
+6. [Testing](#testing)
+7. [Production](#production)
+8. [Troubleshooting](#troubleshooting)
+9. [Best Practices](#best-practices)
+10. [Resources](#resources)
+11. [Changelog](#-changelog)
 
 ## Overview
 
-This document describes the project setup for the SMS Perkasa B2B e-commerce platform v2.2, a production-ready Next.js 15 application following Domain-Driven Design (DDD) principles with Test-Driven Development (TDD) practices.
+This guide covers the complete setup process for the SMS Perkasa B2B e-commerce platform v2.2, a production-ready Next.js 15 application following Domain-Driven Design (DDD) principles with Test-Driven Development (TDD) practices.
 
-## Version 2.2 Enhancements
+### Key Features in v2.2
 
-- **Enhanced Presentation Layer**: Added layouts and pages sections for better component organization
-- **Improved Testing Standards**: Standardized `.spec.ts` naming convention
-- **Production Infrastructure**: Health checks, rate limiting, caching, and database migrations
-- **Performance Monitoring**: Benchmark testing framework
-- **Visual Testing**: Playwright visual regression and Storybook integration
+- Enhanced presentation layer with layouts and pages
+- Standardized `.spec.ts` testing convention
+- Production infrastructure with health checks and monitoring
+- Visual regression testing with Playwright
+- Performance benchmarking framework
 
-## Project Structure
+## Prerequisites
 
-### Domain-Driven Design Architecture (v2.2)
+### System Requirements
 
-The project implements DDD with clear separation of concerns and enhanced production-ready structure:
+- **Node.js**: >= 18.x (LTS recommended)
+- **npm**: >= 9.x
+- **Git**: >= 2.x
+- **PostgreSQL**: >= 14.x (for local development)
+- **Redis**: >= 7.x (optional, for caching)
+- **Docker**: >= 24.x (optional, for containerized development)
 
-```txt
-src/
-├── app/                      # Next.js App Router pages
-├── __tests__/                # Integration tests
-├── health/                   # Health check endpoints (v2.1)
-│   ├── checks/              # Individual health checks
-│   ├── readiness-probe.ts   # Kubernetes readiness
-│   └── liveness-probe.ts    # Kubernetes liveness
-├── domains/                  # Domain layer - pure business logic
-│   ├── account/             # User management, authentication, company accounts
-│   ├── commerce/            # Products, orders, quotes, shopping cart
-│   ├── approval/            # Workflows, budgets, multi-user approvals
-│   ├── compliance/          # Tax (e-Faktur), certificates, regulations
-│   ├── logistics/           # Shipping, warehouses, inter-island routing
-│   ├── support/             # Chat (Chatwoot), tickets, customer service
-│   ├── content/             # Blog, careers, company information
-│   ├── marketing/           # Campaigns, leads, landing pages
-│   └── shared/              # Shared kernel
-├── application/             # Use cases, commands, queries, DTOs
-├── infrastructure/          # External integrations, repositories
-│   ├── repositories/        # Repository implementations
-│   ├── integrations/        # External service integrations
-│   ├── cache/              # Caching infrastructure (v2.1)
-│   ├── rate-limiting/      # Rate limiting (v2.1)
-│   ├── search/             # Search infrastructure
-│   ├── seo/                # SEO infrastructure
-│   └── analytics/          # Analytics infrastructure
-├── presentation/           # UI layer with enhanced structure (v2.2)
-│   ├── components/         # React components
-│   ├── layouts/           # Layout components (v2.2)
-│   ├── pages/             # Page-level compositions (v2.2)
-│   └── hooks/             # React hooks
-└── types/                 # Shared TypeScript type definitions
+### Recommended Tools
 
-migrations/                # Database migrations (v2.1)
-benchmarks/               # Performance benchmarks (v2.1)
-config/                   # Application configuration
+- **VS Code**: Latest version with recommended extensions
+- **Chrome/Edge**: For debugging and testing
+- **Postman/Insomnia**: For API testing
+- **TablePlus/pgAdmin**: For database management
+
+## Installation
+
+### 1. Clone Repository
+
+```bash
+git clone [repository-url]
+cd smsp-storefront
 ```
 
-Each domain contains standard DDD subdirectories:
+### 2. Install Dependencies
 
-- `entities/` - Core business entities with tests
-- `value-objects/` - Immutable value objects with tests
-- `repositories/` - Repository interfaces
-- `services/` - Domain services with tests
-- `events/` - Domain events
-- `exceptions/` - Custom domain exceptions
+```bash
+# Install all dependencies
+npm install
 
-### Configuration Structure
-
-```txt
-config/
-├── constants/
-│   ├── api.ts                # API endpoints
-│   ├── company.ts            # Company-specific constants
-│   └── indonesia.ts          # Indonesian-specific constants
-├── environment/
-│   ├── .env.example
-│   ├── .env.development
-│   ├── .env.test
-│   ├── .env.staging
-│   ├── .env.production
-│   └── schema.ts             # Environment validation with Zod
-├── features/                 # Feature flag configuration
-│   ├── index.ts             # Feature flag aggregator
-│   ├── commerce.ts          # Commerce features
-│   ├── accounts.ts          # Account features
-│   ├── content.ts           # Content features
-│   ├── marketing.ts         # Marketing features
-│   ├── support.ts           # Support features
-│   ├── compliance.ts        # Compliance features
-│   ├── logistics.ts         # Logistics features
-│   ├── analytics.ts         # Analytics features
-│   └── experimental.ts      # Experimental/beta features
-├── app.config.ts            # Central application configuration
-├── env.config.ts            # Environment configuration
-└── index.ts                 # Central exports
+# Install husky git hooks
+npm run prepare
 ```
 
-## Environment Configuration
+### 3. Environment Setup
+
+```bash
+# Copy environment template
+cp .env.example .env.local
+
+# Edit .env.local with your configuration
+code .env.local
+```
+
+### 4. Database Setup
+
+```bash
+# Create database
+createdb smsp_development
+
+# Run migrations
+npm run migration:up
+
+# Seed development data (optional)
+npm run db:seed
+```
+
+## Configuration
 
 ### Environment Variables
 
-The project uses a comprehensive environment configuration system with:
+The project uses Zod for type-safe environment validation. Key configuration categories:
 
-1. **`.env.example`** - Template with all required environment variables
-2. **`.env.local`** - Local development configuration (git-ignored)
-3. **Zod validation** - Type-safe environment variable validation
+#### Application Config
 
-### Key Configuration Categories
+```env
+# Basic Settings
+NODE_ENV=development
+APP_URL=http://localhost:3000
+PORT=3000
 
-- **DigitalOcean Infrastructure**
-  - Managed PostgreSQL Database
-  - Managed Redis
-  - Spaces (S3-compatible storage)
-  - App Platform deployment settings
+# Security
+SESSION_SECRET=your-secret-key
+ENCRYPTION_KEY=your-encryption-key
+```
 
-- **Indonesian Payment Gateways**
-  - Midtrans for payment processing
-  - Virtual Account support (BCA, Mandiri, BNI)
-  - E-wallet integration (GoPay, OVO, DANA)
+#### Database Configuration
 
-- **Indonesian Shipping Providers**
-  - JNE, TIKI, Anteraja APIs
-  - Inter-island routing support
+```env
+# PostgreSQL
+DATABASE_URL=postgresql://user:password@localhost:5432/smsp_development
+DATABASE_POOL_MIN=2
+DATABASE_POOL_MAX=10
+```
 
-- **Tax Compliance**
-  - DJP e-Faktur integration
-  - Indonesian VAT (PPN) handling
+#### External Services
 
-- **Authentication**
-  - NextAuth.js configuration
-  - Google OAuth
-  - Email/password
-  - Phone OTP support
+```env
+# Redis (optional)
+REDIS_URL=redis://localhost:6379
 
-## Technical Stack
+# Email Service
+SMTP_HOST=smtp.example.com
+SMTP_PORT=587
+SMTP_USER=your-email
+SMTP_PASS=your-password
 
-- **Framework**: Next.js 15.1.0 with App Router
-- **UI Library**: React 18.3.1 with shadcn/ui components
-- **Styling**: TailwindCSS 3.x + CSS Modules
-- **State Management**: Zustand 4.x (to be implemented)
-- **Data Fetching**: Apollo Client 3.x for GraphQL (to be implemented)
-- **Language**: TypeScript 5.x
-- **Package Manager**: npm
-- **Testing**: Jest + React Testing Library (configured)
-- **Component Documentation**: Storybook 8.6.14 (configured)
+# Storage (DigitalOcean Spaces)
+DO_SPACES_KEY=your-spaces-key
+DO_SPACES_SECRET=your-spaces-secret
+DO_SPACES_ENDPOINT=sgp1.digitaloceanspaces.com
+DO_SPACES_BUCKET=smsp-assets
+DO_SPACES_REGION=sgp1
+```
 
-## Development Setup
+#### Indonesian Market Integration
 
-### Prerequisites
+```env
+# Payment Gateways
+MIDTRANS_SERVER_KEY=your-key
+MIDTRANS_CLIENT_KEY=your-key
+XENDIT_API_KEY=your-key
 
-- Node.js 18.x or higher
-- npm 9.x or higher
-- Git
+# Shipping Providers
+JNE_API_KEY=your-key
+TIKI_API_KEY=your-key
 
-### Installation Steps
+# Tax Integration
+DJP_API_KEY=your-key
+DJP_ENDPOINT=https://api.pajak.go.id
+```
 
-1. Clone the repository:
+### Feature Flags
 
-   ```bash
-   git clone <repository-url>
-   cd smsp-storefront
-   ```
-
-2. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-3. Set up environment variables:
-
-   ```bash
-   cp .env.example .env.local
-   # Edit .env.local with your configuration
-   ```
-
-4. Run the development server:
-
-   ```bash
-   npm run dev
-   ```
-
-5. Open [http://localhost:3000](http://localhost:3000)
-
-### Available Scripts
-
-- `npm run dev` - Start development server with Turbopack
-- `npm run build` - Build production bundle
-- `npm run start` - Start production server
-- `npm run lint` - Run ESLint
-- `npm run typecheck` - Run TypeScript type checking
-- `npm test` - Run unit tests
-- `npm run test:watch` - Run tests in watch mode
-- `npm run test:coverage` - Run tests with coverage report
-- `npm run test:e2e` - Run Playwright E2E tests
-- `npm run test:visual` - Run visual regression tests
-- `npm run test:visual:update` - Update visual regression baselines
-- `npm run storybook` - Start Storybook development server
-- `npm run build-storybook` - Build Storybook for deployment
-
-### Database Migration Commands
-
-- `npm run migration:create -- [migration-name]` - Create new migration
-- `npm run migration:up` - Run pending migrations
-- `npm run migration:down` - Rollback last migration
-- `npm run migration:status` - Check migration status
-
-### Performance Benchmark Commands
-
-- `npm run benchmark` - Run all benchmarks
-- `npm run benchmark -- [suite-name]` - Run specific benchmark
-- `npm run benchmark:compare` - Compare with baseline
-- `npm run benchmark:update-baseline` - Update baseline
-
-### Deployment Commands
-
-- `make deploy-staging` - Deploy to staging environment
-- `make deploy-production` - Deploy to production environment
-
-## Key Features Implemented
-
-### 1. Domain-Driven Design Structure
-
-- Complete domain contexts for all business areas
-- Standard DDD patterns (entities, value objects, repositories, services)
-- Clear separation between domain, application, infrastructure, and presentation layers
-
-### 2. Environment Configuration
-
-- 12-factor app compliant configuration
-- Type-safe environment variables with Zod validation
-- Separate client and server runtime configurations
-- Indonesian-specific service integrations
-
-### 3. TypeScript Configuration
-
-- Strict type checking enabled
-- Path aliases configured for clean imports
-- Comprehensive type definitions structure
-
-### 4. Testing Infrastructure (v2.2 Standards)
-
-- **Jest**: Unit testing framework configured with jsdom environment
-  - Test files use `.spec.ts` or `.spec.tsx` suffix (standardized convention)
-  - Tests colocated with source files for true TDD workflow
-- **React Testing Library**: Component testing with custom render utilities
-- **Test Coverage**: 80% threshold enforced for all metrics
-- **TDD Workflow**: Red-Green-Refactor cycle demonstrated
-- **Performance Testing**: Benchmark tests with `.bench.ts` suffix
-  - Baseline performance tracking
-  - Automated performance regression detection
-- **Storybook**: Component documentation and development environment
-  - Version 8.6.14 with Next.js integration
-  - Essential addons: controls, actions, links, a11y
-  - Viewport presets for responsive testing (mobile, tablet, desktop)
-  - Story-driven development workflow
-  - All components must have `.stories.tsx` files
-- **Playwright**: E2E and visual regression testing framework
-  - Version 1.52.0 with multi-browser support (Chromium, Firefox, WebKit)
-  - Visual regression testing configuration for consistent UI testing
-  - Visual baselines stored in `.playwright/screenshots/`
-  - Test utilities for accessibility, performance, and responsive testing
-  - GitHub Actions integration for CI/CD pipeline
-  - Separate configurations for E2E and visual regression tests
-
-### 5. Security Considerations
-
-- Environment variables properly separated
-- Sensitive data excluded from version control
-- Security headers configuration ready
-- CORS and CSRF protection planned
-
-## Feature Development
-
-### Domain-Based Feature Management
-
-The project uses a flexible, domain-based feature flag system that allows independent feature enablement across environments:
+Configure feature toggles in `config/features/`:
 
 ```typescript
 // config/features/commerce.ts
-export const COMMERCE_FEATURES: CommerceFeatures = {
-  productCatalog: true,      // Basic product browsing
-  advancedSearch: false,     // Elasticsearch integration
-  shoppingCart: true,        // Shopping cart functionality
-  checkout: false,           // Full checkout process
-  paymentGateway: false,     // Payment processing
-  bulkOrdering: false,       // Bulk order functionality
-} as const;
-
-// Type-safe feature check functions
-import { isCommerceFeatureEnabled } from '@/config/features';
-
-if (isCommerceFeatureEnabled('productCatalog')) {
-  // Feature is enabled
-}
-
-// Enable features via environment variables
-FEATURE_OVERRIDES='{"paymentGateway":true}' npm run dev
+export const COMMERCE_FEATURES = {
+  productCatalog: true,    // Phase 1
+  shoppingCart: false,     // Phase 2
+  bulkOrdering: false,     // Phase 4
+};
 ```
 
-### Feature Domains
+## Development
 
-1. **Commerce Features** (`config/features/commerce.ts`)
-   - Product catalog and browsing
-   - Shopping cart functionality
-   - Checkout and payment processing
-   - Bulk ordering system
-   - Advanced search capabilities
+### Available Scripts
 
-2. **Account Features** (`config/features/accounts.ts`)
-   - User authentication
-   - Individual vs company accounts
-   - Account upgrade workflows
-   - Multi-user management
+#### Development & Build
 
-3. **Content Features** (`config/features/content.ts`)
-   - Blog and article management
-   - Career postings
-   - Company information pages
-   - CMS integration
+```bash
+npm run dev          # Start development server (port 3000)
+npm run build        # Build for production
+npm start           # Run production build
+npm run analyze     # Analyze bundle size
+```
 
-4. **Marketing Features** (`config/features/marketing.ts`)
-   - Campaign management
-   - A/B testing framework
-   - Lead capture and scoring
-   - Email marketing integration
+#### Code Quality
 
-5. **Support Features** (`config/features/support.ts`)
-   - Live chat (Chatwoot)
-   - Ticket system
-   - FAQ management
-   - Knowledge base
+```bash
+npm run lint        # Run ESLint
+npm run lint:fix    # Fix ESLint issues
+npm run typecheck   # TypeScript type checking
+npm run format      # Format with Prettier
+```
 
-6. **Compliance Features** (`config/features/compliance.ts`)
-   - Tax calculation (e-Faktur)
-   - Certificate management
-   - Regulatory compliance
-   - Audit trails
+#### Testing Commands
 
-7. **Logistics Features** (`config/features/logistics.ts`)
-   - Shipping calculation
-   - Multi-warehouse management
-   - Inter-island routing
-   - Delivery tracking
+```bash
+npm test                  # Run all tests
+npm run test:watch       # Watch mode
+npm run test:coverage    # Coverage report
+npm run test:e2e         # E2E tests
+npm run test:visual      # Visual regression
+npm run test:unit        # Unit tests only
+```
 
-8. **Analytics Features** (`config/features/analytics.ts`)
-   - Google Analytics integration
-   - Custom event tracking
-   - Conversion monitoring
-   - Performance metrics
+#### Storybook
 
-9. **Experimental Features** (`config/features/experimental.ts`)
-   - Beta features
-   - A/B testing experiments
-   - Feature previews
+```bash
+npm run storybook        # Start Storybook (port 6006)
+npm run build-storybook  # Build static Storybook
+```
 
-### Feature Development Workflow
+#### Database & Migrations
 
-1. **Add Feature Flag**: Define in appropriate domain file
-2. **Develop with TDD**: Write tests first, then implementation
-3. **Deploy Disabled**: Ship with feature flag off
-4. **Test in Staging**: Enable for testing environments
-5. **Gradual Rollout**: Progressive production enablement
-6. **Monitor & Iterate**: Track metrics and adjust
+```bash
+npm run migration:create -- name    # Create migration
+npm run migration:up               # Run migrations
+npm run migration:down             # Rollback
+npm run migration:status           # Check status
+```
 
-## Conventions
+#### Performance
 
-### File Naming
+```bash
+npm run benchmark              # Run all benchmarks
+npm run benchmark:api         # API benchmarks
+npm run benchmark:render      # Rendering benchmarks
+```
 
-- **Files**: kebab-case with `.ts` or `.tsx` extension (e.g., `product-repository.ts`)
-- **Test Files**: kebab-case with `.spec.ts` or `.spec.tsx` suffix (e.g., `product-repository.spec.ts`)
-- **Performance Tests**: kebab-case with `.bench.ts` suffix (e.g., `product-search.bench.ts`)
-- **Story Files**: kebab-case with `.stories.tsx` suffix (e.g., `button.stories.tsx`)
-- **Directories**: kebab-case (e.g., `value-objects/`)
-- **Components**: PascalCase folders (e.g., `ProductGrid/`)
-- **Types**: PascalCase for interfaces and types (e.g., `IProductRepository`, `ProductType`)
-- **Constants**: UPPER_SNAKE_CASE for exported constants
-- **Feature Flags**: camelCase naming (e.g., `productCatalog`, `shoppingCart`)
+### Project Structure
 
-### Git Workflow
+The project follows Domain-Driven Design with clear separation:
 
-- Main branch: `main`
-- Development branch: `develop`
-- Feature branches: `feature/feature-name`
-- Git flow methodology
+```txt
+src/
+├── app/              # Next.js App Router
+├── domains/          # Business logic
+├── application/      # Use cases
+├── infrastructure/   # External services
+└── presentation/     # UI components
+```
 
-### Code Style
+For detailed structure, see [Project Structure Documentation](../architecture/project-structure.md).
 
-- Functional components with hooks
-- TypeScript for all code
-- No hardcoded values
-- Mobile-first responsive design
+### Development Workflow
 
-### Visual Testing Standards
+1. **Create Feature Branch**
 
-- All UI components must have Storybook stories
-- Visual regression tests required for user-facing changes
-- Test at three viewport sizes: mobile (375px), tablet (768px), desktop (1920px)
-- Visual baselines stored in `.playwright/screenshots/`
-- Review visual diffs before accepting PRs
-- Update baselines only for intentional design changes
+   ```bash
+   git checkout -b feature/your-feature
+   ```
 
-## Production Infrastructure (v2.1 Additions)
+2. **Write Tests First (TDD)**
+
+   ```bash
+   npm run test:watch
+   ```
+
+3. **Implement Feature**
+
+   - Follow DDD principles
+   - Use TypeScript strictly
+   - Maintain test coverage
+
+4. **Run Quality Checks**
+
+   ```bash
+   npm run lint
+   npm run typecheck
+   npm test
+   ```
+
+5. **Create Pull Request**
+
+   - Include tests
+   - Update documentation
+   - Pass CI checks
+
+## Testing
+
+### Test Structure
+
+```txt
+src/
+├── __tests__/           # Integration tests
+├── domains/
+│   └── commerce/
+│       └── entities/
+│           ├── product.ts
+│           └── product.spec.ts  # Unit test
+└── e2e/                 # E2E tests
+    ├── specs/
+    └── visual/         # Visual regression
+```
+
+### Running Tests
+
+```bash
+# Unit tests
+npm test
+
+# Integration tests
+npm run test:integration
+
+# E2E tests
+npm run test:e2e
+
+# Visual regression
+npm run test:visual
+npm run test:visual:update  # Update baselines
+
+# Coverage
+npm run test:coverage
+```
+
+### Testing Best Practices
+
+1. Follow AAA pattern (Arrange, Act, Assert)
+2. Write descriptive test names
+3. Mock external dependencies
+4. Maintain > 80% coverage
+5. Use factories for test data
+
+## Production
+
+### Build Process
+
+```bash
+# Production build
+npm run build
+
+# Analyze bundle
+npm run analyze
+
+# Run production locally
+npm start
+```
 
 ### Health Checks
 
-- Comprehensive health monitoring at `/health` endpoints
-- Readiness and liveness probes for Kubernetes
-- Individual checks for database, Redis, external APIs, disk space
+The application includes comprehensive health monitoring:
 
-### Rate Limiting
+- `/health` - Overall system health
+- `/health/ready` - Readiness probe
+- `/health/live` - Liveness probe
 
-- API protection with configurable strategies (token bucket, sliding window)
-- Separate limits for authentication and general API endpoints
-- Middleware integration for automatic enforcement
+### Performance Features
 
-### Caching Infrastructure
+- **Caching**: Redis integration with multiple strategies
+- **Rate Limiting**: API protection with configurable limits
+- **CDN**: Static asset optimization
+- **Database**: Connection pooling and query optimization
 
-- Multi-provider support (Redis, memory, CDN)
-- Cache-aside and write-through strategies
-- Automatic cache invalidation
+### Deployment
 
-### Database Migrations
+For deployment instructions, see [DigitalOcean Deployment Guide](../deployment/digitalocean-guide.md).
 
-- Version-controlled schema changes
-- Up/down migration support
-- Migration status tracking
-- Automatic migration running in CI/CD
+## Troubleshooting
 
-### Performance Benchmarking
+### Common Issues
 
-- Baseline performance tracking
-- API, rendering, and database query benchmarks
-- Automated performance regression detection
+#### Installation Problems
 
-## Indonesian Market Considerations
+**Issue**: npm install fails
 
-The platform is specifically designed for the Indonesian B2B steel market with:
+```bash
+# Clear npm cache
+npm cache clean --force
 
-- Multi-island logistics support
-- Indonesian tax compliance (e-Faktur)
-- Local payment methods (Virtual Accounts, E-wallets)
-- Indonesian shipping providers
-- Bahasa Indonesia language support (planned)
-- NPWP/NIK validation for businesses
-- Indonesian business regulations compliance
+# Delete node_modules and reinstall
+rm -rf node_modules package-lock.json
+npm install
+```
 
-## 12-Factor App Compliance
+#### Database Connection
 
-This project follows all 12 factors:
+**Issue**: Cannot connect to PostgreSQL
 
-1. **Codebase**: Single codebase in Git
-2. **Dependencies**: Explicitly declared in package.json
-3. **Config**: Environment-based with validation
-4. **Backing Services**: Treated as attached resources
-5. **Build, Release, Run**: Docker-based separation
-6. **Processes**: Stateless application design
-7. **Port Binding**: Self-contained Next.js server
-8. **Concurrency**: Horizontal scaling ready
-9. **Disposability**: Fast startup, graceful shutdown
-10. **Dev/Prod Parity**: Docker ensures consistency
-11. **Logs**: Structured logging to stdout
-12. **Admin Processes**: Scripts in `scripts/` directory
+```bash
+# Check PostgreSQL status
+pg_ctl status
 
-## References
+# Verify connection string
+psql $DATABASE_URL
+```
+
+#### TypeScript Errors
+
+**Issue**: Type errors after pulling changes
+
+```bash
+# Regenerate types
+npm run typecheck -- --force
+
+# Clear TypeScript cache
+rm -rf node_modules/.cache/typescript
+```
+
+#### Test Failures
+
+**Issue**: Tests fail on fresh clone
+
+```bash
+# Ensure test database exists
+createdb smsp_test
+
+# Run migrations on test DB
+NODE_ENV=test npm run migration:up
+```
+
+### Getting Help
+
+1. Check existing issues on GitHub
+2. Review documentation thoroughly
+3. Ask in team Slack channel
+4. Create detailed bug report
+
+## Best Practices
+
+### Development Guidelines
+
+1. **Always Use TypeScript**
+   - No `any` types
+   - Strict mode enabled
+   - Define interfaces for all data
+
+2. **Follow TDD Workflow**
+   - Write test first
+   - Implement minimum code
+   - Refactor with confidence
+
+3. **Domain-Driven Design**
+   - Keep domains isolated
+   - Use value objects
+   - Implement repositories
+
+4. **Code Quality**
+   - Run linter before commit
+   - Maintain test coverage
+   - Document complex logic
+
+### Security Considerations
+
+- Never commit secrets
+- Use environment variables
+- Validate all inputs
+- Implement rate limiting
+- Regular dependency updates
+
+### Performance Guidelines
+
+- Optimize images before commit
+- Use React.memo wisely
+- Implement lazy loading
+- Monitor bundle size
+- Cache expensive operations
+
+## Resources
+
+### Internal Documentation
+
+- [Testing Guide](./testing-guide.md) - Comprehensive testing practices
+- [Visual Testing](./visual-testing.md) - Storybook and regression testing
+- [Project Structure](../architecture/project-structure.md) - Architecture details
+- [Phase Planning](../architecture/phase-planning.md) - Development roadmap
+
+### External Resources
 
 - [Next.js Documentation](https://nextjs.org/docs)
-- [Domain-Driven Design](https://martinfowler.com/bliki/DomainDrivenDesign.html)
-- [12-Factor App](https://12factor.net/)
-- [TypeScript Best Practices](https://www.typescriptlang.org/docs/handbook/declaration-files/do-s-and-don-ts.html)
-- [TDD Guide](./tdd-guide.md)
-- [Testing Strategy](./testing-strategy.md)
-- [Visual Testing Guide](./visual-testing.md)
-- [Directory Structure v2.2](../architecture/directory-structure.md)
+- [TypeScript Handbook](https://www.typescriptlang.org/docs/)
+- [Jest Documentation](https://jestjs.io/docs/getting-started)
+- [Playwright Docs](https://playwright.dev/docs/intro)
+
+### Technical Stack
+
+| Category | Technology | Version | Purpose |
+|----------|------------|---------|---------|
+| Framework | Next.js | 15.1.0 | React framework |
+| Language | TypeScript | 5.x | Type safety |
+| Styling | Tailwind CSS | 3.x | Utility CSS |
+| State | Zustand | 4.x | State management |
+| Testing | Jest | 29.x | Unit testing |
+| E2E | Playwright | 1.x | E2E testing |
+| Database | PostgreSQL | 14.x | Data persistence |
+| Cache | Redis | 7.x | Performance |
+
+## 📝 Changelog
+
+### v2.2.0 (January 2025)
+
+- Added visual regression testing with Playwright
+- Implemented Storybook for component documentation
+- Enhanced production infrastructure with health checks
+- Added performance benchmarking framework
+- Standardized test file naming to `.spec.ts`
+
+### v2.1.0 (December 2024)
+
+- Introduced database migration system
+- Added rate limiting middleware
+- Implemented caching infrastructure
+- Enhanced environment validation with Zod
+
+### v2.0.0 (November 2024)
+
+- Complete refactor to Domain-Driven Design
+- Migrated to Next.js 15 App Router
+- Implemented Test-Driven Development practices
+- Added comprehensive TypeScript support
+
+### v1.0.0 (October 2024)
+
+- Initial release with basic e-commerce features
+- Multi-language support
+- Indonesian payment gateway integration

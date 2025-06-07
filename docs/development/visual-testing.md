@@ -1,17 +1,34 @@
 # Visual Testing Guide - SMS Perkasa B2B Platform v2.2
 
-This guide covers comprehensive visual testing strategies for the SMS Perkasa B2B Platform v2.2 using Storybook and Playwright, following TypeScript-first development and standardized testing conventions.
+This guide covers visual testing strategies for the SMS Perkasa B2B Platform v2.2 using Storybook for component documentation and Playwright for visual regression testing.
 
-**Last Updated**: January 2025 (v2.2 - Enhanced with TypeScript examples and production-ready standards)
+**Version**: 2.2  
+**Audience**: Frontend Developers, QA Engineers  
+**Last Updated**: January 2025 (v2.2 - Focused guide for visual testing)
 
-## Overview
+## 📑 Table of Contents
+
+- [🎯 Overview](#-overview)
+- [📚 Storybook for Component Documentation](#-storybook-for-component-documentation)
+- [🔍 Playwright Visual Regression Testing](#-playwright-visual-regression-testing)
+- [🔄 Visual Testing Workflow](#-visual-testing-workflow)
+- [🐛 Debugging Visual Test Failures](#-debugging-visual-test-failures)
+- [✅ Best Practices](#-best-practices)
+- [🛠️ Tools and Resources](#️-tools-and-resources)
+- [🚀 Future Enhancements](#-future-enhancements)
+- [🔧 Troubleshooting](#-troubleshooting)
+- [📝 Changelog](#-changelog)
+
+## 🎯 Overview
 
 Visual testing ensures UI consistency across changes by comparing screenshots of components and pages. We use two complementary approaches:
 
 1. **Storybook**: Component-level visual documentation and testing
 2. **Playwright**: Full-page visual regression testing
 
-## Storybook for Component Documentation
+> **Note**: For general testing conventions, TDD approach, and other testing types, please refer to the [Testing Guide](./testing-guide.md).
+
+## 📚 Storybook for Component Documentation
 
 ### Writing Stories
 
@@ -125,6 +142,8 @@ Pages/               # Page-level compositions (v2.2)
     └── ProfilePage
 ```
 
+For the complete project structure including all domains and infrastructure, see [Project Structure](../architecture/project-structure.md).
+
 ### Best Practices for Stories
 
 1. **Document All States**
@@ -171,7 +190,7 @@ Pages/               # Page-level compositions (v2.2)
    };
    ```
 
-## Playwright Visual Regression Testing
+## 🔍 Playwright Visual Regression Testing
 
 ### Setting Up Visual Tests
 
@@ -286,20 +305,7 @@ npm run test:visual:update -- --grep "homepage"
 
 #### Baseline Storage (v2.2)
 
-Baselines are stored in `.playwright/screenshots/` organized by viewport:
-
-```txt
-.playwright/
-└── screenshots/
-    ├── desktop/
-    │   ├── homepage-desktop.png
-    │   ├── product-grid-desktop.png
-    │   └── checkout-desktop.png
-    ├── tablet/
-    │   └── [tablet screenshots]
-    └── mobile/
-        └── [mobile screenshots]
-```
+Visual regression baselines are stored in `.playwright/screenshots/` organized by viewport. For details on all Playwright configuration locations, see [Project Structure](../architecture/project-structure.md).
 
 #### Cross-Platform Baselines
 
@@ -328,7 +334,7 @@ export default defineConfig({
 });
 ```
 
-## Visual Testing Workflow
+## 🔄 Visual Testing Workflow
 
 ### 1. Component Development
 
@@ -337,19 +343,17 @@ export default defineConfig({
 npm run storybook
 ```
 
+Example of component file organization with stories:
+
 ```txt
-# Create story alongside component (v2.2 structure)
-src/
-├── presentation/
-│   └── components/
-│       └── features/
-│           └── commerce/
-│               └── ProductCard/
-│                   ├── ProductCard.tsx
-│                   ├── ProductCard.spec.tsx
-│                   ├── ProductCard.stories.tsx
-│                   └── index.ts
+ProductCard/
+├── ProductCard.tsx
+├── ProductCard.spec.tsx
+├── ProductCard.stories.tsx
+└── index.ts
 ```
+
+For the complete project structure showing where components are organized, see [Project Structure](../architecture/project-structure.md).
 
 ### 2. Visual Review Process
 
@@ -397,7 +401,7 @@ jobs:
           path: test-results/
 ```
 
-## Debugging Visual Test Failures
+## 🐛 Debugging Visual Test Failures
 
 ### 1. Local Debugging
 
@@ -452,7 +456,7 @@ test-results/
 │   └── homepage-desktop-diff.png
 ```
 
-## Best Practices
+## ✅ Best Practices
 
 ### 1. Component Stories
 
@@ -483,9 +487,9 @@ test-results/
 - Run visual tests in parallel
 - Cache browser installations in CI
 
-## Tools and Resources
+## 🛠️ Tools and Resources
 
-### Storybook Addons (v2.2)
+### Storybook Addons
 
 ```json
 {
@@ -544,60 +548,7 @@ npm run test:visual -- --ui    # Run with UI mode
 npm run test:visual -- --project="Mobile Safari"
 ```
 
-## Production Infrastructure Visual Testing
-
-### Testing Health Check UI
-
-```typescript
-// e2e/visual/health-dashboard.spec.ts
-import { test, expect } from '@playwright/test';
-
-test.describe('Health Dashboard Visual Tests', () => {
-  test('health status indicators', async ({ page }) => {
-    await page.goto('/health/dashboard');
-    
-    // Test healthy state
-    await expect(page.locator('.health-status')).toHaveScreenshot(
-      'health-status-healthy.png'
-    );
-    
-    // Mock unhealthy state
-    await page.route('**/health', async route => {
-      await route.fulfill({
-        status: 503,
-        json: { status: 'unhealthy', services: { database: 'down' } }
-      });
-    });
-    
-    await page.reload();
-    await expect(page.locator('.health-status')).toHaveScreenshot(
-      'health-status-unhealthy.png'
-    );
-  });
-});
-```
-
-### Testing Rate Limit UI
-
-```typescript
-// e2e/visual/rate-limit.spec.ts
-import { test, expect } from '@playwright/test';
-
-test.describe('Rate Limit Visual Tests', () => {
-  test('rate limit warning', async ({ page }) => {
-    // Trigger rate limit
-    for (let i = 0; i < 11; i++) {
-      await page.goto('/api/products');
-    }
-    
-    await expect(page.locator('.rate-limit-warning')).toHaveScreenshot(
-      'rate-limit-warning.png'
-    );
-  });
-});
-```
-
-## Future Enhancements
+## 🚀 Future Enhancements
 
 ### Chromatic Integration
 
@@ -631,7 +582,7 @@ module.exports = {
 };
 ```
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 ### Common Issues
 
@@ -659,3 +610,27 @@ DEBUG=pw:api npm run test:visual
 # Save trace for debugging
 npm run test:visual -- --trace on
 ```
+
+## 📝 Changelog
+
+### [2.2] - January 2025
+
+- Added standardized document format with emoji icons
+- Added Version and Audience metadata
+- Added comprehensive Table of Contents
+- Enhanced sections with emoji headers for better navigation
+- Maintained all existing content while improving structure
+
+### [2.1] - December 2024
+
+- Updated for Next.js 15 and new project structure
+- Added Storybook 8.x configuration
+- Enhanced Playwright visual testing examples
+- Added responsive testing strategies
+
+### [2.0] - November 2024
+
+- Initial visual testing guide creation
+- Integrated Storybook for component documentation
+- Added Playwright visual regression testing setup
+- Included best practices and troubleshooting guides

@@ -2,16 +2,66 @@
 
 This guide covers deploying the SMS Perkasa B2B Platform v2.2 to DigitalOcean App Platform with production-ready infrastructure including health checks, rate limiting, caching, and database migrations.
 
-**Last Updated**: January 2025 (v2.2 - Enhanced with TypeScript and production infrastructure)
+**Version**: 2.2  
+**Last Updated**: January 2025 (v2.2 - Enhanced with TypeScript and production infrastructure)  
+**Audience**: DevOps engineers, system administrators, and developers
 
-## Prerequisites
+## 📋 Table of Contents
+
+1. [📌 Prerequisites](#-prerequisites)
+2. [🚀 DigitalOcean App Platform Setup](#-digitalocean-app-platform-setup)
+   - [Create New App](#1-create-new-app)
+   - [Configure App Settings](#2-configure-app-settings)
+   - [Database Configuration](#3-database-configuration)
+   - [Static Assets with Spaces CDN](#4-static-assets-with-spaces-cdn)
+3. [📦 Deployment Process](#-deployment-process)
+   - [Initial Deployment](#1-initial-deployment)
+   - [Deployment Workflow](#2-deployment-workflow)
+   - [Staging Environment](#3-staging-environment)
+4. [📊 Monitoring and Logging](#-monitoring-and-logging)
+   - [App Platform Monitoring](#1-app-platform-monitoring)
+   - [Custom Monitoring](#2-custom-monitoring)
+   - [Logging Configuration](#3-logging-configuration)
+5. [⚡ Performance Optimization](#-performance-optimization)
+   - [Caching Strategy](#1-caching-strategy)
+   - [Image Optimization](#2-image-optimization)
+   - [Database Optimization](#3-database-optimization)
+6. [🔒 Security Configuration](#-security-configuration)
+   - [Security Headers](#1-security-headers)
+   - [Environment Security](#2-environment-security)
+   - [DDoS Protection](#3-ddos-protection)
+7. [📈 Scaling Configuration](#-scaling-configuration)
+   - [Auto-scaling](#1-auto-scaling)
+   - [Load Testing](#2-load-testing)
+   - [Scaling Checklist](#3-scaling-checklist)
+8. [💾 Backup and Recovery](#-backup-and-recovery)
+   - [Database Backups](#1-database-backups)
+   - [Application Backups](#2-application-backups)
+   - [Disaster Recovery](#3-disaster-recovery)
+9. [💰 Cost Optimization](#-cost-optimization)
+   - [Resource Monitoring](#1-resource-monitoring)
+   - [Cost Breakdown](#2-cost-breakdown-monthly)
+   - [Optimization Tips](#3-optimization-tips)
+10. [🔧 Troubleshooting](#-troubleshooting)
+    - [Common Issues](#common-issues)
+    - [Support Resources](#support-resources)
+11. [🛠️ Maintenance](#️-maintenance)
+    - [Regular Tasks](#regular-tasks)
+    - [Monitoring Dashboard](#monitoring-dashboard)
+12. [🏗️ v2.2 Production Infrastructure](#️-v22-production-infrastructure)
+    - [Rate Limiting Configuration](#rate-limiting-configuration)
+    - [Cache Configuration](#cache-configuration)
+    - [Performance Monitoring](#performance-monitoring)
+13. [📄 Changelog](#-changelog)
+
+## 📌 Prerequisites
 
 - DigitalOcean account with billing enabled
 - GitHub repository connected to DigitalOcean
 - Domain name (optional, can use DO subdomain)
 - Environment variables prepared
 
-## DigitalOcean App Platform Setup
+## 🚀 DigitalOcean App Platform Setup
 
 ### 1. Create New App
 
@@ -193,7 +243,7 @@ export default function imageLoader({ src, width, quality }: ImageLoaderProps): 
 }
 ```
 
-## Deployment Process
+## 📦 Deployment Process
 
 ### 1. Initial Deployment
 
@@ -253,7 +303,7 @@ services:
         value: '{"experimental":true}'
 ```
 
-## Monitoring and Logging
+## 📊 Monitoring and Logging
 
 ### 1. App Platform Monitoring
 
@@ -347,7 +397,7 @@ export function logEvent(event, metadata = {}) {
 }
 ```
 
-## Performance Optimization
+## ⚡ Performance Optimization
 
 ### 1. Caching Strategy
 
@@ -399,7 +449,7 @@ CREATE INDEX idx_orders_user ON orders(user_id, created_at DESC);
 ALTER DATABASE smsp_production SET log_min_duration_statement = 100;
 ```
 
-## Security Configuration
+## 🔒 Security Configuration
 
 ### 1. Security Headers
 
@@ -483,7 +533,7 @@ rules:
       - "office.ip.address/32"  # Office IP
 ```
 
-## Scaling Configuration
+## 📈 Scaling Configuration
 
 ### 1. Auto-scaling
 
@@ -524,7 +574,7 @@ artillery quick \
 - [ ] API rate limiting in place
 - [ ] Monitoring alerts configured
 
-## Backup and Recovery
+## 💾 Backup and Recovery
 
 ### 1. Database Backups
 
@@ -571,7 +621,7 @@ backups:
    npm run test:smoke
 ```
 
-## Cost Optimization
+## 💰 Cost Optimization
 
 ### 1. Resource Monitoring
 
@@ -604,7 +654,7 @@ async function checkResourceUsage() {
 - Use CDN for all static assets
 - Monitor and remove unused resources
 
-## Troubleshooting
+## 🔧 Troubleshooting
 
 ### Common Issues
 
@@ -650,7 +700,7 @@ async function checkResourceUsage() {
 - [Community Q&A](https://www.digitalocean.com/community/questions)
 - Support ticket (for paid accounts)
 
-## Maintenance
+## 🛠️ Maintenance
 
 ### Regular Tasks
 
@@ -681,7 +731,7 @@ Create custom dashboard for key metrics:
 - Cache hit ratio
 - Cost per transaction
 
-## v2.2 Production Infrastructure
+## 🏗️ v2.2 Production Infrastructure
 
 ### Rate Limiting Configuration
 
@@ -729,3 +779,34 @@ npm run benchmark -- api/product-search
 ```
 
 This deployment guide ensures a robust, scalable, and cost-effective deployment of the SMS Perkasa platform v2.2 on DigitalOcean with production-ready infrastructure.
+
+## 📄 Changelog
+
+### Version 2.2 - January 2025
+
+- Added production infrastructure features (health checks, rate limiting, caching)
+- Updated to TypeScript configuration examples
+- Added database migration commands and setup
+- Enhanced security configuration with CSP and headers
+- Added performance benchmarking section
+- Updated cost breakdown for 2025 pricing
+
+### Version 2.1 - December 2024
+
+- Added auto-scaling configuration
+- Improved monitoring setup with Sentry integration
+- Added disaster recovery procedures
+- Enhanced backup strategies
+
+### Version 2.0 - November 2024
+
+- Major update for Next.js 15 App Router
+- Added Spaces CDN configuration
+- Updated deployment workflow for GitHub Actions
+- Added staging environment setup
+
+### Version 1.0 - October 2024
+
+- Initial deployment guide for DigitalOcean App Platform
+- Basic setup and configuration
+- Database and environment variable setup
