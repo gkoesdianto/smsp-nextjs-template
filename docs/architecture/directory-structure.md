@@ -167,6 +167,9 @@ smsp-storefront/
 │   └── run-benchmarks.ts       # Benchmark runner
 │
 ├── src/
+│   ├── app/                      # Next.js App Router pages
+│   │   └── [routes organized by User-Journey]
+│   │
 │   ├── __tests__/                # Integration tests
 │   │   ├── domains/
 │   │   ├── workflows/
@@ -352,9 +355,6 @@ smsp-storefront/
 │   │   └── [other infrastructure with tests]
 │   │
 │   ├── presentation/            # Presentation layer (UI) with TDD
-│   │   ├── app/                # Next.js App Router
-│   │   │   └── [routes organized by domain]
-│   │   │
 │   │   ├── components/          # React Components with tests & stories
 │   │   │   ├── features/        # Feature components by domain
 │   │   │   │   ├── account/
