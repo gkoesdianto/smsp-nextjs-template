@@ -20,6 +20,9 @@
 # production
 /build
 
+# storybook
+/storybook-static
+
 # misc
 *.pem
 .old

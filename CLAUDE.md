@@ -7,7 +7,7 @@ This document provides project-specific context and instructions for Claude Code
 This is a Next.js 15 e-commerce storefront project built with:
 
 - **Framework**: Next.js 15.1.0 with App Router
-- **UI Library**: React 19 with shadcn/ui components
+- **UI Library**: React 18 with shadcn/ui components
 - **Styling**: TailwindCSS 3.x + CSS Modules
 - **State Management**: Zustand 4.x
 - **Data Fetching**: Apollo Client 3.x for GraphQL
@@ -189,7 +189,7 @@ describe('EntityName', () => {
 - **Visual Testing**: Playwright + Storybook
 - **Tailwind CSS**: Utility-first CSS framework
 - **shadcn/ui**: Re-usable UI components
-- **React 19**: Latest React features
+- **React 18**: Stable React features with concurrent rendering
 
 ## File Naming
 
