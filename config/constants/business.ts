@@ -1,32 +1,181 @@
 // Business constants for SMS Perkasa B2B Platform
 
-// Company information
-export const COMPANY = {
+// Company information interface
+interface CompanyInfo {
+  NAME: string;
+  FULL_NAME: string;
+  TAGLINE: string;
+  ESTABLISHED: number;
+  REGISTRATION_NUMBER: string;
+  TAX_ID: string;
+}
+
+// Business hours interface
+interface TimeSlot {
+  OPEN: string;
+  CLOSE: string;
+}
+
+interface BusinessHours {
+  WEEKDAYS: TimeSlot;
+  SATURDAY: TimeSlot;
+  SUNDAY: 'CLOSED';
+  HOLIDAYS: 'CLOSED';
+  TIMEZONE: string;
+}
+
+// Product category interface
+interface ProductCategory {
+  id: string;
+  name: string;
+  description: string;
+}
+
+interface ProductCategories {
+  STEEL_BARS: ProductCategory;
+  HOLLOW_STEEL: ProductCategory;
+  LIGHT_STEEL: ProductCategory;
+  STRUCTURAL_STEEL: ProductCategory;
+  STEEL_PLATES: ProductCategory;
+  STEEL_PIPES: ProductCategory;
+  WIRE_PRODUCTS: ProductCategory;
+  ROOFING: ProductCategory;
+}
+
+// Certification interface
+interface Certification {
+  name: string;
+  description: string;
+}
+
+interface Certifications {
+  SNI: Certification;
+}
+
+// Steel grades interface
+interface SteelGrades {
+  CONCRETE_STEEL: string[];
+  STRUCTURAL: string[];
+  LIGHT_STEEL: string[];
+}
+
+// Minimum order interface
+interface MinimumOrder {
+  RETAIL: number;
+  WHOLESALE: number;
+  DISTRIBUTOR: number;
+}
+
+// Pricing tier interface
+interface PricingTier {
+  name: string;
+  minQty: number;
+  maxQty: number | null;
+  discount: number;
+}
+
+interface PricingTiers {
+  RETAIL: PricingTier;
+  WHOLESALE: PricingTier;
+  DISTRIBUTOR: PricingTier;
+}
+
+// Payment term interface
+interface PaymentTerm {
+  id: string;
+  name: string;
+  days: number;
+}
+
+interface PaymentTerms {
+  CASH: PaymentTerm;
+  TRANSFER: PaymentTerm;
+  TEMPO: PaymentTerm;
+}
+
+// Delivery option interface
+interface DeliveryOption {
+  id: string;
+  name: string;
+  description: string;
+}
+
+interface DeliveryOptions {
+  PICKUP: DeliveryOption;
+  DELIVERY: DeliveryOption;
+  EXPRESS: DeliveryOption;
+}
+
+// Contact information interfaces
+interface Phone {
+  MAIN: string;
+  WHATSAPP: string;
+}
+
+interface Email {
+  INFO: string;
+  SALES: string;
+}
+
+interface Address {
+  STREET: string;
+  AREA: string;
+  DISTRICT: string;
+  CITY: string;
+  PROVINCE: string;
+  POSTAL_CODE: string;
+  COUNTRY: string;
+}
+
+interface Contact {
+  PHONE: Phone;
+  EMAIL: Email;
+  ADDRESS: Address;
+  WEBSITE: string;
+}
+
+// Service areas interface
+interface ServiceAreas {
+  PRIMARY: string[];
+  SECONDARY: string[];
+  NATIONWIDE: boolean;
+}
+
+// Company benefits interface
+interface CompanyBenefits {
+  QUALITY: string;
+  SERVICE: string;
+  TRANSACTION: string;
+  PRICING: string;
+  DELIVERY: string;
+  ONLINE: string;
+}
+
+// Export constants with proper types
+export const COMPANY: CompanyInfo = {
   NAME: 'SMS Perkasa',
   FULL_NAME: 'PT Sumber Makmur Surya Perkasa',
   TAGLINE: 'Distributor Baja dan Material Bangunan Terpercaya',
-  ESTABLISHED: 2009,
+  ESTABLISHED: 2012,
   REGISTRATION_NUMBER: '', // To be obtained from company
   TAX_ID: '', // NPWP to be obtained from company
 };
 
-// Business hours (WIB - Western Indonesia Time)
-export const BUSINESS_HOURS = {
+export const BUSINESS_HOURS: BusinessHours = {
   WEEKDAYS: {
-    OPEN: '08:00',
+    OPEN: '08:30',
     CLOSE: '17:00',
   },
   SATURDAY: {
-    OPEN: '08:00',
-    CLOSE: '17:00',
+    OPEN: '08:30',
+    CLOSE: '14:00',
   },
   SUNDAY: 'CLOSED',
   HOLIDAYS: 'CLOSED',
   TIMEZONE: 'Asia/Jakarta',
 };
 
-// Product categories based on SMS Perkasa's offerings
-export const PRODUCT_CATEGORIES = {
+export const PRODUCT_CATEGORIES: ProductCategories = {
   STEEL_BARS: {
     id: 'steel-bars',
     name: 'Besi Baja',
@@ -69,30 +218,26 @@ export const PRODUCT_CATEGORIES = {
   },
 };
 
-// Certifications
-export const CERTIFICATIONS = {
+export const CERTIFICATIONS: Certifications = {
   SNI: {
     name: 'SNI (Standar Nasional Indonesia)',
     description: 'Semua produk bersertifikat SNI',
   },
 };
 
-// Steel grades commonly used in Indonesia
-export const STEEL_GRADES = {
+export const STEEL_GRADES: SteelGrades = {
   CONCRETE_STEEL: ['BJTP 24', 'BJTP 40', 'BJTS 40', 'BJTS 50'],
   STRUCTURAL: ['SS400', 'SM490', 'A36', 'BJ37', 'BJ41'],
   LIGHT_STEEL: ['G550', 'Z100', 'Z150', 'Z180'],
 };
 
-// Minimum order quantities (in kg)
-export const MINIMUM_ORDER = {
+export const MINIMUM_ORDER: MinimumOrder = {
   RETAIL: 100, // 100 kg
   WHOLESALE: 1000, // 1 ton
   DISTRIBUTOR: 5000, // 5 tons
 };
 
-// Pricing tiers
-export const PRICING_TIERS = {
+export const PRICING_TIERS: PricingTiers = {
   RETAIL: {
     name: 'Retail',
     minQty: 0,
@@ -113,8 +258,7 @@ export const PRICING_TIERS = {
   },
 };
 
-// Payment terms
-export const PAYMENT_TERMS = {
+export const PAYMENT_TERMS: PaymentTerms = {
   CASH: {
     id: 'cash',
     name: 'Cash',
@@ -132,8 +276,7 @@ export const PAYMENT_TERMS = {
   },
 };
 
-// Delivery options
-export const DELIVERY_OPTIONS = {
+export const DELIVERY_OPTIONS: DeliveryOptions = {
   PICKUP: {
     id: 'pickup',
     name: 'Ambil Sendiri',
@@ -151,8 +294,7 @@ export const DELIVERY_OPTIONS = {
   },
 };
 
-// Contact information
-export const CONTACT = {
+export const CONTACT: Contact = {
   PHONE: {
     MAIN: '+62 31 5345215',
     WHATSAPP: '+62 811 268 9889',
@@ -173,15 +315,13 @@ export const CONTACT = {
   WEBSITE: 'https://www.smsperkasa.com',
 };
 
-// Service areas
-export const SERVICE_AREAS = {
+export const SERVICE_AREAS: ServiceAreas = {
   PRIMARY: ['Surabaya', 'Jakarta', 'Sidoarjo', 'Gresik'],
   SECONDARY: ['Jawa Timur', 'Jawa Tengah', 'Jawa Barat'],
   NATIONWIDE: true,
 };
 
-// Company features/benefits
-export const COMPANY_BENEFITS = {
+export const COMPANY_BENEFITS: CompanyBenefits = {
   QUALITY: 'Produk berkualitas bersertifikat SNI',
   SERVICE: 'Pelayanan terpercaya dan profesional',
   TRANSACTION: 'Transaksi aman dan mudah',

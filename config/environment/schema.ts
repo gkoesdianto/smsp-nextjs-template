@@ -177,9 +177,14 @@ const envSchema = z.object({
 });
 
 /**
+ * Type for the validated environment variables
+ */
+export type Env = z.infer<typeof envSchema>;
+
+/**
  * Parse and validate environment variables
  */
-export function validateEnv() {
+export function validateEnv(): Env {
   try {
     return envSchema.parse(process.env);
   } catch (error) {
@@ -210,11 +215,6 @@ export function validateEnv() {
 export const env = validateEnv();
 
 /**
- * Type for the validated environment variables
- */
-export type Env = z.infer<typeof envSchema>;
-
-/**
  * Environment helpers
  */
 export const isProduction = env.NODE_ENV === 'production';
@@ -224,8 +224,8 @@ export const isTest = env.NODE_ENV === 'test';
 /**
  * Check if a feature is enabled
  */
-export function isFeatureEnabled(featureFlag) {
-  const envKey = `NEXT_PUBLIC_${featureFlag}`;
+export function isFeatureEnabled(featureFlag: keyof Env): boolean {
+  const envKey = `NEXT_PUBLIC_${featureFlag}` as keyof Env;
   return env[envKey] === true;
 }
 

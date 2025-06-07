@@ -3,4 +3,4 @@
  * Export all utility functions for Indonesian market requirements
  */
 
-export * from './format-currency.js';
+export * from './format-currency';

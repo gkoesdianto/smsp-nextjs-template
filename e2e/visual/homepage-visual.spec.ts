@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { waitForPageLoad, takeScreenshot } from '../utils/test-helpers';
+import { waitForPageLoad, takeScreenshot } from '../helpers/test-helpers';
 
 test.describe('Homepage Visual Regression', () => {
   test.beforeEach(async ({ page }) => {

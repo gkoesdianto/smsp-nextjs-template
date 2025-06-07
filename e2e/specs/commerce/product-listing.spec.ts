@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { waitForPageLoad, checkAccessibility, TEST_DATA, testId } from './utils/test-helpers';
+import { waitForPageLoad, checkAccessibility, TEST_DATA, testId } from '../../helpers/test-helpers';
 
 test.describe('Product Listing Page', () => {
   test.beforeEach(async ({ page }) => {

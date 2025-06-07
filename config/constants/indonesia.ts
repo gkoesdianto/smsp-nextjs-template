@@ -1,7 +1,157 @@
 // Indonesian-specific constants (Updated 2024/2025)
 
-// Indonesian provinces
-export const PROVINCES = {
+// Province interface
+interface Province {
+  id: string;
+  name: string;
+}
+
+// Provinces type
+type Provinces = {
+  [key: string]: Province;
+};
+
+// Phone format interface
+interface PhoneFormat {
+  COUNTRY_CODE: string;
+  MOBILE_PREFIXES: string[];
+  LANDLINE_AREA_CODES: {
+    [key: string]: string;
+  };
+}
+
+// Document format structure interface
+interface DocumentFormatStructure {
+  PROVINCE: [number, number];
+  CITY: [number, number];
+  DISTRICT: [number, number];
+  BIRTH_DATE: [number, number];
+  SEQUENCE: [number, number];
+}
+
+// KTP format interface
+interface KTPFormat {
+  LENGTH: number;
+  PATTERN: RegExp;
+  STRUCTURE: DocumentFormatStructure;
+  EXAMPLE: string;
+}
+
+// NPWP format structure interface
+interface NPWPFormatStructure {
+  TAXPAYER_ID: [number, number];
+  CHECK_DIGIT: [number, number];
+  TAX_OFFICE: [number, number];
+  REGISTRATION: [number, number];
+}
+
+// NPWP format interface
+interface NPWPFormat {
+  LENGTH: number;
+  PATTERN: RegExp;
+  DISPLAY_FORMAT: string;
+  STRUCTURE: NPWPFormatStructure;
+  EXAMPLE: string;
+}
+
+// Currency interface
+interface Currency {
+  CODE: string;
+  SYMBOL: string;
+  NAME: string;
+  DECIMAL_PLACES: number;
+  THOUSAND_SEPARATOR: string;
+  DECIMAL_SEPARATOR: string;
+}
+
+// Tax rate group interface
+interface TaxRateGroup {
+  [key: string]: number;
+}
+
+// Tax rates interface
+interface TaxRates {
+  PPN: TaxRateGroup;
+  PPH_22: TaxRateGroup;
+  PPH_23: TaxRateGroup;
+  MATERAI: {
+    THRESHOLD: number;
+    AMOUNT: number;
+  };
+}
+
+// Bank interface
+interface Bank {
+  code: string;
+  name: string;
+}
+
+// Banks type
+type Banks = {
+  [key: string]: Bank;
+};
+
+// Shipping provider interface
+interface ShippingProvider {
+  id: string;
+  name: string;
+}
+
+// Shipping providers interface
+interface ShippingProviders {
+  HEAVY_CARGO: ShippingProvider[];
+  STANDARD: ShippingProvider[];
+  INTERNAL: ShippingProvider;
+}
+
+// Working days interface
+interface WorkingDays {
+  WEEKDAYS: string[];
+  SATURDAY: string;
+  SUNDAY: string;
+}
+
+// Holiday interface
+interface Holiday {
+  date: string;
+  name: string;
+}
+
+// Units interface
+interface Units {
+  WEIGHT: {
+    [key: string]: string;
+  };
+  LENGTH: {
+    [key: string]: string;
+  };
+  AREA: {
+    [key: string]: string;
+  };
+  VOLUME: {
+    [key: string]: string;
+  };
+}
+
+// Product naming interface
+interface ProductNaming {
+  PREFIXES: {
+    [key: string]: string;
+  };
+  SUFFIXES: {
+    [key: string]: string;
+  };
+}
+
+// E-invoicing interface
+interface EInvoicing {
+  REQUIRED: boolean;
+  SYSTEM: string;
+  MANDATORY_FOR: string;
+}
+
+// Export constants with proper types
+export const PROVINCES: Provinces = {
   'DKI_JAKARTA': { id: '31', name: 'DKI Jakarta' },
   'JAWA_BARAT': { id: '32', name: 'Jawa Barat' },
   'JAWA_TENGAH': { id: '33', name: 'Jawa Tengah' },
@@ -47,10 +197,9 @@ export const ISLANDS = {
   PAPUA: 'Papua',
   BALI_NUSRA: 'Bali & Nusa Tenggara',
   MALUKU: 'Maluku',
-};
+} as const;
 
-// Indonesian phone number format
-export const PHONE_FORMAT = {
+export const PHONE_FORMAT: PhoneFormat = {
   COUNTRY_CODE: '+62',
   MOBILE_PREFIXES: ['811', '812', '813', '815', '816', '817', '818', '819', '821', '822', '823', '851', '852', '853', '855', '856', '857', '858', '859'],
   LANDLINE_AREA_CODES: {
@@ -67,8 +216,7 @@ export const PHONE_FORMAT = {
   },
 };
 
-// KTP (ID Card) format - 16 digits
-export const KTP_FORMAT = {
+export const KTP_FORMAT: KTPFormat = {
   LENGTH: 16,
   PATTERN: /^\d{16}$/,
   STRUCTURE: {
@@ -81,8 +229,7 @@ export const KTP_FORMAT = {
   EXAMPLE: '3171051212900001',
 };
 
-// NPWP (Tax ID) format - 15 digits
-export const NPWP_FORMAT = {
+export const NPWP_FORMAT: NPWPFormat = {
   LENGTH: 15,
   PATTERN: /^\d{15}$/,
   DISPLAY_FORMAT: 'XX.XXX.XXX.X-XXX.XXX',
@@ -95,8 +242,7 @@ export const NPWP_FORMAT = {
   EXAMPLE: '01.234.567.8-901.000',
 };
 
-// Indonesian currency
-export const CURRENCY = {
+export const CURRENCY: Currency = {
   CODE: 'IDR',
   SYMBOL: 'Rp',
   NAME: 'Rupiah',
@@ -105,8 +251,7 @@ export const CURRENCY = {
   DECIMAL_SEPARATOR: ',',
 };
 
-// Tax rates (Updated 2025)
-export const TAX_RATES = {
+export const TAX_RATES: TaxRates = {
   PPN: {
     STANDARD: 11, // Standard VAT rate as of 2025
     LUXURY: 12, // Luxury goods VAT rate from Jan 2025
@@ -127,8 +272,7 @@ export const TAX_RATES = {
   },
 };
 
-// Banking (with verified codes)
-export const BANKS = {
+export const BANKS: Banks = {
   BCA: { code: '014', name: 'Bank Central Asia' },
   MANDIRI: { code: '008', name: 'Bank Mandiri' },
   BNI: { code: '009', name: 'Bank Negara Indonesia' },
@@ -141,8 +285,7 @@ export const BANKS = {
   OCBC: { code: '028', name: 'Bank OCBC NISP' },
 };
 
-// Shipping providers for heavy materials/steel
-export const SHIPPING_PROVIDERS = {
+export const SHIPPING_PROVIDERS: ShippingProviders = {
   // Heavy cargo specialists
   HEAVY_CARGO: [
     { id: 'samudera', name: 'Samudera Indonesia' },
@@ -165,15 +308,13 @@ export const SHIPPING_PROVIDERS = {
   INTERNAL: { id: 'internal', name: 'Armada Sendiri SMS Perkasa' },
 };
 
-// Working days
-export const WORKING_DAYS = {
+export const WORKING_DAYS: WorkingDays = {
   WEEKDAYS: ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'],
   SATURDAY: 'Sabtu',
   SUNDAY: 'Minggu',
 };
 
-// National holidays 2024
-export const NATIONAL_HOLIDAYS_2024 = [
+export const NATIONAL_HOLIDAYS_2024: Holiday[] = [
   { date: '2024-01-01', name: 'Tahun Baru 2024' },
   { date: '2024-02-10', name: 'Tahun Baru Imlek 2575' },
   { date: '2024-03-11', name: 'Hari Raya Nyepi Tahun Baru Saka 1946' },
@@ -191,8 +332,7 @@ export const NATIONAL_HOLIDAYS_2024 = [
   { date: '2024-12-25', name: 'Hari Raya Natal' },
 ];
 
-// National holidays 2025 (preliminary)
-export const NATIONAL_HOLIDAYS_2025 = [
+export const NATIONAL_HOLIDAYS_2025: Holiday[] = [
   { date: '2025-01-01', name: 'Tahun Baru 2025' },
   { date: '2025-01-29', name: 'Tahun Baru Imlek 2576' },
   { date: '2025-03-29', name: 'Hari Raya Nyepi Tahun Baru Saka 1947' },
@@ -207,8 +347,7 @@ export const NATIONAL_HOLIDAYS_2025 = [
   // Note: Islamic holiday dates may shift based on moon sighting
 ];
 
-// Common units for steel products
-export const UNITS = {
+export const UNITS: Units = {
   WEIGHT: {
     KG: 'kg',
     TON: 'ton',
@@ -232,8 +371,7 @@ export const UNITS = {
   },
 };
 
-// Steel product naming conventions
-export const PRODUCT_NAMING = {
+export const PRODUCT_NAMING: ProductNaming = {
   PREFIXES: {
     BESI: 'Besi',
     BAJA: 'Baja',
@@ -250,8 +388,7 @@ export const PRODUCT_NAMING = {
   },
 };
 
-// E-invoicing requirement (mandatory for B2B)
-export const E_INVOICING = {
+export const E_INVOICING: EInvoicing = {
   REQUIRED: true,
   SYSTEM: 'e-Faktur',
   MANDATORY_FOR: 'PKP (Pengusaha Kena Pajak)',

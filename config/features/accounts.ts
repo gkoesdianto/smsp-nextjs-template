@@ -3,7 +3,34 @@
  * All account features disabled for MVP - basic checkout without login
  */
 
-export const ACCOUNT_FEATURES = {
+interface AccountFeatures {
+  // Phase 1: MVP - No account features
+  registration: boolean;              // User registration
+  login: boolean;                     // User login
+  guestCheckout: boolean;             // Allow checkout without account
+  
+  // Phase 2: Enhanced Features
+  profile: boolean;                   // User profile management
+  orderHistory: boolean;              // View past orders
+  savedAddresses: boolean;            // Save delivery addresses
+  wishlist: boolean;                  // Save products for later
+  
+  // Phase 3: Advanced Features
+  b2bAccounts: boolean;               // Business account management
+  multiUser: boolean;                 // Multiple users per business account
+  creditTerms: boolean;               // B2B credit payment terms
+  bulkOrdering: boolean;              // CSV upload for bulk orders
+  approvalWorkflow: boolean;          // Multi-level order approval
+  
+  // Phase 4: Full Features
+  sso: boolean;                       // Single sign-on integration
+  twoFactorAuth: boolean;             // Two-factor authentication
+  passwordless: boolean;              // Passwordless login options
+  socialLogin: boolean;               // Login with social providers
+  accountSwitching: boolean;          // Switch between multiple accounts
+}
+
+export const ACCOUNT_FEATURES: AccountFeatures = {
   // Phase 1: MVP - No account features
   registration: false,              // User registration
   login: false,                     // User login

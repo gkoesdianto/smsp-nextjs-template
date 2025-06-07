@@ -2,13 +2,19 @@
  * Indonesian currency formatting utilities
  */
 
+interface PriceWithTax {
+  basePrice: number;
+  tax: number;
+  total: number;
+  formattedBasePrice: string;
+  formattedTax: string;
+  formattedTotal: string;
+}
+
 /**
  * Format number to Indonesian Rupiah currency format
- * @param {number} amount - The amount to format
- * @param {boolean} showSymbol - Whether to show the Rp symbol
- * @returns {string} Formatted currency string
  */
-export function formatRupiah(amount, showSymbol = true) {
+export function formatRupiah(amount: number, showSymbol: boolean = true): string {
   if (typeof amount !== 'number' || isNaN(amount)) {
     return showSymbol ? 'Rp 0' : '0';
   }
@@ -28,10 +34,8 @@ export function formatRupiah(amount, showSymbol = true) {
 
 /**
  * Parse Indonesian currency string to number
- * @param {string} currencyString - Currency string to parse
- * @returns {number} Parsed number value
  */
-export function parseRupiah(currencyString) {
+export function parseRupiah(currencyString: string): number {
   if (!currencyString || typeof currencyString !== 'string') {
     return 0;
   }
@@ -49,10 +53,8 @@ export function parseRupiah(currencyString) {
 
 /**
  * Format number with abbreviated suffix for large numbers
- * @param {number} amount - The amount to format
- * @returns {string} Formatted string with suffix
  */
-export function formatRupiahShort(amount) {
+export function formatRupiahShort(amount: number): string {
   if (typeof amount !== 'number' || isNaN(amount)) {
     return 'Rp 0';
   }
@@ -62,7 +64,7 @@ export function formatRupiahShort(amount) {
   const million = 1000000;
   const thousand = 1000;
 
-  let result;
+  let result: string;
   if (Math.abs(amount) >= trillion) {
     result = `${(amount / trillion).toFixed(1)}T`;
   } else if (Math.abs(amount) >= billion) {
@@ -80,10 +82,8 @@ export function formatRupiahShort(amount) {
 
 /**
  * Validate if a string is a valid currency amount
- * @param {string} value - Value to validate
- * @returns {boolean} True if valid currency amount
  */
-export function isValidCurrencyAmount(value) {
+export function isValidCurrencyAmount(value: string): boolean {
   if (!value || typeof value !== 'string') return false;
   
   // Remove currency symbol
@@ -107,11 +107,8 @@ export function isValidCurrencyAmount(value) {
 
 /**
  * Calculate price with tax (PPN)
- * @param {number} basePrice - Base price before tax
- * @param {number} taxRate - Tax rate (default 11% PPN)
- * @returns {object} Object with basePrice, tax, and total
  */
-export function calculatePriceWithTax(basePrice, taxRate = 0.11) {
+export function calculatePriceWithTax(basePrice: number, taxRate: number = 0.11): PriceWithTax {
   const tax = Math.round(basePrice * taxRate);
   const total = basePrice + tax;
   

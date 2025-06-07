@@ -26,8 +26,8 @@ export default defineConfig({
     isMobile: false,
     
     /* Disable animations for consistent screenshots */
-    reducedMotion: 'reduce',
-    forcedColors: 'none',
+    // reducedMotion: 'reduce',
+    // forcedColors: 'none',
     
     /* Screenshot configuration */
     screenshot: {
