@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+
 - Initial Next.js 15.1.0 project setup with App Router
 - Domain-Driven Design (DDD) architecture implementation
   - Created 8 domain contexts: account, commerce, approval, compliance, logistics, support, content, marketing
@@ -29,22 +30,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Development tooling
   - ESLint configuration
   - Git flow branching strategy
+- Testing Infrastructure
+  - Jest and React Testing Library configuration
+  - 80% code coverage thresholds
+  - Custom test utilities and Next.js mocks
+  - TDD workflow implementation
+- Component Documentation
+  - Storybook 8.6.14 with Next.js integration
+  - Essential addons (controls, actions, links, a11y)
+  - Story-driven development setup
+  - Sample Button component with tests and stories
 
 ### Changed
+
 - Fixed CSS import issue in globals.css (removed unused tw-animate-css)
-- Updated .gitignore to include .env.local
+- Updated .gitignore to include .env.local and storybook-static
+- Downgraded React from v19 to v18.3.1 for ecosystem compatibility
 
 ### Technical Details
+
 - **Framework**: Next.js 15.1.0 with Turbopack
 - **UI**: React 18.3.1 with TailwindCSS
 - **Language**: TypeScript 5.x
 - **Architecture**: Domain-Driven Design (DDD)
 - **Infrastructure**: DigitalOcean (Southeast Asia region)
+- **Testing**: Jest + React Testing Library
+- **Documentation**: Storybook 8.6.14
 
 ### Security
+
 - Environment variables properly separated between client and server
 - Sensitive configuration excluded from version control
 - Type-safe configuration with runtime validation
 
 ## [0.1.0] - Initial Release (Planned)
+
 - Phase 1 MVP: Static product catalog and company information site

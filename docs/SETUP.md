@@ -10,7 +10,7 @@ This document describes the initial project setup for the SMS Perkasa B2B e-comm
 
 The project implements DDD with clear separation of concerns:
 
-```
+```txt
 src/
 ├── domains/              # Domain layer - pure business logic
 │   ├── account/         # User management, authentication, company accounts
@@ -29,6 +29,7 @@ src/
 ```
 
 Each domain contains standard DDD subdirectories:
+
 - `entities/` - Core business entities
 - `value-objects/` - Immutable value objects
 - `repositories/` - Repository interfaces
@@ -36,7 +37,7 @@ Each domain contains standard DDD subdirectories:
 
 ### Configuration Structure
 
-```
+```txt
 src/config/
 ├── app.config.ts       # Central application configuration
 ├── constants.ts        # Indonesian B2B constants and enums
@@ -84,12 +85,14 @@ The project uses a comprehensive environment configuration system with:
 ## Technical Stack
 
 - **Framework**: Next.js 15.1.0 with App Router
-- **UI Library**: React 18 with shadcn/ui components
+- **UI Library**: React 18.3.1 with shadcn/ui components
 - **Styling**: TailwindCSS 3.x + CSS Modules
 - **State Management**: Zustand 4.x (to be implemented)
 - **Data Fetching**: Apollo Client 3.x for GraphQL (to be implemented)
 - **Language**: TypeScript 5.x
 - **Package Manager**: npm
+- **Testing**: Jest + React Testing Library (configured)
+- **Component Documentation**: Storybook 8.6.14 (configured)
 
 ## Development Setup
 
@@ -102,23 +105,27 @@ The project uses a comprehensive environment configuration system with:
 ### Installation Steps
 
 1. Clone the repository:
+
    ```bash
    git clone <repository-url>
    cd smsp-storefront
    ```
 
 2. Install dependencies:
+
    ```bash
    npm install
    ```
 
 3. Set up environment variables:
+
    ```bash
    cp .env.example .env.local
    # Edit .env.local with your configuration
    ```
 
 4. Run the development server:
+
    ```bash
    npm run dev
    ```
@@ -143,22 +150,38 @@ The project uses a comprehensive environment configuration system with:
 ## Key Features Implemented
 
 ### 1. Domain-Driven Design Structure
+
 - Complete domain contexts for all business areas
 - Standard DDD patterns (entities, value objects, repositories, services)
 - Clear separation between domain, application, infrastructure, and presentation layers
 
 ### 2. Environment Configuration
+
 - 12-factor app compliant configuration
 - Type-safe environment variables with Zod validation
 - Separate client and server runtime configurations
 - Indonesian-specific service integrations
 
 ### 3. TypeScript Configuration
+
 - Strict type checking enabled
 - Path aliases configured for clean imports
 - Comprehensive type definitions structure
 
-### 4. Security Considerations
+### 4. Testing Infrastructure
+
+- **Jest**: Unit testing framework configured with jsdom environment
+- **React Testing Library**: Component testing with custom render utilities
+- **Test Coverage**: 80% threshold enforced for all metrics
+- **TDD Workflow**: Red-Green-Refactor cycle demonstrated
+- **Storybook**: Component documentation and development environment
+  - Version 8.6.14 with Next.js integration
+  - Essential addons: controls, actions, links, a11y
+  - Viewport presets for responsive testing (mobile, tablet, desktop)
+  - Story-driven development workflow
+
+### 5. Security Considerations
+
 - Environment variables properly separated
 - Sensitive data excluded from version control
 - Security headers configuration ready
@@ -166,12 +189,12 @@ The project uses a comprehensive environment configuration system with:
 
 ## Next Steps
 
-1. **Testing Infrastructure** (Task 2)
-   - Jest and React Testing Library setup
-   - Playwright for E2E and visual regression tests
-   - Storybook for component documentation and testing
-   - TDD methodology implementation
-   - Visual regression testing workflow
+1. **Testing Infrastructure** (Task 2) - IN PROGRESS
+   - ✅ Jest and React Testing Library setup (completed)
+   - ✅ Storybook for component documentation and testing (completed)
+   - ⏳ Playwright for E2E and visual regression tests (pending)
+   - ✅ TDD methodology implementation (demonstrated with Button component)
+   - ⏳ Visual regression testing workflow (pending)
 
 2. **UI Component Library** (Task 3)
    - shadcn/ui installation and configuration
@@ -185,24 +208,28 @@ The project uses a comprehensive environment configuration system with:
 ## Conventions
 
 ### File Naming
+
 - **Files**: kebab-case (e.g., `product-repository.ts`)
 - **Directories**: kebab-case (e.g., `value-objects/`)
 - **Components**: PascalCase folders (e.g., `ProductGrid/`)
 - **Types**: PascalCase (e.g., `IProductRepository`, `ProductType`)
 
 ### Git Workflow
+
 - Main branch: `main`
 - Development branch: `develop`
 - Feature branches: `feature/feature-name`
 - Git flow methodology
 
 ### Code Style
+
 - Functional components with hooks
 - TypeScript for all code
 - No hardcoded values
 - Mobile-first responsive design
 
 ### Visual Testing Standards
+
 - All UI components must have Storybook stories
 - Visual regression tests required for user-facing changes
 - Test at three viewport sizes: mobile (375px), tablet (768px), desktop (1920px)
