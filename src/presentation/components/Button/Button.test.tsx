@@ -1,3 +1,4 @@
+import '@testing-library/jest-dom'
 import { render, screen } from '@/__tests__/utils/test-utils'
 import { Button } from './Button'
 
