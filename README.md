@@ -5,6 +5,7 @@ A modern B2B e-commerce platform for steel and building materials in Indonesia, 
 ## Overview
 
 SMS Perkasa addresses critical pain points in the Indonesian steel market:
+
 - Complex multi-island logistics
 - Lack of price transparency
 - Inefficient procurement processes
@@ -22,7 +23,7 @@ SMS Perkasa addresses critical pain points in the Indonesian steel market:
 
 ## Project Structure
 
-```
+```txt
 src/
 ├── domains/          # Domain layer - pure business logic
 ├── application/      # Use cases, commands, queries, DTOs
@@ -43,23 +44,27 @@ src/
 ### Installation
 
 1. Clone the repository:
+
    ```bash
    git clone <repository-url>
    cd smsp-storefront
    ```
 
 2. Install dependencies:
+
    ```bash
    npm install
    ```
 
 3. Set up environment variables:
+
    ```bash
    cp .env.example .env.local
    # Edit .env.local with your configuration
    ```
 
 4. Run the development server:
+
    ```bash
    npm run dev
    ```
@@ -83,7 +88,21 @@ src/
 
 ## Documentation
 
-- [Setup Guide](docs/SETUP.md) - Detailed setup instructions
+### Development
+- [Setup Guide](docs/development/setup.md) - Detailed setup instructions
+- [Testing Strategy](docs/development/testing-strategy.md) - Testing guidelines
+- [TDD Guide](docs/development/tdd-guide.md) - Test-Driven Development guide
+- [Visual Testing](docs/development/visual-testing.md) - Visual regression testing
+
+### Architecture
+- [Directory Structure](docs/architecture/directory-structure.md) - Project organization
+- [Phase Planning](docs/architecture/phase-planning.md) - Development roadmap
+- [Refactoring Analysis](docs/architecture/refactoring-analysis.md) - Structure migration
+
+### Deployment
+- [DigitalOcean Guide](docs/deployment/digitalocean-guide.md) - Deployment instructions
+
+### Project
 - [CLAUDE.md](CLAUDE.md) - AI assistant guidelines
 - [CHANGELOG.md](CHANGELOG.md) - Version history
 
@@ -92,6 +111,7 @@ src/
 The platform uses a domain-based feature flag system for agile development and gradual rollouts:
 
 ### Commerce Domain
+
 - [ ] Product catalog with real-time inventory
 - [ ] Advanced search with Elasticsearch
 - [ ] Shopping cart with persistence
@@ -100,6 +120,7 @@ The platform uses a domain-based feature flag system for agile development and g
 - [ ] Bulk pricing and tiered discounts
 
 ### Account Management
+
 - [ ] User authentication (Email/Google/Phone)
 - [ ] Individual vs Company accounts
 - [ ] Account upgrade workflows
@@ -108,6 +129,7 @@ The platform uses a domain-based feature flag system for agile development and g
 - [ ] Credit limit management
 
 ### Content & Marketing
+
 - [ ] Blog/CMS system
 - [ ] Career postings
 - [ ] Marketing campaign management
@@ -116,6 +138,7 @@ The platform uses a domain-based feature flag system for agile development and g
 - [ ] Email marketing integration
 
 ### Customer Support
+
 - [ ] Live chat (Chatwoot integration)
 - [ ] WhatsApp Business API
 - [ ] Support ticket system
@@ -123,6 +146,7 @@ The platform uses a domain-based feature flag system for agile development and g
 - [ ] Agent assignment and routing
 
 ### Compliance & Logistics
+
 - [ ] Indonesian tax calculation (PPN)
 - [ ] E-Faktur integration
 - [ ] Certificate management (SNI)
@@ -131,6 +155,7 @@ The platform uses a domain-based feature flag system for agile development and g
 - [ ] Carrier integration (JNE, TIKI, Anteraja)
 
 ### Analytics & Monitoring
+
 - [ ] Google Analytics 4 integration
 - [ ] Custom event tracking
 - [ ] Conversion monitoring
@@ -140,12 +165,14 @@ The platform uses a domain-based feature flag system for agile development and g
 ### Feature Management
 
 Enable features independently via environment variables:
+
 ```bash
 # Enable payment gateway in staging
 FEATURE_OVERRIDES='{"FF_PAYMENT_GATEWAY":true}' npm run dev
 ```
 
 Features are organized by domain in `config/features/`:
+
 - `commerce.js` - Product, cart, checkout features
 - `accounts.js` - Authentication and user management
 - `content.js` - CMS and blog features
@@ -172,7 +199,7 @@ Features are organized by domain in `config/features/`:
 - **Code Style**: Functional components, TypeScript strict mode
 - **Git Flow**: feature → develop → main
 - **Mobile First**: Responsive design priority
-- **PR Requirements**: 
+- **PR Requirements**:
   - All tests passing (unit, E2E, visual)
   - Visual diffs reviewed and approved
   - Storybook stories for new components

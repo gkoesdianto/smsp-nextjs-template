@@ -2,6 +2,18 @@
 
 This document provides project-specific context and instructions for Claude Code.
 
+## IMPORTANT: Documentation First Approach
+
+**Before starting any task**, Claude Code should:
+1. Read the relevant documentation from the `docs/` folder
+2. Understand the existing patterns and conventions
+3. Plan the implementation according to documented guidelines
+
+**After completing any task**, Claude Code should:
+1. Update any affected documentation
+2. Create new documentation if implementing new patterns
+3. Ensure documentation stays in sync with the code
+
 ## Project Overview
 
 This is a Next.js 15 e-commerce storefront project built with:
@@ -208,6 +220,62 @@ describe('EntityName', () => {
 6. Follow existing naming conventions
 7. Ensure all code passes linting and type checking
 8. Maintain high test coverage (aim for >80%)
+
+## Documentation Guidelines for Claude Code
+
+### Before Starting Any Task
+
+1. **Read Relevant Documentation First**:
+   - For architecture changes: Read `docs/architecture/directory-structure.md`
+   - For testing work: Read `docs/development/testing-strategy.md` and `docs/development/tdd-guide.md`
+   - For visual testing: Read `docs/development/visual-testing.md`
+   - For deployment: Read `docs/deployment/digitalocean-guide.md`
+   - For new features: Read `docs/architecture/phase-planning.md`
+   - For setup: Read `docs/development/setup.md`
+
+2. **Identify Documentation Needs**:
+   - Check if documentation exists for the area you're working on
+   - Note any gaps or outdated information
+   - Plan documentation updates as part of your task
+
+### After Completing Any Task
+
+1. **Update Existing Documentation**:
+   - Update any documentation that was affected by your changes
+   - Ensure code examples in docs match the actual implementation
+   - Update configuration examples if configs changed
+   - Add new test examples if testing patterns were introduced
+
+2. **Create New Documentation When Needed**:
+   - If you implement a new pattern, document it
+   - If you add a new domain or feature, create appropriate docs
+   - Place documentation in the correct folder:
+     - `docs/development/` - Development guides and workflows
+     - `docs/architecture/` - System design and structure docs
+     - `docs/deployment/` - Deployment and infrastructure docs
+     - `docs/features/` - Feature-specific documentation (create if needed)
+
+3. **Documentation Standards**:
+   - Use clear, concise language
+   - Include code examples that can be copy-pasted
+   - Add "Last Updated" dates to docs when making significant changes
+   - Follow the existing documentation structure and style
+
+### Example Documentation Workflow
+
+```bash
+# Before starting a task
+1. Read relevant docs (e.g., for adding a new domain)
+   - docs/architecture/directory-structure.md
+   - docs/development/tdd-guide.md
+
+2. Complete the task following documented patterns
+
+3. After completion:
+   - Update directory-structure.md if structure changed
+   - Create docs/features/new-domain-guide.md if needed
+   - Update README.md documentation section with new docs
+```
 
 ## Important Notes
 

@@ -368,8 +368,7 @@ smsp-storefront/
 ├── docker-compose.test.yml   # Test environment
 ├── Makefile                  # Common commands
 ├── CLAUDE.md                 # AI assistance guide
-├── README.md                 # Project documentation
-└── TESTING.md               # Testing guidelines
+└── README.md                 # Project documentation
 ```
 
 ## Key Improvements for Production Readiness

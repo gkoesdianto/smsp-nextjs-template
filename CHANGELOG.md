@@ -25,7 +25,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `constants.ts` - Indonesian B2B specific constants
   - `env.config.ts` - Zod-validated environment variables
 - Project documentation
-  - Setup documentation (docs/SETUP.md)
+  - Setup documentation (docs/development/setup.md)
+  - Testing strategy documentation (docs/development/testing-strategy.md)
+  - TDD guide (docs/development/tdd-guide.md)
+  - Visual testing guide (docs/development/visual-testing.md)
+  - Phase planning documentation (docs/architecture/phase-planning.md)
+  - DigitalOcean deployment guide (docs/deployment/digitalocean-guide.md)
   - Updated CLAUDE.md with project guidelines
 - Development tooling
   - ESLint configuration
