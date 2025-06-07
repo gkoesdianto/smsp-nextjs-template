@@ -1,34 +1,54 @@
-# SMS Perkasa B2B Platform - Production-Ready Directory Structure
+# SMS Perkasa B2B Platform - Production-Ready Directory Structure v2.0
 
-This document outlines a comprehensive, DDD-based directory structure for the SMS Perkasa B2B steel products platform (product showcase and lead generation) that is production-ready and adheres to the 12-factor application methodology.
+This document outlines the enhanced, TDD-focused, production-ready directory structure for the SMS Perkasa B2B steel products platform. This structure is optimized for Test-Driven Development, 12-factor app methodology, DigitalOcean deployment, and collaborative development.
+
+## Key Enhancements from v1.0
+
+1. **TDD-First Structure**: Tests colocated with source files for true TDD workflow
+2. **Visual Testing Integration**: Storybook and Playwright visual regression built-in
+3. **Agile Feature Management**: Domain-based feature flags with environment overrides
+4. **Indonesian Market Focus**: Dedicated utilities for local requirements
+5. **Enhanced Developer Experience**: Better organization for team collaboration
 
 ## Naming Conventions
 
 - **Files**: Use kebab-case for all JavaScript files (e.g., `product-repository.js`)
+- **Test Files**: Use `.test.js` or `.spec.js` suffix, colocated with source
+- **Story Files**: Use `.stories.js` suffix for Storybook stories
 - **Directories**: Use kebab-case for all directories (e.g., `value-objects/`)
 - **Components**: Component directories use PascalCase only for the folder name (e.g., `ProductGrid/`)
 - **Constants**: UPPER_SNAKE_CASE for exported constants
-- **No TypeScript**: This is a JavaScript-only project
+- **Feature Flags**: UPPER_SNAKE_CASE with `FF_` prefix (e.g., `FF_ENABLE_CHAT`)
 
 ## Complete Directory Structure
 
 ```bash
-smsp5-fe/
+smsp-storefront/
 ├── .github/                        # GitHub Actions and templates
 │   ├── workflows/
-│   │   ├── ci.yml                 # Continuous Integration
+│   │   ├── ci.yml                 # Continuous Integration with TDD checks
 │   │   ├── cd-staging.yml         # Deploy to staging
 │   │   ├── cd-production.yml      # Deploy to production
+│   │   ├── visual-regression.yml  # Visual regression tests
 │   │   ├── security-scan.yml      # Security scanning
 │   │   └── performance-test.yml   # Performance testing
 │   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.md
+│   │   ├── feature_request.md
+│   │   └── test_failure.md
 │   ├── pull_request_template.md
 │   └── CODEOWNERS
+│
+├── .husky/                         # Git hooks for TDD enforcement
+│   ├── pre-commit                 # Run tests before commit
+│   ├── pre-push                   # Run full test suite before push
+│   └── commit-msg                 # Enforce commit message format
 │
 ├── .docker/                        # Docker configurations (12-factor: Dev/prod parity)
 │   ├── development/
 │   │   ├── Dockerfile
-│   │   └── docker-compose.yml
+│   │   ├── docker-compose.yml
+│   │   └── docker-compose.test.yml # Test environment
 │   ├── staging/
 │   │   ├── Dockerfile
 │   │   └── docker-compose.yml
@@ -38,1649 +58,503 @@ smsp5-fe/
 │   └── nginx/
 │       └── nginx.conf
 │
-├── .k8s/                          # Kubernetes configurations
-│   ├── base/
-│   │   ├── deployment.yaml
-│   │   ├── service.yaml
-│   │   └── configmap.yaml
-│   ├── overlays/
-│   │   ├── staging/
-│   │   └── production/
-│   └── helm/
-│       └── smsp-frontend/
+├── .digitalocean/                  # DigitalOcean specific configs
+│   ├── app.yaml                   # App Platform specification
+│   ├── deploy.template.yaml       # Deployment template
+│   └── .do/
+│       └── app.yaml              # DO App Platform config
+│
+├── .storybook/                     # Storybook configuration
+│   ├── main.js
+│   ├── preview.js
+│   ├── manager.js
+│   └── public/
+│       └── mockServiceWorker.js
+│
+├── .playwright/                    # Playwright test configuration
+│   ├── screenshots/               # Visual regression baselines
+│   │   ├── desktop/
+│   │   ├── tablet/
+│   │   └── mobile/
+│   └── fixtures/
+│       └── test-data.js
 │
 ├── config/                        # Configuration (12-factor: Config)
 │   ├── constants/
 │   │   ├── api.js                # API endpoints
 │   │   ├── features.js           # Feature flags
+│   │   ├── mvp-features.js       # Phase 1 MVP features
 │   │   ├── business.js           # Business constants
 │   │   └── indonesia.js          # Indonesian-specific constants
 │   ├── environment/
 │   │   ├── .env.example
 │   │   ├── .env.development
+│   │   ├── .env.test             # Test environment vars
 │   │   ├── .env.staging
 │   │   ├── .env.production
-│   │   └── .env.test
-│   ├── validation/
-│   │   └── env-schema.js         # Environment validation
+│   │   └── schema.js             # Environment validation with Zod
+│   ├── features/                 # Feature flag configuration
+│   │   ├── index.js              # Feature flag aggregator
+│   │   ├── commerce.js           # Commerce features (catalog, cart, checkout)
+│   │   ├── accounts.js           # Account features (auth, profiles, upgrades)
+│   │   ├── content.js            # Content features (blog, careers, CMS)
+│   │   ├── marketing.js          # Marketing features (campaigns, A/B tests)
+│   │   ├── support.js            # Support features (chat, tickets, FAQ)
+│   │   ├── compliance.js         # Compliance features (tax, certificates)
+│   │   ├── logistics.js          # Logistics features (shipping, tracking)
+│   │   ├── analytics.js          # Analytics features (tracking, reports)
+│   │   ├── experimental.js       # Experimental/beta features
+│   │   └── releases/             # Release-based groupings (optional)
+│   │       ├── mvp.js            # MVP feature set
+│   │       ├── q1-2024.js        # Q1 2024 releases
+│   │       └── roadmap.js        # Future feature planning
 │   └── index.js
 │
 ├── public/                        # Static assets (CDN-ready)
 │   ├── favicon.ico
 │   ├── robots.txt
-│   ├── sitemap.xml
+│   ├── sitemap.xml               # Generated sitemap
+│   ├── manifest.json             # PWA manifest
+│   ├── service-worker.js         # PWA service worker
+│   ├── .well-known/              # Security files
+│   │   └── security.txt
 │   ├── icons/                    # App icons
 │   │   ├── socmed/
 │   │   └── categories/
 │   ├── images/
-│   │   ├── about-us/
-│   │   ├── career/
-│   │   ├── homepage/
-│   │   │   ├── carousel/
-│   │   │   ├── lead-magnet/
-│   │   │   ├── offer/
-│   │   │   ├── partners/
-│   │   │   ├── recom-product/
-│   │   │   └── why-smsp/
-│   │   ├── illustrations/
-│   │   ├── logo-smsperkasa/
-│   │   ├── meta/               # OG images
-│   │   ├── pattern/
-│   │   ├── perky/              # Mascot images
-│   │   ├── product/
-│   │   │   └── banner/
-│   │   ├── sector/
-│   │   ├── smsperkasa/
-│   │   │   └── payment/
-│   │   └── tim-smsperkasa/
+│   │   ├── [organized by feature]
+│   │   └── placeholders/
 │   ├── documents/
 │   │   ├── terms/
 │   │   └── certificates/
 │   └── locales/                  # i18n static translations
 │       ├── id/
-│       │   ├── common.json
-│       │   ├── commerce.json
-│       │   ├── support.json
-│       │   └── account.json
 │       └── en/
 │
 ├── src/
-│   ├── domains/                   # Domain layer (DDD core)
+│   ├── __tests__/                # Integration tests
+│   │   ├── domains/
+│   │   ├── workflows/
+│   │   ├── api/
+│   │   └── helpers/
+│   │       ├── test-utils.js
+│   │       └── test-factories.js
+│   │
+│   ├── domains/                   # Domain layer (DDD core) with TDD
 │   │   ├── account/              # Account Bounded Context
 │   │   │   ├── entities/
-│   │   │   │   ├── Account.js
-│   │   │   │   ├── IndividualAccount.js
-│   │   │   │   ├── CompanyAccount.js
-│   │   │   │   ├── User.js
+│   │   │   │   ├── account-types/
+│   │   │   │   │   ├── individual-account.js
+│   │   │   │   │   ├── individual-account.test.js
+│   │   │   │   │   ├── company-account.js
+│   │   │   │   │   └── company-account.test.js
+│   │   │   │   ├── account.js
+│   │   │   │   ├── account.test.js
+│   │   │   │   ├── user.js
+│   │   │   │   ├── user.test.js
 │   │   │   │   └── index.js
 │   │   │   ├── value-objects/
-│   │   │   │   ├── AccountId.js
-│   │   │   │   ├── AccountType.js
-│   │   │   │   ├── KTPNumber.js
-│   │   │   │   ├── NPWPNumber.js
-│   │   │   │   ├── CreditLimit.js
-│   │   │   │   ├── Email.js
-│   │   │   │   └── index.js
-│   │   │   ├── aggregates/
-│   │   │   │   ├── CompanyAggregate.js
-│   │   │   │   └── index.js
-│   │   │   ├── repositories/
-│   │   │   │   ├── IAccountRepository.js
-│   │   │   │   ├── IUserRepository.js
-│   │   │   │   └── index.js
+│   │   │   │   ├── account-id.js
+│   │   │   │   ├── account-id.test.js
+│   │   │   │   ├── ktp-number.js
+│   │   │   │   ├── ktp-number.test.js
+│   │   │   │   ├── npwp-number.js
+│   │   │   │   ├── npwp-number.test.js
+│   │   │   │   └── [other VOs with tests]
 │   │   │   ├── services/
-│   │   │   │   ├── AccountUpgradeService.js
-│   │   │   │   ├── CreditAssessmentService.js
-│   │   │   │   ├── UserRoleService.js
-│   │   │   │   ├── AuthenticationService.js
-│   │   │   │   └── index.js
+│   │   │   │   ├── account-upgrade-service.js
+│   │   │   │   ├── account-upgrade-service.test.js
+│   │   │   │   ├── upgrade-eligibility-service.js
+│   │   │   │   ├── upgrade-eligibility-service.test.js
+│   │   │   │   └── [other services with tests]
+│   │   │   ├── repositories/
+│   │   │   │   └── [repository interfaces]
 │   │   │   ├── events/
-│   │   │   │   ├── AccountCreated.js
-│   │   │   │   ├── AccountUpgraded.js
-│   │   │   │   ├── UserInvited.js
-│   │   │   │   ├── CreditLimitChanged.js
-│   │   │   │   └── index.js
+│   │   │   │   └── [domain events with tests]
 │   │   │   ├── exceptions/
-│   │   │   │   ├── AccountNotFound.js
-│   │   │   │   ├── InvalidKTP.js
-│   │   │   │   └── index.js
+│   │   │   │   └── [custom exceptions]
 │   │   │   └── index.js
 │   │   │
-│   │   ├── commerce/             # Commerce Bounded Context
-│   │   │   ├── entities/
-│   │   │   │   ├── Product.js
-│   │   │   │   ├── Order.js
-│   │   │   │   ├── OrderItem.js
-│   │   │   │   ├── Cart.js
-│   │   │   │   ├── Quote.js
-│   │   │   │   └── index.js
-│   │   │   ├── value-objects/
-│   │   │   │   ├── ProductId.js
-│   │   │   │   ├── SKU.js
-│   │   │   │   ├── Price.js
-│   │   │   │   ├── Money.js
-│   │   │   │   ├── BulkPricingTier.js
-│   │   │   │   ├── ProductSpecification.js
-│   │   │   │   ├── SteelGrade.js
-│   │   │   │   ├── Dimensions.js
-│   │   │   │   ├── OrderStatus.js
-│   │   │   │   └── index.js
-│   │   │   ├── aggregates/
-│   │   │   │   ├── OrderAggregate.js
-│   │   │   │   ├── QuoteAggregate.js
-│   │   │   │   └── index.js
-│   │   │   ├── repositories/
-│   │   │   │   ├── IProductRepository.js
-│   │   │   │   ├── IOrderRepository.js
-│   │   │   │   ├── IQuoteRepository.js
-│   │   │   │   └── index.js
-│   │   │   ├── services/
-│   │   │   │   ├── PricingService.js
-│   │   │   │   ├── InventoryService.js
-│   │   │   │   ├── QuoteService.js
-│   │   │   │   ├── CartService.js
-│   │   │   │   └── index.js
-│   │   │   ├── events/
-│   │   │   │   ├── OrderPlaced.js
-│   │   │   │   ├── QuoteRequested.js
-│   │   │   │   ├── QuoteAccepted.js
-│   │   │   │   ├── PaymentReceived.js
-│   │   │   │   └── index.js
-│   │   │   └── exceptions/
-│   │   │       ├── InsufficientInventory.js
-│   │   │       ├── InvalidPrice.js
-│   │   │       └── index.js
+│   │   ├── [other domains following same pattern]
 │   │   │
-│   │   ├── approval/             # Approval Bounded Context
+│   │   ├── marketing/            # Enhanced Marketing Context
 │   │   │   ├── entities/
-│   │   │   │   ├── ApprovalRule.js
-│   │   │   │   ├── ApprovalRequest.js
-│   │   │   │   ├── Department.js
-│   │   │   │   ├── Approver.js
-│   │   │   │   └── index.js
-│   │   │   ├── value-objects/
-│   │   │   │   ├── ApprovalThreshold.js
-│   │   │   │   ├── ApprovalStatus.js
-│   │   │   │   ├── Budget.js
-│   │   │   │   ├── DepartmentCode.js
-│   │   │   │   └── index.js
+│   │   │   │   ├── campaign.js
+│   │   │   │   ├── campaign.test.js
+│   │   │   │   ├── ab-test.js
+│   │   │   │   ├── ab-test.test.js
+│   │   │   │   ├── email-campaign.js
+│   │   │   │   ├── email-campaign.test.js
+│   │   │   │   └── [other entities with tests]
 │   │   │   ├── services/
-│   │   │   │   ├── ApprovalWorkflowService.js
-│   │   │   │   ├── BudgetValidationService.js
-│   │   │   │   ├── DelegationService.js
-│   │   │   │   └── index.js
-│   │   │   ├── events/
-│   │   │   │   ├── ApprovalRequested.js
-│   │   │   │   ├── ApprovalGranted.js
-│   │   │   │   ├── ApprovalRejected.js
-│   │   │   │   ├── BudgetExceeded.js
-│   │   │   │   └── index.js
-│   │   │   └── exceptions/
-│   │   │       ├── ApprovalNotFound.js
-│   │   │       ├── BudgetExceeded.js
-│   │   │       └── index.js
-│   │   │
-│   │   ├── compliance/           # Compliance Bounded Context
-│   │   │   ├── entities/
-│   │   │   │   ├── Certificate.js
-│   │   │   │   ├── TaxInvoice.js
-│   │   │   │   ├── ComplianceDocument.js
-│   │   │   │   └── index.js
-│   │   │   ├── value-objects/
-│   │   │   │   ├── SNICertificate.js
-│   │   │   │   ├── EFakturNumber.js
-│   │   │   │   ├── TaxRate.js
-│   │   │   │   ├── CertificateNumber.js
-│   │   │   │   └── index.js
-│   │   │   ├── services/
-│   │   │   │   ├── TaxCalculationService.js
-│   │   │   │   ├── CertificateValidationService.js
-│   │   │   │   ├── EFakturService.js
-│   │   │   │   ├── ComplianceReportService.js
-│   │   │   │   └── index.js
-│   │   │   ├── events/
-│   │   │   │   ├── CertificateExpiring.js
-│   │   │   │   ├── TaxInvoiceGenerated.js
-│   │   │   │   ├── ComplianceCheckFailed.js
-│   │   │   │   └── index.js
-│   │   │   └── exceptions/
-│   │   │       ├── InvalidCertificate.js
-│   │   │       ├── TaxCalculationError.js
-│   │   │       └── index.js
-│   │   │
-│   │   ├── logistics/            # Logistics Bounded Context
-│   │   │   ├── entities/
-│   │   │   │   ├── Shipment.js
-│   │   │   │   ├── Warehouse.js
-│   │   │   │   ├── DeliveryRoute.js
-│   │   │   │   ├── Carrier.js
-│   │   │   │   └── index.js
-│   │   │   ├── value-objects/
-│   │   │   │   ├── ShippingAddress.js
-│   │   │   │   ├── TrackingNumber.js
-│   │   │   │   ├── ShippingCost.js
-│   │   │   │   ├── Island.js
-│   │   │   │   ├── PostalCode.js
-│   │   │   │   └── index.js
-│   │   │   ├── services/
-│   │   │   │   ├── ShippingCalculatorService.js
-│   │   │   │   ├── WarehouseAllocationService.js
-│   │   │   │   ├── InterIslandRoutingService.js
-│   │   │   │   ├── CarrierIntegrationService.js
-│   │   │   │   └── index.js
-│   │   │   ├── events/
-│   │   │   │   ├── ShipmentCreated.js
-│   │   │   │   ├── ShipmentDispatched.js
-│   │   │   │   ├── DeliveryCompleted.js
-│   │   │   │   └── index.js
-│   │   │   └── exceptions/
-│   │   │       ├── InvalidAddress.js
-│   │   │       ├── NoCarrierAvailable.js
-│   │   │       └── index.js
-│   │   │
-│   │   ├── support/              # Support/Chat Bounded Context
-│   │   │   ├── entities/
-│   │   │   │   ├── Conversation.js
-│   │   │   │   ├── Message.js
-│   │   │   │   ├── SupportAgent.js
-│   │   │   │   ├── SupportTicket.js
-│   │   │   │   ├── ChatSession.js
-│   │   │   │   └── index.js
-│   │   │   ├── value-objects/
-│   │   │   │   ├── ConversationId.js
-│   │   │   │   ├── MessageType.js
-│   │   │   │   ├── ChatStatus.js
-│   │   │   │   ├── Priority.js
-│   │   │   │   ├── Department.js
-│   │   │   │   ├── SatisfactionRating.js
-│   │   │   │   └── index.js
-│   │   │   ├── aggregates/
-│   │   │   │   ├── ConversationAggregate.js
-│   │   │   │   ├── TicketAggregate.js
-│   │   │   │   └── index.js
-│   │   │   ├── repositories/
-│   │   │   │   ├── IConversationRepository.js
-│   │   │   │   ├── IMessageRepository.js
-│   │   │   │   ├── ITicketRepository.js
-│   │   │   │   └── index.js
-│   │   │   ├── services/
-│   │   │   │   ├── ChatService.js
-│   │   │   │   ├── TicketRoutingService.js
-│   │   │   │   ├── AgentAssignmentService.js
-│   │   │   │   ├── ChatbotService.js
-│   │   │   │   ├── NotificationService.js
-│   │   │   │   └── index.js
-│   │   │   ├── events/
-│   │   │   │   ├── ConversationStarted.js
-│   │   │   │   ├── MessageSent.js
-│   │   │   │   ├── AgentAssigned.js
-│   │   │   │   ├── ConversationClosed.js
-│   │   │   │   ├── TicketEscalated.js
-│   │   │   │   └── index.js
-│   │   │   └── exceptions/
-│   │   │       ├── ConversationNotFound.js
-│   │   │       ├── AgentUnavailable.js
-│   │   │       └── index.js
-│   │   │
-│   │   ├── content/              # Content Bounded Context
-│   │   │   ├── entities/
-│   │   │   │   ├── BlogPost.js
-│   │   │   │   ├── BlogCategory.js
-│   │   │   │   ├── Career.js
-│   │   │   │   ├── CompanyInfo.js
-│   │   │   │   └── index.js
-│   │   │   ├── value-objects/
-│   │   │   │   ├── PostSlug.js
-│   │   │   │   ├── PublishDate.js
-│   │   │   │   ├── Author.js
-│   │   │   │   └── index.js
-│   │   │   ├── repositories/
-│   │   │   │   ├── IBlogRepository.js
-│   │   │   │   ├── ICareerRepository.js
-│   │   │   │   └── index.js
-│   │   │   ├── services/
-│   │   │   │   ├── ContentManagementService.js
-│   │   │   │   ├── SEOService.js
-│   │   │   │   └── index.js
-│   │   │   └── exceptions/
-│   │   │       ├── ContentNotFound.js
-│   │   │       └── index.js
-│   │   │
-│   │   ├── marketing/            # Marketing Bounded Context
-│   │   │   ├── entities/
-│   │   │   │   ├── Campaign.js
-│   │   │   │   ├── LandingPage.js
-│   │   │   │   ├── Microsite.js
-│   │   │   │   ├── Lead.js
-│   │   │   │   └── index.js
-│   │   │   ├── value-objects/
-│   │   │   │   ├── UTMParameters.js
-│   │   │   │   ├── ConversionRate.js
-│   │   │   │   ├── CampaignId.js
-│   │   │   │   └── index.js
-│   │   │   ├── repositories/
-│   │   │   │   ├── ICampaignRepository.js
-│   │   │   │   ├── ILeadRepository.js
-│   │   │   │   └── index.js
-│   │   │   ├── services/
-│   │   │   │   ├── LeadCaptureService.js
-│   │   │   │   ├── CampaignTrackingService.js
-│   │   │   │   ├── ABTestingService.js
-│   │   │   │   └── index.js
-│   │   │   └── exceptions/
-│   │   │       ├── InvalidCampaign.js
-│   │   │       └── index.js
+│   │   │   │   ├── ab-testing-service.js
+│   │   │   │   ├── ab-testing-service.test.js
+│   │   │   │   ├── email-campaign-service.js
+│   │   │   │   ├── email-campaign-service.test.js
+│   │   │   │   ├── lead-scoring-service.js
+│   │   │   │   ├── lead-scoring-service.test.js
+│   │   │   │   └── [other services with tests]
+│   │   │   └── [standard domain structure]
 │   │   │
 │   │   └── shared/               # Shared Kernel
 │   │       ├── types/
-│   │       │   ├── Result.js
-│   │       │   ├── Entity.js
-│   │       │   ├── ValueObject.js
-│   │       │   ├── AggregateRoot.js
-│   │       │   └── DomainEvent.js
 │   │       ├── specifications/
-│   │       │   └── Specification.js
 │   │       └── utils/
-│   │           ├── Guard.js
-│   │           └── Validator.js
+│   │           ├── indonesia/     # Indonesian-specific utilities
+│   │           │   ├── ktp-validator.js
+│   │           │   ├── ktp-validator.test.js
+│   │           │   ├── npwp-validator.js
+│   │           │   ├── npwp-validator.test.js
+│   │           │   ├── postal-code-mapper.js
+│   │           │   ├── postal-code-mapper.test.js
+│   │           │   ├── island-router.js
+│   │           │   ├── island-router.test.js
+│   │           │   ├── tax-calculator.js
+│   │           │   └── tax-calculator.test.js
+│   │           └── [other utils]
 │   │
-│   ├── application/              # Application layer (Use Cases)
-│   │   ├── account/
-│   │   │   ├── commands/
-│   │   │   │   ├── CreateIndividualAccount.js
-│   │   │   │   ├── CreateCompanyAccount.js
-│   │   │   │   ├── UpgradeAccount.js
-│   │   │   │   ├── InviteUser.js
-│   │   │   │   ├── AssignRole.js
-│   │   │   │   ├── UpdateCreditLimit.js
-│   │   │   │   └── index.js
-│   │   │   ├── queries/
-│   │   │   │   ├── GetAccountDetails.js
-│   │   │   │   ├── GetCompanyUsers.js
-│   │   │   │   ├── CheckUpgradeEligibility.js
-│   │   │   │   ├── GetCreditStatus.js
-│   │   │   │   └── index.js
-│   │   │   ├── handlers/
-│   │   │   │   ├── AccountCommandHandler.js
-│   │   │   │   ├── AccountQueryHandler.js
-│   │   │   │   └── index.js
-│   │   │   └── dto/
-│   │   │       ├── AccountDTO.js
-│   │   │       ├── UserDTO.js
-│   │   │       └── index.js
-│   │   │
-│   │   ├── commerce/
-│   │   │   ├── commands/
-│   │   │   │   ├── AddToCart.js
-│   │   │   │   ├── UpdateCartItem.js
-│   │   │   │   ├── PlaceOrder.js
-│   │   │   │   ├── RequestQuote.js
-│   │   │   │   ├── AcceptQuote.js
-│   │   │   │   ├── ProcessPayment.js
-│   │   │   │   └── index.js
-│   │   │   ├── queries/
-│   │   │   │   ├── GetProducts.js
-│   │   │   │   ├── GetProductDetails.js
-│   │   │   │   ├── GetPricing.js
-│   │   │   │   ├── GetCart.js
-│   │   │   │   ├── GetOrderHistory.js
-│   │   │   │   ├── GetQuotes.js
-│   │   │   │   └── index.js
-│   │   │   ├── handlers/
-│   │   │   │   ├── CommerceCommandHandler.js
-│   │   │   │   ├── CommerceQueryHandler.js
-│   │   │   │   └── index.js
-│   │   │   └── dto/
-│   │   │       ├── ProductDTO.js
-│   │   │       ├── OrderDTO.js
-│   │   │       ├── QuoteDTO.js
-│   │   │       └── index.js
-│   │   │
-│   │   ├── approval/
-│   │   │   ├── commands/
-│   │   │   │   ├── CreateApprovalRule.js
-│   │   │   │   ├── SubmitForApproval.js
-│   │   │   │   ├── ApproveRequest.js
-│   │   │   │   ├── RejectRequest.js
-│   │   │   │   ├── SetDepartmentBudget.js
-│   │   │   │   └── index.js
-│   │   │   ├── queries/
-│   │   │   │   ├── GetApprovalQueue.js
-│   │   │   │   ├── GetApprovalRules.js
-│   │   │   │   ├── GetBudgetStatus.js
-│   │   │   │   └── index.js
-│   │   │   └── handlers/
-│   │   │       ├── ApprovalCommandHandler.js
-│   │   │       ├── ApprovalQueryHandler.js
-│   │   │       └── index.js
-│   │   │
-│   │   ├── support/              # Support/Chat Application Layer
-│   │   │   ├── commands/
-│   │   │   │   ├── StartConversation.js
-│   │   │   │   ├── SendMessage.js
-│   │   │   │   ├── AssignAgent.js
-│   │   │   │   ├── CloseConversation.js
-│   │   │   │   ├── CreateTicket.js
-│   │   │   │   ├── EscalateTicket.js
-│   │   │   │   ├── RateConversation.js
-│   │   │   │   └── index.js
-│   │   │   ├── queries/
-│   │   │   │   ├── GetConversations.js
-│   │   │   │   ├── GetMessages.js
-│   │   │   │   ├── GetActiveChats.js
-│   │   │   │   ├── GetAgentStatus.js
-│   │   │   │   ├── GetTicketHistory.js
-│   │   │   │   └── index.js
-│   │   │   ├── handlers/
-│   │   │   │   ├── SupportCommandHandler.js
-│   │   │   │   ├── SupportQueryHandler.js
-│   │   │   │   └── index.js
-│   │   │   └── dto/
-│   │   │       ├── ConversationDTO.js
-│   │   │       ├── MessageDTO.js
-│   │   │       ├── TicketDTO.js
-│   │   │       └── index.js
-│   │   │
-│   │   ├── compliance/
-│   │   │   ├── commands/
-│   │   │   │   ├── GenerateTaxInvoice.js
-│   │   │   │   ├── ValidateCertificate.js
-│   │   │   │   ├── RequestEFaktur.js
-│   │   │   │   └── index.js
-│   │   │   ├── queries/
-│   │   │   │   ├── GetTaxCalculation.js
-│   │   │   │   ├── GetCertificates.js
-│   │   │   │   ├── GetComplianceStatus.js
-│   │   │   │   └── index.js
-│   │   │   ├── handlers/
-│   │   │   │   ├── ComplianceCommandHandler.js
-│   │   │   │   ├── ComplianceQueryHandler.js
-│   │   │   │   └── index.js
-│   │   │   └── dto/
-│   │   │       ├── TaxInvoiceDTO.js
-│   │   │       ├── CertificateDTO.js
-│   │   │       └── index.js
-│   │   │
-│   │   ├── logistics/
-│   │   │   ├── commands/
-│   │   │   │   ├── CreateShipment.js
-│   │   │   │   ├── UpdateDeliveryStatus.js
-│   │   │   │   ├── AllocateWarehouse.js
-│   │   │   │   └── index.js
-│   │   │   ├── queries/
-│   │   │   │   ├── CalculateShipping.js
-│   │   │   │   ├── GetShipmentTracking.js
-│   │   │   │   ├── GetAvailableCarriers.js
-│   │   │   │   └── index.js
-│   │   │   ├── handlers/
-│   │   │   │   ├── LogisticsCommandHandler.js
-│   │   │   │   ├── LogisticsQueryHandler.js
-│   │   │   │   └── index.js
-│   │   │   └── dto/
-│   │   │       ├── ShipmentDTO.js
-│   │   │       ├── DeliveryDTO.js
-│   │   │       └── index.js
-│   │   │
-│   │   ├── content/
-│   │   │   ├── commands/
-│   │   │   │   ├── PublishBlogPost.js
-│   │   │   │   ├── CreateCareerPosting.js
-│   │   │   │   ├── UpdateCompanyInfo.js
-│   │   │   │   └── index.js
-│   │   │   ├── queries/
-│   │   │   │   ├── GetBlogPosts.js
-│   │   │   │   ├── GetCareerListings.js
-│   │   │   │   ├── GetCompanyInfo.js
-│   │   │   │   └── index.js
-│   │   │   ├── handlers/
-│   │   │   │   ├── ContentCommandHandler.js
-│   │   │   │   ├── ContentQueryHandler.js
-│   │   │   │   └── index.js
-│   │   │   └── dto/
-│   │   │       ├── BlogPostDTO.js
-│   │   │       ├── CareerDTO.js
-│   │   │       └── index.js
-│   │   │
-│   │   ├── marketing/
-│   │   │   ├── commands/
-│   │   │   │   ├── CaptureLead.js
-│   │   │   │   ├── TrackConversion.js
-│   │   │   │   ├── CreateCampaign.js
-│   │   │   │   └── index.js
-│   │   │   ├── queries/
-│   │   │   │   ├── GetCampaignMetrics.js
-│   │   │   │   ├── GetLeadsList.js
-│   │   │   │   ├── GetConversionRate.js
-│   │   │   │   └── index.js
-│   │   │   ├── handlers/
-│   │   │   │   ├── MarketingCommandHandler.js
-│   │   │   │   ├── MarketingQueryHandler.js
-│   │   │   │   └── index.js
-│   │   │   └── dto/
-│   │   │       ├── LeadDTO.js
-│   │   │       ├── CampaignDTO.js
-│   │   │       └── index.js
-│   │   │
-│   │   ├── workflows/            # Cross-domain workflows
-│   │   │   ├── AccountUpgradeWorkflow.js
-│   │   │   ├── OrderApprovalWorkflow.js
-│   │   │   ├── QuoteToOrderWorkflow.js
-│   │   │   ├── CreditApplicationWorkflow.js
-│   │   │   ├── SupportTicketWorkflow.js
-│   │   │   ├── ChatToTicketWorkflow.js
-│   │   │   └── index.js
-│   │   │
+│   ├── application/              # Application layer (Use Cases) with TDD
+│   │   ├── [domain-organized use cases with tests]
 │   │   └── interfaces/          # Port interfaces
-│   │       ├── IEventBus.js
-│   │       ├── IMessageQueue.js
-│   │       ├── ICache.js
-│   │       ├── IEmailService.js
-│   │       ├── ISMSService.js
-│   │       └── index.js
 │   │
-│   ├── infrastructure/           # Infrastructure layer
+│   ├── infrastructure/           # Infrastructure layer with TDD
 │   │   ├── repositories/         # Repository implementations
-│   │   │   ├── account/
-│   │   │   │   ├── GraphQLAccountRepository.js
-│   │   │   │   ├── GraphQLUserRepository.js
-│   │   │   │   └── index.js
-│   │   │   ├── commerce/
-│   │   │   │   ├── GraphQLProductRepository.js
-│   │   │   │   ├── GraphQLOrderRepository.js
-│   │   │   │   ├── GraphQLQuoteRepository.js
-│   │   │   │   └── index.js
-│   │   │   ├── approval/
-│   │   │   │   ├── GraphQLApprovalRepository.js
-│   │   │   │   └── index.js
-│   │   │   ├── compliance/
-│   │   │   │   ├── GraphQLComplianceRepository.js
-│   │   │   │   ├── GraphQLTaxRepository.js
-│   │   │   │   └── index.js
-│   │   │   ├── logistics/
-│   │   │   │   ├── GraphQLShipmentRepository.js
-│   │   │   │   ├── GraphQLWarehouseRepository.js
-│   │   │   │   └── index.js
-│   │   │   ├── support/
-│   │   │   │   ├── GraphQLConversationRepository.js
-│   │   │   │   ├── GraphQLMessageRepository.js
-│   │   │   │   ├── GraphQLTicketRepository.js
-│   │   │   │   └── index.js
-│   │   │   ├── content/
-│   │   │   │   ├── WordPressBlogRepository.js
-│   │   │   │   ├── GraphQLCareerRepository.js
-│   │   │   │   └── index.js
-│   │   │   ├── marketing/
-│   │   │   │   ├── GraphQLCampaignRepository.js
-│   │   │   │   ├── GraphQLLeadRepository.js
-│   │   │   │   └── index.js
-│   │   │   └── cache/
-│   │   │       ├── RedisCache.js
-│   │   │       └── InMemoryCache.js
+│   │   │   └── [implementations with integration tests]
 │   │   │
 │   │   ├── integrations/        # External service integrations
-│   │   │   ├── payment/
-│   │   │   │   ├── gateways/
-│   │   │   │   │   ├── BCAGateway.js
-│   │   │   │   │   ├── MandiriGateway.js
-│   │   │   │   │   ├── BNIGateway.js
-│   │   │   │   │   └── index.js
-│   │   │   │   ├── ewallet/
-│   │   │   │   │   ├── GoPayIntegration.js
-│   │   │   │   │   ├── OVOIntegration.js
-│   │   │   │   │   ├── DANAIntegration.js
-│   │   │   │   │   └── index.js
-│   │   │   │   └── PaymentFactory.js
-│   │   │   │
-│   │   │   ├── shipping/
-│   │   │   │   ├── carriers/
-│   │   │   │   │   ├── JNEIntegration.js
-│   │   │   │   │   ├── TIKIIntegration.js
-│   │   │   │   │   ├── AnterajaIntegration.js
-│   │   │   │   │   └── index.js
-│   │   │   │   └── ShippingFactory.js
-│   │   │   │
-│   │   │   ├── tax/
-│   │   │   │   ├── DJPEFakturAPI.js
-│   │   │   │   ├── TaxCalculator.js
-│   │   │   │   └── index.js
-│   │   │   │
-│   │   │   ├── credit/
-│   │   │   │   ├── PefindoAPI.js
-│   │   │   │   ├── CreditScoring.js
-│   │   │   │   └── index.js
-│   │   │   │
-│   │   │   ├── communication/
-│   │   │   │   ├── WhatsAppBusinessAPI.js
-│   │   │   │   ├── EmailService.js
-│   │   │   │   ├── SMSService.js
-│   │   │   │   └── index.js
-│   │   │   │
-│   │   │   └── support/
-│   │   │       ├── chat/
-│   │   │       │   ├── ChatwootIntegration.js
-│   │   │       │   ├── WebSocketService.js
-│   │   │       │   ├── ChatbotEngine.js
-│   │   │       │   └── index.js
-│   │   │       ├── ticket/
-│   │   │       │   ├── TicketingSystem.js
-│   │   │       │   ├── ZendeskIntegration.js
-│   │   │       │   └── index.js
-│   │   │       └── analytics/
-│   │   │           ├── ChatAnalytics.js
-│   │   │           └── SatisfactionMetrics.js
+│   │   │   ├── email/           # Email service integrations
+│   │   │   │   ├── sendgrid-integration.js
+│   │   │   │   ├── sendgrid-integration.test.js
+│   │   │   │   ├── mailchimp-integration.js
+│   │   │   │   └── mailchimp-integration.test.js
+│   │   │   └── [other integrations with tests]
 │   │   │
-│   │   ├── graphql/             # GraphQL infrastructure
-│   │   │   ├── client/
-│   │   │   │   ├── apollo-client.js
-│   │   │   │   ├── apollo-cache.js
-│   │   │   │   └── apollo-link.js
-│   │   │   ├── queries/
-│   │   │   │   ├── product-queries.js
-│   │   │   │   ├── order-queries.js
-│   │   │   │   ├── account-queries.js
-│   │   │   │   └── index.js
-│   │   │   ├── mutations/
-│   │   │   │   ├── cart-mutations.js
-│   │   │   │   ├── order-mutations.js
-│   │   │   │   ├── account-mutations.js
-│   │   │   │   └── index.js
-│   │   │   ├── fragments/
-│   │   │   │   ├── product-fragments.js
-│   │   │   │   ├── user-fragments.js
-│   │   │   │   └── index.js
-│   │   │   └── schema/
-│   │   │       └── type-definitions.js
+│   │   ├── search/              # Search infrastructure
+│   │   │   ├── elasticsearch/
+│   │   │   │   ├── client.js
+│   │   │   │   ├── client.test.js
+│   │   │   │   ├── indexing/
+│   │   │   │   │   ├── product-indexer.js
+│   │   │   │   │   └── product-indexer.test.js
+│   │   │   │   └── queries/
+│   │   │   │       ├── product-search.js
+│   │   │   │       └── product-search.test.js
+│   │   │   └── algolia/        # Alternative search provider
 │   │   │
-│   │   ├── persistence/         # Database layer
-│   │   │   ├── mappers/
-│   │   │   │   ├── AccountMapper.js
-│   │   │   │   ├── OrderMapper.js
-│   │   │   │   ├── ProductMapper.js
-│   │   │   │   └── index.js
-│   │   │   ├── migrations/
-│   │   │   │   └── index.js
-│   │   │   └── seeds/
-│   │   │       └── index.js
+│   │   ├── seo/                # SEO infrastructure
+│   │   │   ├── sitemap-generator.js
+│   │   │   ├── sitemap-generator.test.js
+│   │   │   ├── schema-generator.js
+│   │   │   ├── schema-generator.test.js
+│   │   │   ├── meta-manager.js
+│   │   │   └── meta-manager.test.js
 │   │   │
-│   │   ├── messaging/           # Event/Message infrastructure
-│   │   │   ├── EventBus.js
-│   │   │   ├── MessageQueue.js
-│   │   │   └── EventStore.js
+│   │   ├── analytics/          # Analytics infrastructure
+│   │   │   ├── google-analytics/
+│   │   │   │   ├── ga4-client.js
+│   │   │   │   └── ga4-client.test.js
+│   │   │   ├── mixpanel/
+│   │   │   ├── custom-events/
+│   │   │   └── conversion-tracking/
 │   │   │
-│   │   └── monitoring/          # Observability
-│   │       ├── Logger.js
-│   │       ├── MetricsCollector.js
-│   │       ├── Tracer.js
-│   │       └── HealthCheck.js
+│   │   ├── pwa/               # PWA infrastructure
+│   │   │   ├── offline-handler.js
+│   │   │   ├── offline-handler.test.js
+│   │   │   ├── cache-strategy.js
+│   │   │   └── cache-strategy.test.js
+│   │   │
+│   │   └── [other infrastructure with tests]
 │   │
-│   ├── presentation/            # Presentation layer (UI)
+│   ├── presentation/            # Presentation layer (UI) with TDD
 │   │   ├── app/                # Next.js App Router
-│   │   │   ├── (public)/       # Public pages (no auth required)
-│   │   │   │   ├── layout.js
-│   │   │   │   ├── page.js     # Homepage
-│   │   │   │   ├── (commerce)/
-│   │   │   │   │   ├── produk/
-│   │   │   │   │   │   ├── page.js
-│   │   │   │   │   │   └── [slug]/
-│   │   │   │   │   │       ├── page.js
-│   │   │   │   │   │       └── page.server.js
-│   │   │   │   │   ├── [slug]/
-│   │   │   │   │   │   └── sku/
-│   │   │   │   │   │       └── [skuNumber]/
-│   │   │   │   │   │           ├── page.js
-│   │   │   │   │   │           └── page.server.js
-│   │   │   │   │   ├── kategori/
-│   │   │   │   │   │   └── page.js
-│   │   │   │   │   ├── search/
-│   │   │   │   │   │   └── page.js
-│   │   │   │   │   └── find/
-│   │   │   │   │       └── [slug]/
-│   │   │   │   │           └── page.js
-│   │   │   │   ├── (content)/
-│   │   │   │   │   ├── blog/
-│   │   │   │   │   │   ├── page.js
-│   │   │   │   │   │   ├── [slug]/
-│   │   │   │   │   │   │   └── page.js
-│   │   │   │   │   │   └── kategori/
-│   │   │   │   │   │       ├── page.js
-│   │   │   │   │   │       └── [slug]/
-│   │   │   │   │   │           └── page.js
-│   │   │   │   │   ├── karir/
-│   │   │   │   │   │   ├── page.js
-│   │   │   │   │   │   └── [slug]/
-│   │   │   │   │   │       └── page.js
-│   │   │   │   │   └── tentang-kami/
-│   │   │   │   │       └── page.js
-│   │   │   │   ├── (marketing)/
-│   │   │   │   │   ├── a/                    # Ad landing pages
-│   │   │   │   │   │   └── [slug]/
-│   │   │   │   │   │       └── page.js
-│   │   │   │   │   ├── ms/                   # Microsites
-│   │   │   │   │   │   ├── page.js
-│   │   │   │   │   │   └── [slug]/
-│   │   │   │   │   │       └── page.js
-│   │   │   │   │   └── terima-kasih/         # Thank you page
-│   │   │   │   │       └── page.js
-│   │   │   │   ├── (support)/
-│   │   │   │   │   ├── kontak-kami/
-│   │   │   │   │   │   └── page.js
-│   │   │   │   │   ├── cara-pemesanan/
-│   │   │   │   │   │   └── page.js
-│   │   │   │   │   ├── faq/
-│   │   │   │   │   │   └── page.js
-│   │   │   │   │   └── chat/
-│   │   │   │   │       └── page.js
-│   │   │   │   └── (compliance)/
-│   │   │   │       ├── layout.js
-│   │   │   │       ├── kebijakan-privasi/
-│   │   │   │       │   └── page.js
-│   │   │   │       └── syarat-dan-ketentuan/
-│   │   │   │           └── page.js
-│   │   │   │
-│   │   │   ├── (account)/      # Account domain pages (auth required)
-│   │   │   │   ├── layout.js   # Auth check middleware
-│   │   │   │   ├── login/
-│   │   │   │   │   └── page.js
-│   │   │   │   ├── register/
-│   │   │   │   │   ├── page.js
-│   │   │   │   │   ├── individual/
-│   │   │   │   │   │   └── page.js
-│   │   │   │   │   └── company/
-│   │   │   │   │       └── page.js
-│   │   │   │   ├── upgrade/
-│   │   │   │   │   └── page.js
-│   │   │   │   ├── dashboard/
-│   │   │   │   │   ├── layout.js
-│   │   │   │   │   ├── page.js
-│   │   │   │   │   ├── individual/
-│   │   │   │   │   │   └── page.js
-│   │   │   │   │   └── company/
-│   │   │   │   │       ├── page.js
-│   │   │   │   │       ├── users/
-│   │   │   │   │       │   └── page.js
-│   │   │   │   │       ├── departments/
-│   │   │   │   │       │   └── page.js
-│   │   │   │   │       └── credit/
-│   │   │   │   │           └── page.js
-│   │   │   │   └── profile/
-│   │   │   │       └── page.js
-│   │   │   │
-│   │   │   ├── (commerce-auth)/ # Commerce pages requiring auth
-│   │   │   │   ├── layout.js    # Auth check
-│   │   │   │   ├── cart/
-│   │   │   │   │   └── page.js
-│   │   │   │   ├── checkout/
-│   │   │   │   │   └── page.js
-│   │   │   │   ├── rfq/         # Request for quote
-│   │   │   │   │   └── page.js
-│   │   │   │   ├── orders/
-│   │   │   │   │   ├── page.js
-│   │   │   │   │   └── [orderId]/
-│   │   │   │   │       └── page.js
-│   │   │   │   └── quotes/
-│   │   │   │       ├── page.js
-│   │   │   │       └── [quoteId]/
-│   │   │   │           └── page.js
-│   │   │   │
-│   │   │   ├── (approval)/      # Approval domain pages
-│   │   │   │   ├── layout.js    # Permission check
-│   │   │   │   ├── approvals/
-│   │   │   │   │   ├── page.js
-│   │   │   │   │   └── [approvalId]/
-│   │   │   │   │       └── page.js
-│   │   │   │   └── budgets/
-│   │   │   │       └── page.js
-│   │   │   │
-│   │   │   ├── (support-auth)/  # Support pages requiring auth
-│   │   │   │   ├── layout.js
-│   │   │   │   └── tickets/
-│   │   │   │       ├── page.js
-│   │   │   │       ├── create/
-│   │   │   │       │   └── page.js
-│   │   │   │       └── [ticketId]/
-│   │   │   │           └── page.js
-│   │   │   │
-│   │   │   ├── api/            # API Routes (organized by domain)
-│   │   │   │   ├── health/
-│   │   │   │   │   └── route.js
-│   │   │   │   ├── graphql/
-│   │   │   │   │   └── route.js
-│   │   │   │   ├── account/
-│   │   │   │   │   ├── auth/
-│   │   │   │   │   │   ├── [...nextauth]/
-│   │   │   │   │   │   │   └── route.js
-│   │   │   │   │   │   └── validate/
-│   │   │   │   │   │       └── route.js
-│   │   │   │   │   ├── users/
-│   │   │   │   │   │   └── route.js
-│   │   │   │   │   └── credit/
-│   │   │   │   │       └── route.js
-│   │   │   │   ├── commerce/
-│   │   │   │   │   ├── products/
-│   │   │   │   │   │   └── route.js
-│   │   │   │   │   ├── search/
-│   │   │   │   │   │   └── route.js
-│   │   │   │   │   ├── cart/
-│   │   │   │   │   │   └── route.js
-│   │   │   │   │   ├── orders/
-│   │   │   │   │   │   └── route.js
-│   │   │   │   │   └── quotes/
-│   │   │   │   │       └── route.js
-│   │   │   │   ├── content/
-│   │   │   │   │   ├── blog/
-│   │   │   │   │   │   ├── posts/
-│   │   │   │   │   │   │   └── route.js
-│   │   │   │   │   │   └── categories/
-│   │   │   │   │   │       └── route.js
-│   │   │   │   │   └── career/
-│   │   │   │   │       ├── jobs/
-│   │   │   │   │       │   └── route.js
-│   │   │   │   │       └── applications/
-│   │   │   │   │           └── route.js
-│   │   │   │   ├── marketing/
-│   │   │   │   │   ├── leads/
-│   │   │   │   │   │   └── route.js
-│   │   │   │   │   ├── analytics/
-│   │   │   │   │   │   ├── landing/
-│   │   │   │   │   │   │   └── route.js
-│   │   │   │   │   │   └── conversion/
-│   │   │   │   │   │       └── route.js
-│   │   │   │   │   └── contact/
-│   │   │   │   │       └── route.js
-│   │   │   │   ├── support/
-│   │   │   │   │   ├── chatwoot/
-│   │   │   │   │   │   ├── createContact/
-│   │   │   │   │   │   │   └── route.js
-│   │   │   │   │   │   ├── getConversation/
-│   │   │   │   │   │   │   └── route.js
-│   │   │   │   │   │   ├── getConversationMessages/
-│   │   │   │   │   │   │   └── route.js
-│   │   │   │   │   │   ├── getMessages/
-│   │   │   │   │   │   │   └── route.js
-│   │   │   │   │   │   ├── messages/
-│   │   │   │   │   │   │   └── route.js
-│   │   │   │   │   │   ├── sendMessage/
-│   │   │   │   │   │   │   └── route.js
-│   │   │   │   │   │   └── setupConversation/
-│   │   │   │   │   │       └── route.js
-│   │   │   │   │   └── tickets/
-│   │   │   │   │       ├── create/
-│   │   │   │   │       │   └── route.js
-│   │   │   │   │       └── update/
-│   │   │   │   │           └── route.js
-│   │   │   │   ├── approval/
-│   │   │   │   │   ├── requests/
-│   │   │   │   │   │   └── route.js
-│   │   │   │   │   └── budgets/
-│   │   │   │   │       └── route.js
-│   │   │   │   ├── compliance/
-│   │   │   │   │   ├── tax/
-│   │   │   │   │   │   └── route.js
-│   │   │   │   │   └── certificates/
-│   │   │   │   │       └── route.js
-│   │   │   │   ├── logistics/
-│   │   │   │   │   ├── shipping/
-│   │   │   │   │   │   └── route.js
-│   │   │   │   │   └── tracking/
-│   │   │   │   │       └── route.js
-│   │   │   │   └── webhooks/
-│   │   │   │       ├── payment/
-│   │   │   │       │   └── route.js
-│   │   │   │       ├── shipping/
-│   │   │   │       │   └── route.js
-│   │   │   │       ├── tax/
-│   │   │   │       │   └── route.js
-│   │   │   │       └── chat/
-│   │   │   │           └── route.js
-│   │   │   │
-│   │   │   ├── layout.js        # Root layout
-│   │   │   ├── error.js         # Global error boundary
-│   │   │   ├── loading.js       # Global loading state
-│   │   │   ├── not-found.js     # 404 page
-│   │   │   └── global-error.js  # Global error handler
+│   │   │   └── [routes organized by domain]
 │   │   │
-│   │   ├── components/          # React Components (domain-aligned)
+│   │   ├── components/          # React Components with tests & stories
 │   │   │   ├── features/        # Feature components by domain
 │   │   │   │   ├── account/
 │   │   │   │   │   ├── auth/
 │   │   │   │   │   │   ├── LoginForm/
-│   │   │   │   │   │   ├── RegisterForm/
-│   │   │   │   │   │   ├── AccountTypeSelector/
-│   │   │   │   │   │   └── UpgradePrompt/
-│   │   │   │   │   ├── profile/
-│   │   │   │   │   │   ├── ProfileManager/
-│   │   │   │   │   │   ├── UserList/
-│   │   │   │   │   │   ├── RoleManager/
-│   │   │   │   │   │   └── CreditStatus/
-│   │   │   │   │   └── dashboard/
-│   │   │   │   │       ├── DashboardLayout/
-│   │   │   │   │       ├── CompanyDashboard/
-│   │   │   │   │       └── IndividualDashboard/
-│   │   │   │   ├── commerce/
-│   │   │   │   │   ├── products/
-│   │   │   │   │   │   ├── ProductCatalog/
-│   │   │   │   │   │   ├── ProductDetail/
-│   │   │   │   │   │   ├── ProductGrid/
-│   │   │   │   │   │   ├── ProductCard/
-│   │   │   │   │   │   ├── ProductFilters/
-│   │   │   │   │   │   └── PricingDisplay/
-│   │   │   │   │   ├── sku/
-│   │   │   │   │   │   ├── SKUDetail/
-│   │   │   │   │   │   ├── SKUGallery/
-│   │   │   │   │   │   ├── SKUSpecifications/
-│   │   │   │   │   │   └── SKUPricing/
-│   │   │   │   │   ├── category/
-│   │   │   │   │   │   ├── CategoryLinks/
-│   │   │   │   │   │   ├── CategoryFilter/
-│   │   │   │   │   │   └── CategoryBrowser/
-│   │   │   │   │   ├── search/
-│   │   │   │   │   │   ├── SearchBar/
-│   │   │   │   │   │   ├── SearchResults/
-│   │   │   │   │   │   ├── SearchFilters/
-│   │   │   │   │   │   └── FindSection/
-│   │   │   │   │   ├── cart/
-│   │   │   │   │   │   ├── CartWidget/
-│   │   │   │   │   │   ├── CartItems/
-│   │   │   │   │   │   └── CartSummary/
-│   │   │   │   │   ├── checkout/
-│   │   │   │   │   │   ├── CheckoutForm/
-│   │   │   │   │   │   ├── ShippingStep/
-│   │   │   │   │   │   └── PaymentStep/
-│   │   │   │   │   └── quotes/
-│   │   │   │   │       ├── QuoteBuilder/
-│   │   │   │   │       ├── QuoteRequest/
-│   │   │   │   │       └── QuoteList/
-│   │   │   │   ├── content/
-│   │   │   │   │   ├── blog/
-│   │   │   │   │   │   ├── BlogList/
-│   │   │   │   │   │   ├── BlogPost/
-│   │   │   │   │   │   ├── BlogCategories/
-│   │   │   │   │   │   └── BlogSidebar/
-│   │   │   │   │   ├── career/
-│   │   │   │   │   │   ├── JobListing/
-│   │   │   │   │   │   ├── JobDetail/
-│   │   │   │   │   │   ├── ApplicationForm/
-│   │   │   │   │   │   └── CareerHero/
-│   │   │   │   │   └── company/
-│   │   │   │   │       ├── AboutUs/
-│   │   │   │   │       ├── CompanyHistory/
-│   │   │   │   │       ├── TeamSection/
-│   │   │   │   │       └── CompanyValues/
-│   │   │   │   ├── marketing/
-│   │   │   │   │   ├── homepage/
-│   │   │   │   │   │   ├── HeroSection/
-│   │   │   │   │   │   ├── CategorySection/
-│   │   │   │   │   │   ├── OfferSection/
-│   │   │   │   │   │   ├── Partners/
-│   │   │   │   │   │   ├── ProductRecommendation/
-│   │   │   │   │   │   ├── TestimonialSection/
-│   │   │   │   │   │   ├── SectorSection/
-│   │   │   │   │   │   └── WhySMSP/
-│   │   │   │   │   ├── landing/
-│   │   │   │   │   │   ├── LandingHero/
-│   │   │   │   │   │   ├── ProductHighlight/
-│   │   │   │   │   │   └── CTASection/
-│   │   │   │   │   ├── microsite/
-│   │   │   │   │   │   ├── MicrositeLayout/
-│   │   │   │   │   │   ├── MicrositeNav/
-│   │   │   │   │   │   └── MicrositeContent/
-│   │   │   │   │   └── lead-form/
-│   │   │   │   │       ├── LeadFormButton/
-│   │   │   │   │       ├── LeadFormModal/
-│   │   │   │   │       ├── ProductSearch/
-│   │   │   │   │       ├── ContactInfoSection/
-│   │   │   │   │       └── ShippingSection/
-│   │   │   │   ├── support/
-│   │   │   │   │   ├── livechat/
-│   │   │   │   │   │   ├── ChatWidget/
-│   │   │   │   │   │   ├── ChatInterface/
-│   │   │   │   │   │   ├── MessageList/
-│   │   │   │   │   │   ├── MessageInput/
-│   │   │   │   │   │   ├── AgentProfile/
-│   │   │   │   │   │   └── SocialLogin/
-│   │   │   │   │   ├── ticket/
-│   │   │   │   │   │   ├── TicketForm/
-│   │   │   │   │   │   ├── TicketList/
-│   │   │   │   │   │   └── TicketDetail/
-│   │   │   │   │   ├── faq/
-│   │   │   │   │   │   └── FAQSection/
-│   │   │   │   │   └── contact/
-│   │   │   │   │       ├── ContactForm/
-│   │   │   │   │       ├── ContactInfo/
-│   │   │   │   │       └── OrderingGuide/
-│   │   │   │   ├── approval/
-│   │   │   │   │   ├── ApprovalQueue/
-│   │   │   │   │   ├── ApprovalForm/
-│   │   │   │   │   ├── BudgetMonitor/
-│   │   │   │   │   └── DepartmentBudget/
-│   │   │   │   ├── compliance/
-│   │   │   │   │   ├── certificates/
-│   │   │   │   │   │   ├── CertificateViewer/
-│   │   │   │   │   │   └── CertificateList/
-│   │   │   │   │   ├── tax/
-│   │   │   │   │   │   ├── TaxCalculator/
-│   │   │   │   │   │   └── TaxInvoice/
-│   │   │   │   │   └── legal/
-│   │   │   │   │       ├── PrivacyPolicy/
-│   │   │   │   │       └── TermsOfService/
-│   │   │   │   └── logistics/
-│   │   │   │       ├── shipping/
-│   │   │   │       │   ├── ShippingCalculator/
-│   │   │   │       │   └── ShippingOptions/
-│   │   │   │       └── tracking/
-│   │   │   │           └── TrackingInfo/
+│   │   │   │   │   │   │   ├── LoginForm.js
+│   │   │   │   │   │   │   ├── LoginForm.test.js
+│   │   │   │   │   │   │   ├── LoginForm.stories.js
+│   │   │   │   │   │   │   └── index.js
+│   │   │   │   │   │   └── [other components with tests & stories]
+│   │   │   │   └── [other domains following same pattern]
 │   │   │   │
-│   │   │   ├── shared/          # Shared Components
-│   │   │   │   ├── forms/
-│   │   │   │   │   ├── FormField/
-│   │   │   │   │   ├── FormValidation/
-│   │   │   │   │   └── MultiStepForm/
-│   │   │   │   ├── tables/
-│   │   │   │   │   ├── DataTable/
-│   │   │   │   │   ├── TablePagination/
-│   │   │   │   │   └── TableFilters/
-│   │   │   │   ├── modals/
-│   │   │   │   │   ├── Modal/
-│   │   │   │   │   ├── Drawer/
-│   │   │   │   │   └── Dialog/
-│   │   │   │   ├── notifications/
-│   │   │   │   │   ├── Toast/
-│   │   │   │   │   ├── Alert/
-│   │   │   │   │   └── Banner/
-│   │   │   │   ├── navigation/
-│   │   │   │   │   ├── Breadcrumb/
-│   │   │   │   │   ├── Pagination/
-│   │   │   │   │   └── Tabs/
-│   │   │   │   ├── seo/
-│   │   │   │   │   ├── MetaTags/
-│   │   │   │   │   ├── SchemaMarkup/
-│   │   │   │   │   └── OpenGraph/
-│   │   │   │   ├── loaders/
-│   │   │   │   │   ├── Skeleton/
-│   │   │   │   │   ├── Spinner/
-│   │   │   │   │   └── ProgressBar/
-│   │   │   │   └── errors/
-│   │   │   │       ├── ErrorBoundary/
-│   │   │   │       ├── ErrorMessage/
-│   │   │   │       └── NotFound/
+│   │   │   ├── shared/          # Shared Components with tests & stories
+│   │   │   │   └── [shared components with tests & stories]
 │   │   │   │
-│   │   │   ├── ui/              # Base UI Components (shadcn)
-│   │   │   │   ├── accordion/
-│   │   │   │   ├── badge/
-│   │   │   │   ├── button/
-│   │   │   │   ├── card/
-│   │   │   │   ├── checkbox/
-│   │   │   │   ├── dialog/
-│   │   │   │   ├── dropdown-menu/
-│   │   │   │   ├── input/
-│   │   │   │   ├── label/
-│   │   │   │   ├── select/
-│   │   │   │   ├── separator/
-│   │   │   │   ├── sheet/
-│   │   │   │   ├── skeleton/
-│   │   │   │   ├── switch/
-│   │   │   │   ├── table/
-│   │   │   │   ├── tabs/
-│   │   │   │   ├── textarea/
-│   │   │   │   └── tooltip/
-│   │   │   │
-│   │   │   └── layout/          # Layout components
-│   │   │       ├── Header/
-│   │   │       ├── Footer/
-│   │   │       ├── MainLayout/
-│   │   │       ├── DashboardLayout/
-│   │   │       ├── AuthLayout/
-│   │   │       └── ErrorLayout/
+│   │   │   └── ui/              # Base UI Components (shadcn) with stories
+│   │   │       └── [UI components with stories]
 │   │   │
-│   │   ├── hooks/              # React Hooks (domain-aligned)
+│   │   ├── hooks/              # React Hooks with tests
 │   │   │   ├── account/
-│   │   │   │   ├── useAuth.js
-│   │   │   │   ├── usePermissions.js
-│   │   │   │   ├── useAccountType.js
-│   │   │   │   ├── useProfile.js
-│   │   │   │   └── useCredit.js
-│   │   │   ├── commerce/
-│   │   │   │   ├── useProducts.js
-│   │   │   │   ├── useProductDetail.js
-│   │   │   │   ├── useSKU.js
-│   │   │   │   ├── useCart.js
-│   │   │   │   ├── usePricing.js
-│   │   │   │   ├── useCheckout.js
-│   │   │   │   ├── useOrders.js
-│   │   │   │   ├── useQuotes.js
-│   │   │   │   ├── useSearch.js
-│   │   │   │   ├── useSearchFilters.js
-│   │   │   │   └── useCategories.js
-│   │   │   ├── content/
-│   │   │   │   ├── useBlogPosts.js
-│   │   │   │   ├── useBlogCategories.js
-│   │   │   │   ├── useCareerPosts.js
-│   │   │   │   ├── useJobApplication.js
-│   │   │   │   └── useCompanyInfo.js
-│   │   │   ├── marketing/
-│   │   │   │   ├── useLeadForm.js
-│   │   │   │   ├── useCampaignTracking.js
-│   │   │   │   ├── useUTMTracking.js
-│   │   │   │   ├── useAnalytics.js
-│   │   │   │   └── useLastSeenProducts.js
-│   │   │   ├── support/
-│   │   │   │   ├── useChat.js
-│   │   │   │   ├── useMessages.js
-│   │   │   │   ├── useChatWebSocket.js
-│   │   │   │   ├── useTickets.js
-│   │   │   │   ├── useAgentStatus.js
-│   │   │   │   └── useContactForm.js
-│   │   │   ├── approval/
-│   │   │   │   ├── useApprovals.js
-│   │   │   │   ├── useApprovalQueue.js
-│   │   │   │   └── useBudgets.js
-│   │   │   ├── compliance/
-│   │   │   │   ├── useTaxCalculation.js
-│   │   │   │   ├── useCertificates.js
-│   │   │   │   └── useCompliance.js
-│   │   │   ├── logistics/
-│   │   │   │   ├── useShipping.js
-│   │   │   │   ├── useShippingCalculator.js
-│   │   │   │   └── useTracking.js
-│   │   │   └── shared/
-│   │   │       ├── useQuery.js
-│   │   │       ├── useMutation.js
-│   │   │       ├── useDebounce.js
-│   │   │       ├── useWindowSize.js
-│   │   │       ├── useScreenSize.js
-│   │   │       └── useScrollPosition.js
+│   │   │   │   ├── use-auth.js
+│   │   │   │   ├── use-auth.test.js
+│   │   │   │   └── [other hooks with tests]
+│   │   │   └── [other domains]
 │   │   │
-│   │   ├── contexts/           # React Contexts (domain-aligned)
-│   │   │   ├── account/
-│   │   │   │   └── AuthContext.js
-│   │   │   ├── commerce/
-│   │   │   │   ├── CartContext.js
-│   │   │   │   └── ProductContext.js
-│   │   │   ├── marketing/
-│   │   │   │   └── LeadFormContext.js
-│   │   │   ├── support/
-│   │   │   │   └── ChatContext.js
-│   │   │   └── shared/
-│   │   │       ├── ThemeContext.js
-│   │   │       ├── LocaleContext.js
-│   │   │       └── ModalContext.js
-│   │   │
-│   │   ├── middleware/          # Next.js Middleware
-│   │   │   ├── auth.js          # Authentication checks
-│   │   │   ├── permissions.js   # Permission validation
-│   │   │   ├── domain-guard.js  # Domain boundary enforcement
-│   │   │   └── locale.js        # Locale detection
-│   │   │
-│   │   ├── providers/           # React Providers
-│   │   │   ├── ApolloProvider.js
-│   │   │   ├── GoogleAuthProvider.js
-│   │   │   ├── ZustandProvider.js
-│   │   │   └── index.js
-│   │   │
-│   │   └── styles/             # Styles
-│   │       ├── globals.css
-│   │       ├── components/
-│   │       ├── themes/
-│   │       │   ├── default.css
-│   │       │   └── dark.css
-│   │       └── brand/
-│   │           └── smsp-colors.css
-│   │
-│   ├── shared/                 # Shared utilities
-│   │   ├── constants/
-│   │   │   ├── routes.js
-│   │   │   ├── permissions.js
-│   │   │   ├── errors.js
-│   │   │   └── domains.js        # Domain constants
-│   │   ├── utils/
-│   │   │   ├── validation.js
-│   │   │   ├── formatting.js
-│   │   │   ├── date.js
-│   │   │   ├── security.js
-│   │   │   ├── seo.js
-│   │   │   └── analytics.js
-│   │   ├── types/
-│   │   │   ├── common.js
-│   │   │   └── indonesia.js      # Indonesian-specific types
-│   │   └── mapping/
-│   │       └── route-domain-map.js
+│   │   └── [other presentation layer items]
 │   │
 │   └── middleware.js            # Next.js middleware root
 │
-├── tests/                      # Test suite (12-factor: Dev/prod parity)
-│   ├── unit/
-│   │   ├── domains/
-│   │   ├── application/
-│   │   └── infrastructure/
-│   ├── integration/
-│   │   ├── repositories/
-│   │   ├── services/
-│   │   └── workflows/
-│   ├── e2e/
-│   │   ├── auth/
-│   │   ├── ordering/
-│   │   ├── approval/
-│   │   └── fixtures/
-│   ├── performance/
-│   │   └── load-tests/
-│   └── utils/
-│       ├── testHelpers.js
-│       └── mockData.js
+├── e2e/                        # E2E tests (Playwright)
+│   ├── fixtures/
+│   │   ├── test-data.js
+│   │   └── page-objects/
+│   ├── specs/
+│   │   ├── critical/           # Critical user paths (must always pass)
+│   │   ├── commerce/           # Commerce domain tests
+│   │   ├── accounts/           # Account domain tests
+│   │   ├── content/            # Content domain tests
+│   │   ├── support/            # Support domain tests
+│   │   └── smoke/              # Quick smoke tests for deployments
+│   ├── visual/                 # Visual regression tests
+│   │   ├── homepage.spec.js
+│   │   ├── product-pages.spec.js
+│   │   └── [other visual tests]
+│   └── helpers/
+│       └── test-helpers.js
 │
 ├── scripts/                    # Utility scripts (12-factor: Admin processes)
+│   ├── test/
+│   │   ├── run-unit-tests.js
+│   │   ├── run-visual-tests.js
+│   │   └── generate-coverage.js
 │   ├── build/
-│   │   ├── analyze.js
-│   │   └── optimize.js
 │   ├── deploy/
-│   │   ├── staging.sh
-│   │   └── production.sh
-│   ├── migrate/
-│   │   └── run-migrations.js
-│   ├── seed/
-│   │   └── seed-data.js
-│   └── maintenance/
-│       ├── backup.js
-│       └── cleanup.js
+│   │   ├── digitalocean-deploy.sh
+│   │   └── [deployment scripts]
+│   └── [other scripts]
 │
 ├── docs/                       # Documentation
-│   ├── api/
-│   │   ├── rest.md
-│   │   └── graphql.md
+│   ├── development/
+│   │   ├── tdd-guide.md       # TDD workflow guide
+│   │   ├── testing-strategy.md
+│   │   ├── visual-testing.md
+│   │   └── setup.md
 │   ├── architecture/
-│   │   ├── overview.md
-│   │   ├── ddd-guide.md
-│   │   └── decisions/
-│   ├── deployment/
-│   │   ├── staging.md
-│   │   └── production.md
-│   └── development/
-│       ├── setup.md
-│       └── conventions.md
+│   │   ├── phase-planning.md
+│   │   └── [architecture docs]
+│   └── deployment/
+│       ├── digitalocean-guide.md
+│       └── [deployment docs]
 │
 ├── monitoring/                 # Monitoring configs (12-factor: Logs)
-│   ├── grafana/
-│   │   └── dashboards/
-│   ├── prometheus/
-│   │   └── alerts/
-│   ├── sentry/
-│   │   └── sentry.config.js
-│   └── logging/
-│       └── winston.config.js
+│   ├── digitalocean/          # DO-specific monitoring
+│   │   ├── alerts.yaml
+│   │   └── dashboards.yaml
+│   └── [other monitoring configs]
 │
-├── security/                   # Security configurations
-│   ├── ssl/
-│   │   ├── certificates/
-│   │   └── README.md
-│   ├── policies/
-│   │   ├── csp.js
-│   │   └── cors.js
-│   └── scanning/
-│       └── sonarqube.properties
+├── .vscode/                    # VSCode settings for team
+│   ├── settings.json          # Shared settings
+│   ├── launch.json            # Debug configurations
+│   ├── extensions.json        # Recommended extensions
+│   └── snippets/              # Code snippets
+│       ├── test-snippets.json
+│       └── component-snippets.json
 │
-├── .vscode/                    # VSCode settings
-│   ├── settings.json
-│   ├── launch.json
-│   └── extensions.json
-│
-├── package.json               # Dependencies (12-factor: Dependencies)
+├── package.json               # Dependencies with test scripts
 ├── package-lock.json
-├── tsconfig.json              # TypeScript config (if migrating)
-├── next.config.js             # Next.js configuration
-├── tailwind.config.js         # TailwindCSS configuration
-├── postcss.config.js          # PostCSS configuration
 ├── jest.config.js             # Jest testing configuration
+├── jest.setup.js              # Jest setup with testing-library
 ├── playwright.config.js       # E2E testing configuration
-├── .eslintrc.js              # ESLint configuration
+├── .eslintrc.js              # ESLint with testing rules
 ├── .prettierrc               # Prettier configuration
 ├── .gitignore
 ├── .env.example              # Environment template
 ├── Dockerfile                # Production Dockerfile
 ├── docker-compose.yml        # Local development
+├── docker-compose.test.yml   # Test environment
 ├── Makefile                  # Common commands
 ├── CLAUDE.md                 # AI assistance guide
-└── README.md                 # Project documentation
+├── README.md                 # Project documentation
+└── TESTING.md               # Testing guidelines
 ```
 
-## 12-Factor App Methodology Compliance
+## Key Improvements for Production Readiness
 
-### Factor I: Codebase
+### 1. Test-Driven Development (TDD) Structure
 
-- Single Git repository with clear branching strategy
-- Feature branches, staging, and production deployments
-- All code versioned including infrastructure configs
+- **Colocated Tests**: Every source file has its test file in the same directory
+- **Test Coverage**: Enforced via git hooks and CI/CD pipeline
+- **Visual Testing**: Storybook stories for all components
+- **Test Organization**: Clear separation of unit, integration, and E2E tests
 
-### Factor II: Dependencies
-
-- All dependencies explicitly declared in `package.json`
-- Lock file (`package-lock.json`) ensures reproducible builds
-- No system-wide packages assumed
-
-### Factor III: Config
-
-- Environment variables for all configuration
-- `.env` files for different environments
-- Config validation on startup
-- No hardcoded values in source code
-
-### Factor IV: Backing Services
-
-- All external services accessed via interfaces
-- Easy swapping of implementations (e.g., Redis vs in-memory cache)
-- Connection strings in environment variables
-
-### Factor V: Build, Release, Run
-
-- Clear separation via Docker and CI/CD pipelines
-- Build stage: `npm run build`
-- Release stage: Docker image with config
-- Run stage: Container orchestration
-
-### Factor VI: Processes
-
-- Stateless application design
-- Session data in external stores (Redis)
-- No local file storage for user data
-
-### Factor VII: Port Binding
-
-- Next.js self-contained with port binding
-- PORT environment variable configuration
-- No web server dependencies
-
-### Factor VIII: Concurrency
-
-- Horizontal scaling ready
-- Process types defined in Dockerfile
-- Container orchestration support
-
-### Factor IX: Disposability
-
-- Fast startup with lazy loading
-- Graceful shutdown handling
-- No long-running initialization
-
-### Factor X: Dev/Prod Parity
-
-- Docker ensures environment consistency
-- Same services used in all environments
-- Minimal time gap between development and deployment
-
-### Factor XI: Logs
-
-- Structured logging to stdout
-- Log aggregation via container platform
-- No local log file management
-
-### Factor XII: Admin Processes
-
-- One-off tasks in `/scripts` directory
-- Database migrations as separate processes
-- Admin tasks run in identical environments
-
-## Presentation-Domain Layer Mapping
-
-### SEO-First Routing with DDD Principles
-
-The app directory structure prioritizes SEO-friendly URLs while maintaining clean domain logic separation. This deliberate architectural decision ensures:
-
-- **Shallow URL structures** for better search engine rankings
-- **User-friendly paths** that match customer expectations
-- **Pure domain logic** isolated from presentation concerns
-
-### Route-to-Domain Mapping Strategy
+### 2. Feature Flag System
 
 ```javascript
-// src/shared/mapping/route-domain-map.js
-export const ROUTE_DOMAIN_MAP = {
-  // Account Domain
-  '/login': 'account',
-  '/register/*': 'account',
-  '/upgrade/*': 'account',
-  '/dashboard/*': 'account',
-  '/profile/*': 'account',
-
-  // Commerce Domain
-  '/produk/*': 'commerce',
-  '/*/sku/*': 'commerce',
-  '/kategori/*': 'commerce',
-  '/search/*': 'commerce',
-  '/find/*': 'commerce',
-  '/cart/*': 'commerce',
-  '/checkout/*': 'commerce',
-  '/rfq/*': 'commerce',
-  '/orders/*': 'commerce',
-  '/quotes/*': 'commerce',
-
-  // Content Domain
-  '/blog/*': 'content',
-  '/karir/*': 'content',
-  '/tentang-kami': 'content',
-
-  // Marketing Domain
-  '/': 'marketing',           // Homepage
-  '/a/*': 'marketing',        // Ad landing pages
-  '/ms/*': 'marketing',       // Microsites
-  '/terima-kasih': 'marketing',
-
-  // Support Domain
-  '/kontak-kami': 'support',
-  '/cara-pemesanan': 'support',
-  '/faq': 'support',
-  '/chat/*': 'support',
-  '/tickets/*': 'support',
-
-  // Approval Domain
-  '/approvals/*': 'approval',
-  '/budgets/*': 'approval',
-
-  // Compliance Domain
-  '/kebijakan-privasi': 'compliance',
-  '/syarat-dan-ketentuan': 'compliance',
-
-  // Logistics Domain (embedded in commerce)
-  // Handled within checkout and order tracking
+// config/features/commerce.js
+export const COMMERCE_FEATURES = {
+  FF_PRODUCT_CATALOG: true,
+  FF_ADVANCED_SEARCH: false,
+  FF_CART_PERSISTENCE: true,
+  FF_CHECKOUT_FLOW: false,
+  FF_PAYMENT_GATEWAY: false,
+  FF_RFQ_SYSTEM: false,
 };
 
-// Route groups for middleware
-export const AUTH_REQUIRED_ROUTES = [
-  '/dashboard/*',
-  '/profile/*',
-  '/cart/*',
-  '/checkout/*',
-  '/orders/*',
-  '/quotes/*',
-  '/tickets/*',
-  '/approvals/*',
-  '/budgets/*',
-];
+// config/features/index.js
+import { COMMERCE_FEATURES } from './commerce';
+import { ACCOUNT_FEATURES } from './accounts';
+import { EXPERIMENTAL_FEATURES } from './experimental';
 
-export const COMPANY_ONLY_ROUTES = [
-  '/dashboard/company/*',
-  '/approvals/*',
-  '/budgets/*',
-  '/rfq/*',
-];
+export const FEATURES = {
+  ...COMMERCE_FEATURES,
+  ...ACCOUNT_FEATURES,
+  ...EXPERIMENTAL_FEATURES,
+  // Override with environment-specific flags
+  ...(process.env.FEATURE_OVERRIDES ? JSON.parse(process.env.FEATURE_OVERRIDES) : {})
+};
 ```
 
-### Implementation Pattern
+### 3. DigitalOcean Optimization
 
-1. **Presentation Layer** (app directory) handles:
-   - SEO-optimized routing
-   - Page structure and layouts
-   - Data fetching orchestration
-   - UI state management
+- **`.digitalocean/` directory**: DO-specific configurations
+- **App Platform ready**: Proper app.yaml configuration
+- **Monitoring integration**: DO monitoring dashboards
+- **CDN optimization**: Static assets organized for Spaces CDN
 
-2. **Application Layer** bridges by:
-   - Mapping routes to appropriate use cases
-   - Transforming domain data for presentation
-   - Handling cross-domain workflows
+### 4. Enhanced Developer Experience
 
-3. **Domain Layer** maintains:
-   - Pure business logic
-   - Domain entities and value objects
-   - Business rules and invariants
+- **VSCode Configuration**: Shared settings and snippets
+- **Git Hooks**: Automated test running and linting
+- **Docker Compose**: Multiple environments (dev, test)
+- **Makefile**: Common commands for consistency
 
-This approach provides the best of both worlds: maintaining SEO requirements while preserving clean domain boundaries.
+### 5. Indonesian Market Support
 
-## Key Architectural Benefits
+- **Dedicated utilities**: KTP/NPWP validators, tax calculators
+- **Island routing**: Inter-island logistics helpers
+- **Localization**: Proper i18n structure
 
-### 1. Domain-Driven Design Benefits
+### 6. Agile Feature Management
 
-- Clear separation of business logic from infrastructure
-- Easy to understand and modify business rules
-- Natural boundaries for microservices evolution
+```javascript
+// Domain-based feature toggling
+import { FEATURES } from '@/config/features';
 
-### 2. Clean Architecture Layers
+if (FEATURES.FF_PRODUCT_CATALOG) {
+  // Render product catalog
+}
 
-- **Domain**: Pure business logic, no dependencies
-- **Application**: Use cases and orchestration
-- **Infrastructure**: External integrations and persistence
-- **Presentation**: UI components and API routes
+// Environment-based overrides
+// Set FEATURE_OVERRIDES='{"FF_PAYMENT_GATEWAY":true}' in staging
 
-### 3. Scalability Paths
-
-- Vertical: Add more resources to containers
-- Horizontal: Scale specific bounded contexts
-- Microservices: Extract domains as separate services
-
-### 4. Indonesian Market Readiness
-
-- Dedicated validation for KTP/NPWP
-- Tax compliance integrated from the start
-- Multi-island logistics consideration
-- Local payment gateway support
-
-### 5. B2B Feature Support
-
-- Multi-user architecture built-in
-- Approval workflows as first-class feature
-- Credit management integrated
-- Department and budget controls
-
-### 6. Web Chat & Support Features
-
-- **Real-time Communication**: WebSocket-based chat for instant messaging
-- **Multi-channel Support**: Integration with WhatsApp Business, web chat, and ticketing
-- **Agent Management**: Routing, assignment, and workload distribution
-- **Chatbot Integration**: Automated responses for common inquiries
-- **Context Preservation**: Chat history linked to customer accounts and orders
-- **Escalation Workflow**: Seamless chat-to-ticket conversion for complex issues
-- **Analytics & Metrics**: Customer satisfaction tracking and agent performance
-
-## Implementation Phases
-
-### Phase 1: MVP Foundation
-
-```text
-Focus on:
-- Basic domain entities (Account, Product, Order)
-- Simple repositories
-- Core use cases
-- Essential UI components
-- Basic chat widget integration
+// Release grouping (optional)
+import { MVP_FEATURES } from '@/config/features/releases/mvp';
+// Use for milestone tracking without rigid phase coupling
 ```
 
-### Phase 2: B2B Enhancement
+### Benefits of Domain-Based Feature Flags
 
-```text
-Add:
-- Company accounts and multi-user
-- Approval workflows
-- Credit features
-- Bulk pricing
-- Advanced chat features (agent routing, departments)
+1. **Flexibility**: Features can be enabled/disabled independently of release phases
+2. **A/B Testing**: Easy to enable features for specific user segments
+3. **Rollback Safety**: Quick feature disabling without code deployment
+4. **Cross-Domain Features**: Features spanning multiple domains are easier to manage
+5. **Environment Control**: Override any feature flag via environment variables
+6. **Gradual Rollout**: Enable features progressively across environments
+
+Example scenarios:
+
+- Enable payment gateway in staging while keeping it disabled in production
+- Test new search algorithm with 10% of users
+- Quickly disable a problematic feature without reverting code
+- Enable B2B features for specific pilot customers
+
+## Development Workflow
+
+### 1. TDD Workflow
+
+```bash
+# 1. Write failing test
+npm run test:watch -- account.test.js
+
+# 2. Write minimal code to pass
+# 3. Refactor with confidence
+# 4. Run full suite before commit
+npm run test
 ```
 
-### Phase 3: Compliance & Integration
+### 2. Visual Testing Workflow
 
-```text
-Implement:
-- Tax calculation and e-Faktur
-- Certificate management
-- Payment gateway integrations
-- Shipping integrations
-- WhatsApp Business integration
-- Ticketing system integration
+```bash
+# 1. Write component
+# 2. Create Storybook story
+npm run storybook
+
+# 3. Run visual tests
+npm run test:visual
+
+# 4. Update baselines if needed
+npm run test:visual:update
 ```
 
-### Phase 4: Advanced Features
+### 3. Feature Development
 
-```text
-Complete:
-- Full DDD with events
-- CQRS for complex queries
-- Event sourcing for audit
-- Advanced analytics
-- AI-powered chatbot
-- Omnichannel support dashboard
+```bash
+# 1. Add feature flag to appropriate domain file
+# 2. Develop with TDD (test first!)
+# 3. Deploy with flag disabled
+# 4. Enable in development/staging for testing
+# 5. Gradual production rollout
+# 6. Monitor and iterate
+
+# Quick enable/disable via environment
+FEATURE_OVERRIDES='{"FF_NEW_FEATURE":true}' npm run dev
 ```
 
-## Development Guidelines
+## Deployment (DigitalOcean)
 
-### 1. Start Simple
+### App Platform Deployment
 
-- Begin with basic CRUD operations
-- Add complexity gradually
-- Focus on working software first
+```bash
+# Deploy to staging
+make deploy-staging
 
-### 2. Test Everything
+# Deploy to production
+make deploy-production
+```
 
-- Unit tests for domain logic
-- Integration tests for workflows
-- E2E tests for critical paths
+### Environment Management
 
-### 3. Monitor from Day One
+- Development: Local Docker
+- Test: Docker Compose with test DB
+- Staging: DO App Platform (staging)
+- Production: DO App Platform (production)
 
-- Structured logging
-- Performance metrics
-- Error tracking
+## Team Collaboration
 
-### 4. Security First
+### 1. Consistent Structure
 
-- Input validation at all layers
-- Authentication and authorization
-- Data encryption for sensitive info
+- Same patterns across all domains
+- Predictable file locations
+- Clear naming conventions
 
-## Presentation Layer Alignment Summary
+### 2. Automated Quality
 
-### Key Improvements Made
+- Pre-commit hooks run tests
+- CI/CD enforces standards
+- Visual regression prevents UI breaks
 
-1. **Domain-Aligned Routing**
-   - Routes grouped by domain using Next.js route groups
-   - Clear separation between public and authenticated routes
-   - Domain-specific layouts for context isolation
+### 3. Documentation
 
-2. **Component Organization**
-   - Components organized under `features/` by domain
-   - Each domain has its own component hierarchy
-   - Shared components truly domain-agnostic
+- TDD guide for onboarding
+- Architecture decisions recorded
+- Phase planning visible
 
-3. **API Route Structure**
-   - API routes mirror domain boundaries
-   - Clear path from route → domain → use case
-   - Centralized webhook handling
+## Migration from v1.0
 
-4. **Hook Domain Alignment**
-   - Hooks organized by domain matching backend structure
-   - Domain-specific hooks for data fetching
-   - Shared hooks for cross-cutting concerns
-
-5. **Context Isolation**
-   - Contexts organized by domain
-   - Domain boundaries respected in state management
-   - Shared contexts only for truly global state
-
-6. **Middleware Layer**
-   - Authentication and authorization checks
-   - Domain boundary enforcement
-   - Route protection based on account type
+1. **Move tests to colocated structure**
+2. **Add Storybook stories to components**
+3. **Implement feature flags**
+4. **Add visual test baselines**
+5. **Update CI/CD pipelines**
 
 This structure ensures:
 
-- **Clear domain boundaries** from UI to backend
-- **Consistent mental model** across all layers
-- **Easy navigation** between related code
-- **Scalable architecture** for future growth
-- **Type safety** through consistent naming
-
-The alignment between presentation and domain layers creates a cohesive architecture that supports both current requirements and future evolution of the SMS Perkasa B2B platform.
+- **True TDD workflow** with colocated tests
+- **Production readiness** for DigitalOcean
+- **Scalable architecture** for all 6 phases
+- **Excellent developer experience** for team collaboration
+- **Indonesian market focus** with dedicated utilities
