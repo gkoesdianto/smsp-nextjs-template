@@ -19,33 +19,10 @@ const nextConfig: NextConfig = {
     formats: ['image/webp'],
   },
   
-  // Internationalization
-  i18n: {
-    locales: ['id', 'en'],
-    defaultLocale: 'id',
-  },
-  
   // Environment variables to expose to the browser
   env: {
     NEXT_PUBLIC_APP_NAME: process.env.NEXT_PUBLIC_APP_NAME || 'SMS Perkasa',
     NEXT_PUBLIC_APP_VERSION: process.env.NEXT_PUBLIC_APP_VERSION || '1.0.0',
-  },
-  
-  // Webpack configuration
-  webpack: (config) => {
-    // Add module aliases
-    config.resolve.alias = {
-      ...config.resolve.alias,
-      '@': '/src',
-      '@config': '/config',
-      '@domains': '/src/domains',
-      '@application': '/src/application',
-      '@infrastructure': '/src/infrastructure',
-      '@presentation': '/src/presentation',
-      '@shared': '/src/domains/shared',
-    };
-    
-    return config;
   },
   
   // Redirects
