@@ -1,7 +1,8 @@
 {
-  "name": "smsp-storefront",
-  "version": "0.1.0",
-  "private": true,
+  "name": "nextjs-ddd-tdd-template",
+  "version": "1.0.0",
+  "description": "A comprehensive Next.js template with DDD architecture, TDD practices, and production-ready infrastructure",
+  "private": false,
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",

@@ -1,259 +1,140 @@
-# PT. Sumber Makmur Surya Perkasa - B2B Storefront
+# Next.js DDD/TDD Template
 
-[![Next.js](https://img.shields.io/badge/Next.js-15.1-black?logo=next.js)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue?logo=typescript)](https://www.typescriptlang.org/)
-[![Test Coverage](https://img.shields.io/badge/coverage-80%25-green)](https://github.com/smsperkasa/smsp-storefront)
-[![Architecture](https://img.shields.io/badge/architecture-stateless-brightgreen)](docs/architecture/project-structure.md)
-[![License](https://img.shields.io/badge/license-Private-red)](LICENSE)
+A comprehensive Next.js template with Domain-Driven Design (DDD) architecture, Test-Driven Development (TDD) practices, and production-ready infrastructure setup.
 
-Modern B2B storefront for steel and building materials in Indonesia.
-A **stateless, API-first application** that delivers exceptional user
-experience without managing business data.
+## Features
 
-## 🎯 Overview
+- **Next.js 15** with App Router and Turbopack
+- **Domain-Driven Design** architecture
+- **Test-Driven Development** workflow with Jest and Playwright
+- **TypeScript** with strict type checking
+- **Tailwind CSS** for styling
+- **Storybook** for component documentation
+- **Production-ready** infrastructure (health checks, rate limiting, caching)
+- **Environment validation** with Zod
+- **Feature flags** for gradual rollouts
+- **Comprehensive testing** setup (unit, integration, E2E, visual regression)
 
-PT. Sumber Makmur Surya Perkasa Storefront is the customer-facing interface
-for Indonesia's leading steel and building materials B2B platform. Built as a
-stateless Next.js application, it consumes data from backend microservices to
-provide:
+## Quick Start
 
-- **🚀 Lightning-Fast Performance** - Optimized for Indonesian network conditions
-- **📱 Mobile-First Experience** - Designed for field workers and on-site usage
-- **🌐 Offline Capability** - Browse products even without connectivity
-- **🔄 Real-Time Data** - Live inventory and pricing from backend APIs
-- **🇮🇩 Localized Experience** - Built specifically for Indonesian B2B market
+1. **Use this template**
+   ```bash
+   # Clone the template
+   git clone https://github.com/gkoesdianto/smsp-nextjs-template.git my-project
+   cd my-project
+   
+   # Remove template git history
+   rm -rf .git
+   git init
+   
+   # Install dependencies
+   npm install
+   ```
 
-## ✨ Key Features
+2. **Set up environment**
+   ```bash
+   cp .env.example .env.local
+   # Edit .env.local with your configuration
+   ```
 
-### Phase 1 - MVP (Current)
-- ✅ Product catalog with real-time inventory
-- ✅ Multi-language support (Bahasa Indonesia & English)
-- ✅ Company information pages
-- ✅ Contact forms with WhatsApp integration
-- ✅ Mobile-optimized responsive design
-- ✅ Basic search functionality
-- ✅ SEO optimization
+3. **Start development**
+   ```bash
+   npm run dev
+   ```
 
-### Coming Soon
-- 🚧 Advanced search with Meilisearch (Phase 2)
-- 🚧 Blog and content management (Phase 2)
-- 🚧 Live chat support (Phase 3)
-- 🚧 Shopping cart & checkout (Phase 4)
-- 🚧 Multi-user company accounts (Phase 5)
-
-## 🚀 Quick Start
-
-### Prerequisites
-- Node.js >= 18.0.0
-- npm >= 9.0.0
-- Docker (for Redis)
-- Git >= 2.x
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/your-org/smsp-storefront.git
-cd smsp-storefront
-
-# Install dependencies
-npm install
-
-# Start Redis (for caching/sessions)
-docker-compose -f docker-compose.dev.yml up -d
-
-# Set up environment variables
-cp .env.example .env.local
-# Edit .env.local with your API endpoints
-
-# Run development server
-npm run dev
-```
-
-Visit [http://localhost:3000](http://localhost:3000) to see the application.
-
-### Essential Commands
-
-```bash
-npm run dev             # Start development server with Turbopack
-npm run build           # Build for production
-npm start               # Run production build
-npm test               # Run all tests
-npm run test:watch     # TDD watch mode
-npm run storybook      # Component documentation
-npm run test:visual    # Visual regression tests
-```
-
-## 🏗️ Architecture
-
-This is a **stateless storefront** that consumes backend APIs:
-
-```
-┌─────────────────────────────────────────┐
-│         Frontend (This Repository)      │
-│                                         │
-│  Next.js 15 / React 18 / TypeScript     │
-│  ├── No Database                        │
-│  ├── Redis (Sessions & Cache Only)      │
-│  └── All Data from APIs                 │
-└────────────────┬────────────────────────┘
-                 │
-                 ▼
-┌─────────────────────────────────────────┐
-│         Backend Microservices           │
-│                                         │
-│  ├── Product Service                    │
-│  ├── Inventory Service                  │
-│  ├── User Service                       │
-│  ├── Order Service                      │
-│  ├── Payment Service                    │
-│  └── Search Service (Meilisearch)       │
-└─────────────────────────────────────────┘
-```
-
-### Key Principles
-- **No Local Data Storage**: All business data comes from APIs
-- **Caching Strategy**: Redis for sessions and API response caching
-- **Offline Support**: Service workers and browser caching
-- **API-First**: GraphQL with Apollo Client
-- **Domain-Driven Design**: Clear separation of concerns
-
-For detailed architecture information, see [Project Structure](docs/architecture/project-structure.md).
-
-## 🛠️ Tech Stack
-
-| Category | Technology | Purpose |
-|----------|------------|---------|
-| **Framework** | Next.js 15.1 | React framework with App Router |
-| **Language** | TypeScript 5.x | Type-safe development |
-| **Styling** | Tailwind CSS | Utility-first CSS |
-| **UI Components** | shadcn/ui | Accessible component library |
-| **State Management** | Zustand | Lightweight client state |
-| **Data Fetching** | Apollo Client | GraphQL API consumption |
-| **Caching** | Redis | Sessions and API caching |
-| **Testing** | Jest, Playwright | Comprehensive testing |
-| **Documentation** | Storybook | Component documentation |
-
-## 📁 Project Structure
+## Project Structure
 
 ```
 src/
 ├── app/              # Next.js App Router pages
-├── domains/          # Business logic (DDD)
-├── application/      # Use cases
-├── infrastructure/   # External integrations
-└── presentation/     # UI components
+├── domains/          # Business logic (entities, value objects, services)
+├── application/      # Use cases and orchestration
+├── infrastructure/   # External services (DB, APIs, cache, etc.)
+└── presentation/     # UI components, layouts, and pages
 ```
 
-## 🧪 Testing
+## Available Scripts
 
-We follow **Test-Driven Development (TDD)** with comprehensive coverage:
+### Development
+- `npm run dev` - Start development server with Turbopack
+- `npm run build` - Build for production
+- `npm start` - Run production build
 
-```bash
-# Run all tests
-npm test
+### Testing
+- `npm test` - Run all tests
+- `npm run test:watch` - Watch mode for TDD
+- `npm run test:coverage` - Check coverage (target: >80%)
+- `npm run test:e2e` - Playwright E2E tests
+- `npm run test:visual` - Visual regression tests
 
-# TDD watch mode
-npm run test:watch
+### Code Quality
+- `npm run lint` - ESLint check
+- `npm run typecheck` - TypeScript type checking
+- `npm run storybook` - Component documentation
 
-# Coverage report (target: >80%)
-npm run test:coverage
+## Architecture Guidelines
 
-# E2E tests
-npm run test:e2e
+### Domain-Driven Design
+Each domain is self-contained with clear boundaries:
+- **Entities**: Core business objects
+- **Value Objects**: Immutable domain concepts
+- **Services**: Domain business logic
+- **Repositories**: Data access interfaces
 
-# Visual regression tests
-npm run test:visual
+### Test-Driven Development
+1. Write failing tests first
+2. Implement minimal code to pass
+3. Refactor with confidence
+
+### Feature Flags
+Control feature rollouts with domain-based toggles:
+```typescript
+import { isCommerceFeatureEnabled } from '@/config/features';
+
+if (isCommerceFeatureEnabled('shoppingCart')) {
+  // Feature code
+}
 ```
 
-### Testing Stack
-- **Unit Tests**: Jest + React Testing Library
-- **API Mocking**: Mock Service Worker (MSW)
-- **E2E Tests**: Playwright
-- **Visual Tests**: Playwright (already configured)
+## Production Features
 
-See [Testing Guide](docs/development/testing-guide.md) for detailed practices.
+- **Health Checks**: `/health`, `/health/ready`, `/health/live`
+- **Rate Limiting**: Token bucket and sliding window strategies
+- **Caching**: Multi-provider support (Redis, memory, CDN)
+- **Monitoring**: Sentry integration ready
+- **Database Migrations**: Version-controlled schema changes
 
-## 🚀 Deployment
+## Customization
 
-Optimized for **DigitalOcean App Platform**:
+1. **Update package.json**
+   - Change `name` to your project name
+   - Update `description`
 
-### Infrastructure
-- **App**: Stateless Next.js application
-- **Cache**: Managed Redis (sessions only)
-- **CDN**: DigitalOcean Spaces
-- **Region**: Singapore (SGP1)
+2. **Configure domains**
+   - Add your business domains in `src/domains/`
+   - Update feature flags in `config/features/`
 
-### Quick Deploy
-```bash
-# Production deployment
-doctl apps create --spec .digitalocean/app.yaml
+3. **Set up infrastructure**
+   - Configure database in `infrastructure/database/`
+   - Set up external services as needed
 
-# Or use GitHub integration for auto-deploy
-```
+## Best Practices
 
-See [Deployment Guide](docs/deployment/digitalocean-guide.md) for detailed instructions.
+- **No `any` types** - Use proper typing or `unknown`
+- **Coverage requirements** - 80% overall, 90% for domain layer
+- **Absolute imports** - Use `@/` prefix
+- **Colocated tests** - Keep `.spec.ts` files next to source
+- **Migration safety** - Always test on a copy first
 
-## 🇮🇩 Indonesian Market Features
+## Contributing
 
-### Localization
-- **Languages**: Bahasa Indonesia & English
-- **Currency**: IDR formatting with proper separators
-- **Phone**: Indonesian format validation
-- **Documents**: NPWP/NIK validation utilities
+This is a template repository. To contribute improvements:
 
-### Integrations
-- **WhatsApp Business**: Direct product inquiries
-- **Payment Gateways**: Midtrans integration ready
-- **Logistics**: Multi-island shipping calculations
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Submit a pull request
 
-## 📊 Performance
+## License
 
-### Targets
-- **First Contentful Paint**: < 1.5s
-- **Time to Interactive**: < 3.5s
-- **Lighthouse Score**: 90+
-- **Bundle Size**: < 200KB initial
-
-### Optimization
-- Server-side rendering for SEO pages
-- Static generation for product catalog
-- Edge caching with CDN
-- Progressive Web App capabilities
-
-## 🔒 Security
-
-- **No Local Data**: Stateless architecture
-- **API Authentication**: JWT with secure storage
-- **Rate Limiting**: Redis-based protection
-- **Headers**: CSP, HSTS, X-Frame-Options
-- **Input Validation**: Zod schemas
-
-## 📚 Documentation
-
-- [Setup Guide](docs/development/setup.md) - Get started quickly
-- [Testing Guide](docs/development/testing-guide.md) - TDD practices
-- [Architecture](docs/architecture/project-structure.md) - Project structure
-- [Deployment](docs/deployment/digitalocean-guide.md) - Production deployment
-- [CLAUDE.md](CLAUDE.md) - AI assistant guidelines
-
-## 🤝 Contributing
-
-1. Follow TDD - write tests first
-2. Maintain >80% test coverage
-3. Use conventional commits
-4. Update documentation
-5. Run `npm run lint` and `npm run typecheck`
-
-## 📄 License
-
-Private - PT. Sumber Makmur Surya Perkasa © 2025. All rights reserved.
-
-## 📞 Contact
-
-- **Development Team**: dev@smsperkasa.com
-- **Technical Support**: support@smsperkasa.com
-
----
-
-Built with ❤️ for the Indonesian steel industry
+MIT - Feel free to use this template for any project
