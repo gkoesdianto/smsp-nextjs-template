@@ -88,3 +88,9 @@ node_modules/
 
 # OS specific
 .env.local
+
+# Added by Task Master AI
+# Task files (excluding .taskmaster directory)
+/tasks.json
+/tasks/
+!.taskmaster/ 

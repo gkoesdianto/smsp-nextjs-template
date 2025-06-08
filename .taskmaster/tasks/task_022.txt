@@ -3,9 +3,59 @@
 # Status: pending
 # Dependencies: 2, 19, 21
 # Priority: high
-# Description: Set up production deployment on DigitalOcean App Platform with proper environment configuration and CI/CD integration
+# Description: Setup production deployment on DigitalOcean with proper environment configuration
 # Details:
-Create DigitalOcean App Platform configuration. Set up environment variables for production. Configure custom domain and SSL certificates. Implement health check endpoint. Set up staging environment for testing. Configure auto-scaling rules. Implement zero-downtime deployments. Set up database connection to managed PostgreSQL. Configure CDN for static assets.
+Create DigitalOcean App Platform configuration with Node.js 18+ runtime. Setup environment variables for production, staging, and development. Configure database connection with connection pooling. Implement health check endpoints. Setup domain configuration with SSL certificates. Create deployment scripts and rollback procedures.
 
 # Test Strategy:
-Deploy to staging and verify all features work. Test environment variable loading in production. Verify SSL certificate is valid. Test health check endpoint responds correctly. Perform load testing to verify auto-scaling. Test rollback procedures.
+Verify deployment pipeline works correctly, environment variables load properly, health checks respond, and SSL certificates are valid.
+
+# Subtasks:
+## 1. Create and configure DigitalOcean App [pending]
+### Dependencies: None
+### Description: Set up the initial app configuration in DigitalOcean App Platform by connecting to a GitHub repository
+### Details:
+Click the Create button and select Apps, connect to GitHub repository, select the appropriate branch, choose whether to enable autodeploy, and finalize the initial app creation
+
+## 2. Configure environment variables [pending]
+### Dependencies: 22.1
+### Description: Set up necessary runtime and build time environment variables for the application
+### Details:
+Navigate to the Environment section, click Edit to specify app-level or component-level variables, use the Encrypt checkbox for sensitive values, and ensure all required variables are properly configured
+
+## 3. Set up database connection [pending]
+### Dependencies: 22.1
+### Description: Attach and configure a database for the application
+### Details:
+Click Add Resource, select Database, choose appropriate database type (Dev or Production), name the database, and create connection strings as environment variables
+
+## 4. Configure app resources and scaling [pending]
+### Dependencies: 22.1
+### Description: Set up the appropriate instance size and scaling options for the application
+### Details:
+Edit the Resource settings, select appropriate instance size (shared or dedicated CPUs), configure memory allocation, and set up scaling parameters based on expected load
+
+## 5. Set up domain and SSL [pending]
+### Dependencies: 22.1, 22.4
+### Description: Configure custom domain and SSL certificates for the application
+### Details:
+Navigate to the domain settings, add custom domain, configure SSL certificates, and verify domain ownership through DNS settings
+
+## 6. Implement health checks [pending]
+### Dependencies: 22.2, 22.4
+### Description: Set up monitoring and health check endpoints for the application
+### Details:
+Create health check endpoints in the application code, configure App Platform to monitor these endpoints, and set appropriate thresholds for alerts
+
+## 7. Create deployment scripts [pending]
+### Dependencies: 22.2, 22.3, 22.4
+### Description: Develop scripts for automated deployment and continuous integration
+### Details:
+Create scripts for build and deployment processes, configure CI/CD pipeline integration, and ensure proper environment variable handling during deployment
+
+## 8. Establish rollback procedures [pending]
+### Dependencies: 22.7
+### Description: Set up processes for reverting to previous versions in case of deployment issues
+### Details:
+Document steps to roll back deployments, create scripts for automated rollbacks, and test the rollback process to ensure it works correctly
+
