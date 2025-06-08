@@ -1,0 +1,11 @@
+# Task ID: 1
+# Title: Initialize Project Repository and Foundation Setup
+# Status: pending
+# Dependencies: None
+# Priority: high
+# Description: Set up the foundational project structure with Next.js 15.1.0, TypeScript, and development tooling
+# Details:
+Initialize Git repository with comprehensive .gitignore. Set up Next.js 15.1.0 with App Router and TypeScript 5.x strict mode. Configure ESLint with @typescript-eslint/recommended, Prettier with 2-space indentation, and Husky pre-commit hooks. Create DDD folder structure: domains/, application/, infrastructure/, presentation/. Install core dependencies: react@18, typescript@5.x, tailwindcss@3.4, zustand@4.4. Configure tsconfig.json with strict mode, baseUrl, and path mapping. Set up package.json scripts for dev, build, test, lint, and type-check.
+
+# Test Strategy:
+Verify project builds without errors, TypeScript compilation passes, linting rules enforce, and pre-commit hooks prevent bad commits. Test hot reload and development server startup.

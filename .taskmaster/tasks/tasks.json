@@ -1,0 +1,215 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Initialize Project Repository and Foundation Setup",
+      "description": "Set up the foundational project structure with Next.js 15.1.0, TypeScript, and development tooling",
+      "details": "Initialize Git repository with comprehensive .gitignore. Set up Next.js 15.1.0 with App Router and TypeScript 5.x strict mode. Configure ESLint with @typescript-eslint/recommended, Prettier with 2-space indentation, and Husky pre-commit hooks. Create DDD folder structure: domains/, application/, infrastructure/, presentation/. Install core dependencies: react@18, typescript@5.x, tailwindcss@3.4, zustand@4.4. Configure tsconfig.json with strict mode, baseUrl, and path mapping. Set up package.json scripts for dev, build, test, lint, and type-check.",
+      "testStrategy": "Verify project builds without errors, TypeScript compilation passes, linting rules enforce, and pre-commit hooks prevent bad commits. Test hot reload and development server startup.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 2,
+      "title": "Configure CI/CD Pipeline and Testing Infrastructure",
+      "description": "Set up automated testing, deployment pipeline, and comprehensive testing framework",
+      "details": "Configure GitHub Actions workflow with Node.js 18+ matrix testing. Set up Jest 29.x with @testing-library/react@13.x and @testing-library/jest-dom. Install Playwright 1.40+ for E2E testing with chromium, firefox, webkit browsers. Configure MSW 2.x for API mocking. Set up code coverage with c8 or jest coverage, enforce 80% threshold. Create deployment pipeline to DigitalOcean App Platform with environment variable management. Configure branch protection rules requiring PR reviews and status checks.",
+      "testStrategy": "Verify CI pipeline runs on PR creation, all tests pass, coverage thresholds met, and deployment succeeds to staging environment. Test branch protection prevents direct pushes to main.",
+      "priority": "high",
+      "dependencies": [
+        1
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 3,
+      "title": "Setup Component Library and Design System",
+      "description": "Implement shadcn/ui component library with Storybook and design tokens",
+      "details": "Install shadcn/ui CLI and initialize with components.json. Set up Tailwind CSS with custom design system including Indonesian-friendly color palette, typography scale, and spacing tokens. Install Storybook 7.x with @storybook/nextjs framework. Configure design tokens as CSS custom properties for colors, spacing, typography, and shadows. Create base components: Button, Input, Card, Modal, Loading, ErrorBoundary. Set up Storybook addons: controls, actions, viewport, a11y. Configure component testing with React Testing Library integration.",
+      "testStrategy": "Verify all base components render correctly in Storybook, pass accessibility audits, and work across different viewport sizes. Test component props and interactions through Storybook controls.",
+      "priority": "high",
+      "dependencies": [
+        1
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 4,
+      "title": "Implement Data Layer and API Integration",
+      "description": "Set up Apollo Client, GraphQL integration, and caching strategies",
+      "details": "Install Apollo Client 3.8+ with @apollo/experimental-nextjs-app-support for App Router. Configure GraphQL client with error handling, request/response interceptors, and retry logic (3 attempts, exponential backoff). Set up React Query 5.x as fallback for REST endpoints. Install and configure Redis client (ioredis 5.x) for server-side caching. Create type-safe API client with GraphQL Code Generator. Implement request deduplication and cache invalidation strategies. Set up MSW handlers for development API mocking.",
+      "testStrategy": "Test GraphQL queries execute successfully, caching works as expected, error handling gracefully manages network failures, and MSW mocks provide consistent development data.",
+      "priority": "high",
+      "dependencies": [
+        1,
+        2
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 5,
+      "title": "Create Layout Components and Navigation",
+      "description": "Build responsive header, footer, and layout wrapper components",
+      "details": "Create responsive Header component with logo, navigation menu, search bar, and language toggle. Implement mobile-first navigation with hamburger menu using Headless UI. Build Footer with company information, links, and contact details. Create Layout wrapper component with consistent structure and meta tag management. Implement breadcrumb navigation component. Add WhatsApp click-to-chat floating button with fixed positioning. Use next/image for optimized logo and icons. Ensure 44x44px minimum touch targets for mobile.",
+      "testStrategy": "Test navigation works on all screen sizes, mobile menu toggles correctly, search bar accepts input, language switching functions, and WhatsApp button opens correct URL with pre-filled message.",
+      "priority": "high",
+      "dependencies": [
+        3
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 6,
+      "title": "Implement Internationalization (i18n) System",
+      "description": "Set up bilingual support for Indonesian and English content",
+      "details": "Install next-i18next 15.x compatible with Next.js 15 App Router. Configure i18n routing for /id and /en locales. Create translation files for common UI elements, navigation, and static content. Implement useTranslation hook usage throughout components. Set up number and date formatting with Intl API for Indonesian locale (IDR currency, dd/mm/yyyy dates). Create language switcher component with smooth transitions. Configure locale detection from browser preferences and URL. Prepare RTL support structure for future Arabic/Hebrew languages.",
+      "testStrategy": "Verify language switching works without page reload, all text displays in correct language, number/date formatting matches locale expectations, and URL routing includes locale prefix.",
+      "priority": "medium",
+      "dependencies": [
+        1,
+        5
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 7,
+      "title": "Build Homepage with Hero Section and Product Carousel",
+      "description": "Create engaging landing page with company showcase and featured products",
+      "details": "Build hero section with company tagline, value proposition, and CTA button. Implement product carousel using Swiper.js 11.x with touch support and autoplay. Create category grid component with hover effects and navigation links. Add trust indicators section (years in business, certifications, client count). Implement lazy loading for carousel images using next/image with priority loading for above-fold content. Use Intersection Observer API for scroll-triggered animations. Ensure First Contentful Paint < 1.5s with critical CSS inlining.",
+      "testStrategy": "Test hero section loads within 2 seconds, carousel displays 6-8 products with smooth transitions, category grid navigates correctly, and page achieves Lighthouse score > 90.",
+      "priority": "medium",
+      "dependencies": [
+        4,
+        5,
+        6
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 8,
+      "title": "Develop Product Catalog with Filtering and Pagination",
+      "description": "Create product listing page with server-side rendering and client-side filtering",
+      "details": "Build ProductCard component displaying image, name, SKU, price tiers, and stock status. Implement server-side rendered listing page using Next.js App Router with searchParams. Create filter sidebar with category multi-select using Headless UI Listbox. Add grid/list view toggle with localStorage persistence. Implement pagination with Next.js router.push for SEO-friendly URLs. Use React Query for client-side filtering without page reloads. Add skeleton loading states during data fetching. Implement infinite scroll as progressive enhancement.",
+      "testStrategy": "Verify 20 products display per page, pagination works with URL updates, filters apply without page reload, grid/list toggle persists across sessions, and loading states appear during data fetching.",
+      "priority": "high",
+      "dependencies": [
+        4,
+        5,
+        6
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 9,
+      "title": "Create Product Detail Pages with Image Gallery",
+      "description": "Build comprehensive product information pages with specifications and inquiry functionality",
+      "details": "Create dynamic product detail pages using Next.js generateStaticParams for ISR. Build image gallery with zoom functionality using react-image-gallery 1.3.x. Create specifications table component with collapsible sections. Implement bulk pricing tier display with quantity breaks. Add real-time stock status with color-coded indicators. Create WhatsApp inquiry button with pre-filled message including product details. Build related products section with horizontal scroll. Use next/image with multiple sizes for responsive images.",
+      "testStrategy": "Test image gallery zoom works on desktop/mobile, specifications display correctly, pricing tiers show accurate data, stock status updates in real-time, and WhatsApp button opens with correct pre-filled message.",
+      "priority": "high",
+      "dependencies": [
+        4,
+        5,
+        6
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 10,
+      "title": "Implement Product Search with Instant Results",
+      "description": "Add search functionality with debouncing and search history",
+      "details": "Create search bar component in header with autocomplete dropdown. Implement instant search using useDebounce hook (300ms delay) to prevent excessive API calls. Build search results page with highlighting of matched terms. Add search history management using localStorage with 10-item limit. Create empty state component for no results. Implement search suggestions based on popular queries. Use Fuse.js 7.x for client-side fuzzy search as fallback. Add keyboard navigation (arrow keys, enter, escape) for accessibility.",
+      "testStrategy": "Verify search results appear within 500ms, debouncing prevents excessive requests, search history persists across sessions, empty states display appropriately, and keyboard navigation works correctly.",
+      "priority": "medium",
+      "dependencies": [
+        4,
+        5,
+        6
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 11,
+      "title": "Build Static Information Pages",
+      "description": "Create About Us, Contact, and FAQ pages with forms and bilingual content",
+      "details": "Build About Us page with company history, mission, values, and team information. Create Contact page with multiple communication channels and embedded map. Implement contact form using react-hook-form 7.x with zod validation. Build FAQ page with collapsible sections using Headless UI Disclosure. Add form submission handling with success/error states. Implement email sending via API route using nodemailer or similar. Create breadcrumb navigation for all static pages. Ensure all content supports bilingual display with proper i18n keys.",
+      "testStrategy": "Test contact form validates correctly, submissions succeed with proper feedback, FAQ sections expand/collapse smoothly, and all content displays in both languages correctly.",
+      "priority": "medium",
+      "dependencies": [
+        5,
+        6
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 12,
+      "title": "Implement Mobile PWA Features and Offline Support",
+      "description": "Add Progressive Web App capabilities with service worker and offline functionality",
+      "details": "Create PWA manifest.json with app icons, theme colors, and display mode. Implement service worker using Workbox 7.x for caching strategies. Add offline page with cached product listings. Implement background sync for form submissions when offline. Create install prompt for 'Add to Home Screen' functionality. Add push notification infrastructure (registration only, no sending). Optimize images with next/image responsive loading and WebP format. Implement lazy loading for below-fold content using Intersection Observer.",
+      "testStrategy": "Test app installs on mobile devices, offline mode shows cached content, service worker caches resources correctly, and install prompt appears on supported browsers.",
+      "priority": "medium",
+      "dependencies": [
+        7,
+        8,
+        9
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 13,
+      "title": "Implement SEO Foundation and Meta Management",
+      "description": "Add technical SEO features including structured data and dynamic meta tags",
+      "details": "Implement dynamic meta tags using Next.js Metadata API for all pages. Add JSON-LD structured data for products using Schema.org Product markup. Create XML sitemap generation using next-sitemap 4.x with dynamic product URLs. Configure robots.txt with proper crawling directives. Implement Open Graph and Twitter Card meta tags for social sharing. Add canonical URLs to prevent duplicate content issues. Create breadcrumb structured data markup. Implement hreflang tags for bilingual content.",
+      "testStrategy": "Verify meta tags generate correctly for all pages, structured data validates in Google Rich Results Test, sitemap includes all pages, and social sharing displays proper previews.",
+      "priority": "medium",
+      "dependencies": [
+        7,
+        8,
+        9
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 14,
+      "title": "Performance Optimization and Caching Implementation",
+      "description": "Optimize application performance with caching strategies and bundle optimization",
+      "details": "Implement Redis caching for API responses with TTL strategies (products: 1h, inventory: 5min). Add React Query cache configuration with stale-while-revalidate pattern. Optimize JavaScript bundles using Next.js bundle analyzer and dynamic imports. Implement image optimization with next/image, WebP format, and responsive sizes. Add CDN configuration for static assets. Implement critical CSS inlining for above-fold content. Configure compression middleware (gzip/brotli). Add performance monitoring with Web Vitals tracking.",
+      "testStrategy": "Test First Contentful Paint < 1.5s, Time to Interactive < 3.5s, Cumulative Layout Shift < 0.1, JavaScript bundle < 200KB, and Lighthouse score > 90 across all categories.",
+      "priority": "high",
+      "dependencies": [
+        4,
+        12
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 15,
+      "title": "Final Integration Testing and Production Deployment",
+      "description": "Conduct comprehensive testing and deploy to production environment",
+      "details": "Run comprehensive E2E test suite covering all user journeys using Playwright. Perform cross-browser testing on Chrome, Firefox, Safari, and mobile browsers. Conduct accessibility audit using axe-core and manual testing. Test performance on slow 3G networks using Chrome DevTools throttling. Verify all environment variables and configurations for production. Set up monitoring with health check endpoints (/api/health). Configure SSL certificates and domain routing. Perform security audit including OWASP checks. Deploy to DigitalOcean App Platform with auto-scaling configuration.",
+      "testStrategy": "Verify all E2E tests pass, accessibility score meets WCAG 2.1 AA, performance targets achieved on slow networks, security vulnerabilities resolved, and production deployment succeeds with proper monitoring.",
+      "priority": "high",
+      "dependencies": [
+        11,
+        13,
+        14
+      ],
+      "status": "pending",
+      "subtasks": []
+    }
+  ]
+}

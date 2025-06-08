@@ -1,0 +1,11 @@
+# Task ID: 8
+# Title: Develop Product Catalog with Filtering and Pagination
+# Status: pending
+# Dependencies: 4, 5, 6
+# Priority: high
+# Description: Create product listing page with server-side rendering and client-side filtering
+# Details:
+Build ProductCard component displaying image, name, SKU, price tiers, and stock status. Implement server-side rendered listing page using Next.js App Router with searchParams. Create filter sidebar with category multi-select using Headless UI Listbox. Add grid/list view toggle with localStorage persistence. Implement pagination with Next.js router.push for SEO-friendly URLs. Use React Query for client-side filtering without page reloads. Add skeleton loading states during data fetching. Implement infinite scroll as progressive enhancement.
+
+# Test Strategy:
+Verify 20 products display per page, pagination works with URL updates, filters apply without page reload, grid/list toggle persists across sessions, and loading states appear during data fetching.

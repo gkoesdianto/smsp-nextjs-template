@@ -1,0 +1,11 @@
+# Task ID: 3
+# Title: Setup Component Library and Design System
+# Status: pending
+# Dependencies: 1
+# Priority: high
+# Description: Implement shadcn/ui component library with Storybook and design tokens
+# Details:
+Install shadcn/ui CLI and initialize with components.json. Set up Tailwind CSS with custom design system including Indonesian-friendly color palette, typography scale, and spacing tokens. Install Storybook 7.x with @storybook/nextjs framework. Configure design tokens as CSS custom properties for colors, spacing, typography, and shadows. Create base components: Button, Input, Card, Modal, Loading, ErrorBoundary. Set up Storybook addons: controls, actions, viewport, a11y. Configure component testing with React Testing Library integration.
+
+# Test Strategy:
+Verify all base components render correctly in Storybook, pass accessibility audits, and work across different viewport sizes. Test component props and interactions through Storybook controls.

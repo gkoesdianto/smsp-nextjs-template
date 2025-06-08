@@ -1,0 +1,11 @@
+# Task ID: 7
+# Title: Build Homepage with Hero Section and Product Carousel
+# Status: pending
+# Dependencies: 4, 5, 6
+# Priority: medium
+# Description: Create engaging landing page with company showcase and featured products
+# Details:
+Build hero section with company tagline, value proposition, and CTA button. Implement product carousel using Swiper.js 11.x with touch support and autoplay. Create category grid component with hover effects and navigation links. Add trust indicators section (years in business, certifications, client count). Implement lazy loading for carousel images using next/image with priority loading for above-fold content. Use Intersection Observer API for scroll-triggered animations. Ensure First Contentful Paint < 1.5s with critical CSS inlining.
+
+# Test Strategy:
+Test hero section loads within 2 seconds, carousel displays 6-8 products with smooth transitions, category grid navigates correctly, and page achieves Lighthouse score > 90.

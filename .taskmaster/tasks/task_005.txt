@@ -1,0 +1,11 @@
+# Task ID: 5
+# Title: Create Layout Components and Navigation
+# Status: pending
+# Dependencies: 3
+# Priority: high
+# Description: Build responsive header, footer, and layout wrapper components
+# Details:
+Create responsive Header component with logo, navigation menu, search bar, and language toggle. Implement mobile-first navigation with hamburger menu using Headless UI. Build Footer with company information, links, and contact details. Create Layout wrapper component with consistent structure and meta tag management. Implement breadcrumb navigation component. Add WhatsApp click-to-chat floating button with fixed positioning. Use next/image for optimized logo and icons. Ensure 44x44px minimum touch targets for mobile.
+
+# Test Strategy:
+Test navigation works on all screen sizes, mobile menu toggles correctly, search bar accepts input, language switching functions, and WhatsApp button opens correct URL with pre-filled message.

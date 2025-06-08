@@ -1,0 +1,11 @@
+# Task ID: 11
+# Title: Build Static Information Pages
+# Status: pending
+# Dependencies: 5, 6
+# Priority: medium
+# Description: Create About Us, Contact, and FAQ pages with forms and bilingual content
+# Details:
+Build About Us page with company history, mission, values, and team information. Create Contact page with multiple communication channels and embedded map. Implement contact form using react-hook-form 7.x with zod validation. Build FAQ page with collapsible sections using Headless UI Disclosure. Add form submission handling with success/error states. Implement email sending via API route using nodemailer or similar. Create breadcrumb navigation for all static pages. Ensure all content supports bilingual display with proper i18n keys.
+
+# Test Strategy:
+Test contact form validates correctly, submissions succeed with proper feedback, FAQ sections expand/collapse smoothly, and all content displays in both languages correctly.

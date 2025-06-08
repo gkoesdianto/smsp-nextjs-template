@@ -1,0 +1,11 @@
+# Task ID: 4
+# Title: Implement Data Layer and API Integration
+# Status: pending
+# Dependencies: 1, 2
+# Priority: high
+# Description: Set up Apollo Client, GraphQL integration, and caching strategies
+# Details:
+Install Apollo Client 3.8+ with @apollo/experimental-nextjs-app-support for App Router. Configure GraphQL client with error handling, request/response interceptors, and retry logic (3 attempts, exponential backoff). Set up React Query 5.x as fallback for REST endpoints. Install and configure Redis client (ioredis 5.x) for server-side caching. Create type-safe API client with GraphQL Code Generator. Implement request deduplication and cache invalidation strategies. Set up MSW handlers for development API mocking.
+
+# Test Strategy:
+Test GraphQL queries execute successfully, caching works as expected, error handling gracefully manages network failures, and MSW mocks provide consistent development data.

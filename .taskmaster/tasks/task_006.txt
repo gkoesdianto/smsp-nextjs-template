@@ -1,0 +1,11 @@
+# Task ID: 6
+# Title: Implement Internationalization (i18n) System
+# Status: pending
+# Dependencies: 1, 5
+# Priority: medium
+# Description: Set up bilingual support for Indonesian and English content
+# Details:
+Install next-i18next 15.x compatible with Next.js 15 App Router. Configure i18n routing for /id and /en locales. Create translation files for common UI elements, navigation, and static content. Implement useTranslation hook usage throughout components. Set up number and date formatting with Intl API for Indonesian locale (IDR currency, dd/mm/yyyy dates). Create language switcher component with smooth transitions. Configure locale detection from browser preferences and URL. Prepare RTL support structure for future Arabic/Hebrew languages.
+
+# Test Strategy:
+Verify language switching works without page reload, all text displays in correct language, number/date formatting matches locale expectations, and URL routing includes locale prefix.
