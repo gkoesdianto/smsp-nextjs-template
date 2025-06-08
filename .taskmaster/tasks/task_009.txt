@@ -9,3 +9,41 @@ Create dynamic product detail pages using Next.js generateStaticParams for ISR. 
 
 # Test Strategy:
 Test image gallery zoom works on desktop/mobile, specifications display correctly, pricing tiers show accurate data, stock status updates in real-time, and WhatsApp button opens with correct pre-filled message.
+
+# Subtasks:
+## 1. Set up dynamic page generation framework [pending]
+### Dependencies: None
+### Description: Create the foundation for dynamically generating product detail pages based on product data from the database or API.
+### Details:
+Implement a template system that can handle different product types and their unique attributes. Ensure the page layout maintains consistency across all product variations while allowing for dynamic content insertion.
+
+## 2. Develop image gallery with zoom functionality [pending]
+### Dependencies: 9.1
+### Description: Create an interactive image gallery that displays 8-10 high-quality product images with zoom capability.
+### Details:
+Implement a gallery that shows the product from multiple angles, supports automatic video playback for product demonstrations, and includes zoom functionality to let users examine product details closely. Ensure mobile responsiveness for the gallery component.
+
+## 3. Build specifications table component [pending]
+### Dependencies: 9.1
+### Description: Create a structured, collapsible specifications table that clearly presents all product technical details.
+### Details:
+Design a specifications component that organizes technical information in an easy-to-scan format. Include collapsible sections for different specification categories to prevent information overload while ensuring all details are accessible.
+
+## 4. Implement pricing tier display system [pending]
+### Dependencies: 9.1
+### Description: Develop a component that shows different pricing options based on quantity, features, or subscription models.
+### Details:
+Create a visually clear pricing display that highlights discounts, shows price breakdowns for different quantities or options, and updates dynamically based on user selections. Include clear CTAs for each pricing tier.
+
+## 5. Create stock status indicators [pending]
+### Dependencies: 9.1, 9.4
+### Description: Implement real-time stock availability indicators with clear messaging for different inventory states.
+### Details:
+Develop indicators that show if products are in stock, low stock, or out of stock with appropriate visual cues. Include estimated shipping times and backorder information when relevant. Ensure these indicators update in real-time based on inventory data.
+
+## 6. Develop related products section [pending]
+### Dependencies: 9.1, 9.5
+### Description: Create a personalized recommendation system that displays relevant related products to encourage additional purchases.
+### Details:
+Implement an algorithm to suggest complementary or alternative products based on the current product being viewed. Design a visually appealing carousel or grid layout for these recommendations that appears below the main product information but above the fold when possible.
+

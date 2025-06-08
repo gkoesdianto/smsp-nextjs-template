@@ -9,3 +9,47 @@ Build ProductCard component displaying image, name, SKU, price tiers, and stock 
 
 # Test Strategy:
 Verify 20 products display per page, pagination works with URL updates, filters apply without page reload, grid/list toggle persists across sessions, and loading states appear during data fetching.
+
+# Subtasks:
+## 1. Implement ProductCard Component [pending]
+### Dependencies: None
+### Description: Develop a reusable ProductCard component to display individual product details such as image, title, price, and key attributes.
+### Details:
+Ensure the component is flexible to support different layouts (grid/list) and can handle loading and error states.
+
+## 2. Set Up Server-Side Rendering (SSR) [pending]
+### Dependencies: 8.1
+### Description: Configure server-side rendering for the product catalog to improve SEO and initial load performance.
+### Details:
+Integrate SSR framework (e.g., Next.js) and ensure product data is fetched and rendered on the server.
+
+## 3. Create Filter Sidebar [pending]
+### Dependencies: 8.2
+### Description: Design and implement a sidebar for filtering products by attributes such as category, price, and brand.
+### Details:
+Ensure the sidebar supports multi-select filters and communicates filter changes to the main catalog view.
+
+## 4. Implement View Toggle Functionality [pending]
+### Dependencies: 8.1, 8.2
+### Description: Add functionality to toggle between grid and list views for the product catalog.
+### Details:
+Ensure the toggle updates the layout of ProductCard components and persists user preference if needed.
+
+## 5. Implement Pagination [pending]
+### Dependencies: 8.2, 8.3
+### Description: Add pagination controls to navigate through multiple pages of products.
+### Details:
+Support both server-side and client-side pagination as appropriate, updating the product list and maintaining filter state.
+
+## 6. Implement Client-Side Filtering [pending]
+### Dependencies: 8.3, 8.5
+### Description: Enable client-side filtering of products based on selected filters from the sidebar.
+### Details:
+Ensure filtering logic is efficient and works seamlessly with pagination and view toggling.
+
+## 7. Handle Loading States [pending]
+### Dependencies: 8.1, 8.2, 8.3, 8.5, 8.6
+### Description: Implement loading indicators for product list, filters, and pagination to enhance user experience during data fetches.
+### Details:
+Display skeletons or spinners while data is loading and handle empty or error states gracefully.
+

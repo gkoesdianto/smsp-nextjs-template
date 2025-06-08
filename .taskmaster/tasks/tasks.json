@@ -22,7 +22,72 @@
         1
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "GitHub Actions Setup",
+          "description": "Configure GitHub Actions workflow files for CI/CD pipeline",
+          "dependencies": [],
+          "details": "Create workflow YAML files in .github/workflows directory. Set up triggers for pull requests and pushes to main branch. Configure matrix testing for multiple environments. Implement caching strategies to optimize build times and reduce redundant work.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Jest Configuration",
+          "description": "Set up Jest for unit and integration testing",
+          "dependencies": [
+            1
+          ],
+          "details": "Configure Jest in the GitHub Actions workflow. Set up test-splitting to run tests in parallel. Implement proper test reporting and artifact storage. Create reusable test configurations following DRY principles.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Playwright E2E Testing",
+          "description": "Implement end-to-end testing with Playwright",
+          "dependencies": [
+            1
+          ],
+          "details": "Configure Playwright in the CI pipeline. Set up browser matrix testing. Implement screenshot and video capture for failed tests. Optimize E2E test execution to keep builds fast while maintaining comprehensive coverage.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "API Mocking Implementation",
+          "description": "Set up API mocking for tests in CI environment",
+          "dependencies": [
+            2,
+            3
+          ],
+          "details": "Implement API mocking strategy for both Jest and Playwright tests. Configure mock servers in the CI environment. Create reusable mock configurations and responses. Ensure consistent behavior across different test environments.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Code Coverage Implementation",
+          "description": "Configure code coverage reporting and enforcement",
+          "dependencies": [
+            2,
+            3
+          ],
+          "details": "Set up code coverage collection for both unit and E2E tests. Configure coverage thresholds and enforcement. Implement coverage reporting and visualization. Integrate with PR checks to ensure coverage requirements are met before merging.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Deployment Pipeline Creation",
+          "description": "Set up secure deployment pipeline for multiple environments",
+          "dependencies": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "details": "Create separate deployment workflows for staging and production environments. Implement security checks and approvals for production deployments. Configure environment-specific variables and secrets. Set up rollback mechanisms for failed deployments.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 3,
@@ -49,7 +114,80 @@
         2
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Apollo Client Setup",
+          "description": "Configure and initialize Apollo Client for GraphQL data fetching",
+          "dependencies": [],
+          "details": "Install required packages (@apollo/client and graphql). Create an ApolloClient instance with proper configuration including URI pointing to the GraphQL server and InMemoryCache setup. Wrap the application with ApolloProvider to make the client available throughout the component tree.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "GraphQL Integration",
+          "description": "Implement GraphQL schema, queries, and mutations",
+          "dependencies": [
+            1
+          ],
+          "details": "Define GraphQL schema with type definitions. Create query and mutation operations for data fetching and manipulation. Implement resolvers to handle the operations. Set up proper error handling within GraphQL operations. Ensure proper authentication and authorization mechanisms.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "React Query Configuration",
+          "description": "Set up React Query alongside Apollo Client for optimized state management",
+          "dependencies": [
+            1,
+            2
+          ],
+          "details": "Install and configure React Query library. Implement custom hooks for data fetching using useQuery and useMutation. Set up query invalidation strategies and refetching policies. Configure proper stale time and cache time settings for different query types.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Redis Caching Implementation",
+          "description": "Integrate Redis for server-side caching of GraphQL responses",
+          "dependencies": [
+            2
+          ],
+          "details": "Set up Redis server connection. Implement cache middleware for GraphQL responses. Configure cache expiration policies based on data types. Implement cache invalidation strategies for mutations. Add monitoring for cache hit/miss rates.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Type Generation",
+          "description": "Implement automatic type generation from GraphQL schema",
+          "dependencies": [
+            2
+          ],
+          "details": "Set up GraphQL Code Generator or similar tool. Configure type generation for queries, mutations, and fragments. Integrate generated types with Apollo Client and React components. Implement continuous type generation in the build process. Create type guards for runtime type checking.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Error Handling",
+          "description": "Implement comprehensive error handling for network and GraphQL errors",
+          "dependencies": [
+            1,
+            2,
+            3
+          ],
+          "details": "Create error boundary components for React. Implement global error handling for Apollo Client. Set up retry logic for failed network requests. Create user-friendly error messages and notifications. Implement logging for errors to monitoring services.",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "API Mocking",
+          "description": "Set up mock API responses for development and testing",
+          "dependencies": [
+            2,
+            5
+          ],
+          "details": "Implement GraphQL mocking server using tools like MSW or Apollo Server. Create realistic mock data that conforms to the schema. Set up conditional mocking based on environment. Create mock scenarios for error states and edge cases. Implement delay simulation for testing loading states.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 5,
@@ -76,7 +214,57 @@
         5
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Set Up next-i18next in Next.js Project",
+          "description": "Install next-i18next and its peer dependencies, and configure the Next.js app for i18n support by creating the necessary configuration files.",
+          "dependencies": [],
+          "details": "Run 'npm install next-i18next react-i18next i18next'. Create 'next-i18next.config.js' and update 'next.config.js' to include i18n settings such as supported locales and default locale.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Create Translation Files",
+          "description": "Set up the directory structure for translation files and add JSON files for each supported language containing key-value pairs for translatable strings.",
+          "dependencies": [
+            1
+          ],
+          "details": "Create a 'locales' directory at the project root. Inside, add language folders (e.g., 'en', 'fr') and corresponding JSON files (e.g., 'common.json') with translation keys and values.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Implement Locale Detection",
+          "description": "Configure automatic locale detection using Next.js routing and middleware to extract the language from the URL or browser settings.",
+          "dependencies": [
+            1
+          ],
+          "details": "Use Next.js hooks (e.g., useParams) for client-side locale extraction and middleware for server-side detection. Ensure the app responds to locale changes in the URL and sets the correct language context.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Build Language Switcher Component",
+          "description": "Develop a UI component that allows users to switch between available languages, updating the locale and reloading translations as needed.",
+          "dependencies": [
+            2,
+            3
+          ],
+          "details": "Create a React component that lists supported languages and updates the URL or locale context when a new language is selected. Ensure it integrates with next-i18next and triggers re-rendering with the new locale.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Implement Number and Date Formatting",
+          "description": "Add logic to format numbers and dates according to the active locale using appropriate libraries or JavaScript APIs.",
+          "dependencies": [
+            3
+          ],
+          "details": "Use Intl.NumberFormat and Intl.DateTimeFormat or similar utilities to display numbers and dates in the correct format for each locale. Integrate formatting into components where such data is shown.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 7,
@@ -106,7 +294,83 @@
         6
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Implement ProductCard Component",
+          "description": "Develop a reusable ProductCard component to display individual product details such as image, title, price, and key attributes.",
+          "dependencies": [],
+          "details": "Ensure the component is flexible to support different layouts (grid/list) and can handle loading and error states.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Set Up Server-Side Rendering (SSR)",
+          "description": "Configure server-side rendering for the product catalog to improve SEO and initial load performance.",
+          "dependencies": [
+            1
+          ],
+          "details": "Integrate SSR framework (e.g., Next.js) and ensure product data is fetched and rendered on the server.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Create Filter Sidebar",
+          "description": "Design and implement a sidebar for filtering products by attributes such as category, price, and brand.",
+          "dependencies": [
+            2
+          ],
+          "details": "Ensure the sidebar supports multi-select filters and communicates filter changes to the main catalog view.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Implement View Toggle Functionality",
+          "description": "Add functionality to toggle between grid and list views for the product catalog.",
+          "dependencies": [
+            1,
+            2
+          ],
+          "details": "Ensure the toggle updates the layout of ProductCard components and persists user preference if needed.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Implement Pagination",
+          "description": "Add pagination controls to navigate through multiple pages of products.",
+          "dependencies": [
+            2,
+            3
+          ],
+          "details": "Support both server-side and client-side pagination as appropriate, updating the product list and maintaining filter state.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Implement Client-Side Filtering",
+          "description": "Enable client-side filtering of products based on selected filters from the sidebar.",
+          "dependencies": [
+            3,
+            5
+          ],
+          "details": "Ensure filtering logic is efficient and works seamlessly with pagination and view toggling.",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "Handle Loading States",
+          "description": "Implement loading indicators for product list, filters, and pagination to enhance user experience during data fetches.",
+          "dependencies": [
+            1,
+            2,
+            3,
+            5,
+            6
+          ],
+          "details": "Display skeletons or spinners while data is loading and handle empty or error states gracefully.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 9,
@@ -121,7 +385,68 @@
         6
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Set up dynamic page generation framework",
+          "description": "Create the foundation for dynamically generating product detail pages based on product data from the database or API.",
+          "dependencies": [],
+          "details": "Implement a template system that can handle different product types and their unique attributes. Ensure the page layout maintains consistency across all product variations while allowing for dynamic content insertion.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Develop image gallery with zoom functionality",
+          "description": "Create an interactive image gallery that displays 8-10 high-quality product images with zoom capability.",
+          "dependencies": [
+            1
+          ],
+          "details": "Implement a gallery that shows the product from multiple angles, supports automatic video playback for product demonstrations, and includes zoom functionality to let users examine product details closely. Ensure mobile responsiveness for the gallery component.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Build specifications table component",
+          "description": "Create a structured, collapsible specifications table that clearly presents all product technical details.",
+          "dependencies": [
+            1
+          ],
+          "details": "Design a specifications component that organizes technical information in an easy-to-scan format. Include collapsible sections for different specification categories to prevent information overload while ensuring all details are accessible.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Implement pricing tier display system",
+          "description": "Develop a component that shows different pricing options based on quantity, features, or subscription models.",
+          "dependencies": [
+            1
+          ],
+          "details": "Create a visually clear pricing display that highlights discounts, shows price breakdowns for different quantities or options, and updates dynamically based on user selections. Include clear CTAs for each pricing tier.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Create stock status indicators",
+          "description": "Implement real-time stock availability indicators with clear messaging for different inventory states.",
+          "dependencies": [
+            1,
+            4
+          ],
+          "details": "Develop indicators that show if products are in stock, low stock, or out of stock with appropriate visual cues. Include estimated shipping times and backorder information when relevant. Ensure these indicators update in real-time based on inventory data.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Develop related products section",
+          "description": "Create a personalized recommendation system that displays relevant related products to encourage additional purchases.",
+          "dependencies": [
+            1,
+            5
+          ],
+          "details": "Implement an algorithm to suggest complementary or alternative products based on the current product being viewed. Design a visually appealing carousel or grid layout for these recommendations that appears below the main product information but above the fold when possible.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 10,
@@ -136,7 +461,60 @@
         6
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Implement Search Bar Component",
+          "description": "Design and develop the search bar UI, ensuring it is prominent, appropriately sized, and includes placeholder text for user guidance.",
+          "dependencies": [],
+          "details": "Follow best practices for discoverability and usability. Ensure the search bar is visually accessible and aligns with the overall layout.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Integrate Debounced Search Functionality",
+          "description": "Implement debouncing logic to optimize search requests and prevent excessive API calls as the user types.",
+          "dependencies": [
+            1
+          ],
+          "details": "Ensure the search bar triggers search queries only after a short delay following user input, improving performance and user experience.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Develop Search Results Page",
+          "description": "Create a dedicated page or component to display search results, supporting filtering and clear presentation of results.",
+          "dependencies": [
+            2
+          ],
+          "details": "Ensure results are easy to scan, relevant, and update dynamically based on user queries. Consider pagination or infinite scroll if needed.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Implement Search History Management",
+          "description": "Enable tracking and display of recent search queries, allowing users to revisit or reuse previous searches.",
+          "dependencies": [
+            1,
+            2
+          ],
+          "details": "Store search history locally or in user profiles, and provide UI for accessing and managing past searches.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Add Keyboard Navigation Support",
+          "description": "Ensure the search bar, suggestions, and results are fully navigable via keyboard for accessibility.",
+          "dependencies": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "details": "Implement keyboard shortcuts, focus management, and ARIA attributes to support users who rely on keyboard navigation.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 11,
@@ -165,7 +543,67 @@
         9
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Create Web App Manifest",
+          "description": "Develop a manifest.json file that defines app metadata for installation",
+          "dependencies": [],
+          "details": "Create a manifest.json file that includes app name, icons, theme colors, display mode, and start URL. This file tells browsers how your app should behave when installed on a device. Test the manifest using browser developer tools to ensure it's properly configured.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Set Up Service Worker",
+          "description": "Implement and register a service worker to enable core PWA functionality",
+          "dependencies": [
+            1
+          ],
+          "details": "Create a service worker JavaScript file that registers with the browser. Implement caching strategies for assets and API responses. Configure the service worker lifecycle events (install, activate, fetch) to handle different scenarios. Test service worker registration and functionality in browser developer tools.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Develop Offline Page Experience",
+          "description": "Create fallback content and caching strategy for offline functionality",
+          "dependencies": [
+            2
+          ],
+          "details": "Design and implement an offline fallback page. Configure the service worker to detect network status and serve cached content when offline. Implement a cache-first strategy for critical assets. Test the offline experience by disabling network connectivity in browser developer tools.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Implement Background Sync",
+          "description": "Add functionality to queue and process requests when connectivity is restored",
+          "dependencies": [
+            2,
+            3
+          ],
+          "details": "Implement the Background Sync API to queue failed requests when offline. Create a sync manager to handle pending operations when connectivity is restored. Develop a user interface to indicate sync status. Test background sync by performing actions offline and verifying they complete when connectivity returns.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Add Install Prompt Functionality",
+          "description": "Create custom install experience to encourage app installation",
+          "dependencies": [
+            1
+          ],
+          "details": "Implement code to detect when the browser's install prompt is available. Create a custom UI element to trigger the install prompt at an appropriate time in the user journey. Store user preferences regarding installation prompts. Test the install experience across different browsers and devices.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Optimize Images and Assets",
+          "description": "Implement responsive images and asset optimization for performance",
+          "dependencies": [
+            2
+          ],
+          "details": "Implement responsive image techniques using srcset and sizes attributes. Create and serve appropriately sized images for different devices. Configure the service worker to cache optimized assets efficiently. Implement lazy loading for non-critical images. Test performance improvements using Lighthouse or similar tools.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 13,
@@ -194,7 +632,74 @@
         12
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Implement Redis Caching",
+          "description": "Set up and configure Redis caching to store frequently accessed data and reduce database load.",
+          "dependencies": [],
+          "details": "Install Redis, integrate it with the backend, and identify data suitable for caching. Ensure cache invalidation strategies are in place.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Configure React Query for Optimal Data Fetching",
+          "description": "Optimize React Query settings for efficient data fetching, caching, and background updates.",
+          "dependencies": [
+            1
+          ],
+          "details": "Adjust cache times, refetch intervals, and query deduplication. Integrate with Redis cache where possible for server-side data.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Optimize JavaScript Bundle Size",
+          "description": "Analyze and reduce the size of JavaScript bundles to improve load times and performance.",
+          "dependencies": [
+            2
+          ],
+          "details": "Implement code splitting, tree shaking, and remove unused dependencies. Use tools like Webpack Bundle Analyzer.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Optimize Images",
+          "description": "Compress and serve images in modern formats, and implement lazy loading to reduce initial page load time.",
+          "dependencies": [
+            3
+          ],
+          "details": "Convert images to WebP, use responsive image sizes, and add lazy loading attributes. Use image optimization tools and CDNs for delivery[5].",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Set Up CDN for Asset Delivery",
+          "description": "Configure a Content Delivery Network (CDN) to serve static assets and images from edge locations closer to users.",
+          "dependencies": [
+            4
+          ],
+          "details": "Choose a CDN provider, configure DNS, and ensure all static assets (JS, CSS, images) are served via the CDN[5].",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Optimize CSS Delivery",
+          "description": "Minimize and optimize CSS files to reduce render-blocking resources and improve page rendering speed.",
+          "dependencies": [
+            5
+          ],
+          "details": "Remove unused CSS, use critical CSS inlining, and defer non-critical styles. Minify CSS files and consider using CSS modules or styled-components.",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "Implement Performance Monitoring",
+          "description": "Set up tools to monitor and analyze frontend performance metrics and user experience in real time.",
+          "dependencies": [],
+          "details": "Integrate tools like Google Lighthouse, Web Vitals, or custom PerformanceObserver scripts to track metrics and identify bottlenecks[4].",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 15,
@@ -209,7 +714,69 @@
         14
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "End-to-End (E2E) Testing",
+          "description": "Conduct comprehensive E2E testing to verify all user flows and system integrations function correctly",
+          "dependencies": [],
+          "details": "Set up automated test scripts that simulate real user journeys through the application. Test all critical user flows, edge cases, and error handling. Document and fix any issues discovered during testing.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Cross-Browser Testing",
+          "description": "Verify application functionality and appearance across multiple browsers and devices",
+          "dependencies": [
+            1
+          ],
+          "details": "Test the application on major browsers (Chrome, Firefox, Safari, Edge) and device types (desktop, tablet, mobile). Document any browser-specific issues and implement fixes to ensure consistent experience.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Accessibility Audit",
+          "description": "Evaluate and improve application accessibility compliance",
+          "dependencies": [
+            1
+          ],
+          "details": "Run automated accessibility tools to check WCAG compliance. Conduct manual testing with screen readers and keyboard navigation. Identify and fix accessibility issues to ensure the application is usable by people with disabilities.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Performance Testing",
+          "description": "Measure and optimize application performance under various load conditions",
+          "dependencies": [
+            1
+          ],
+          "details": "Conduct load testing, stress testing, and endurance testing. Measure response times, throughput, and resource utilization. Identify performance bottlenecks and implement optimizations.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Security Audit",
+          "description": "Identify and address security vulnerabilities before deployment",
+          "dependencies": [
+            1
+          ],
+          "details": "Perform vulnerability scanning, penetration testing, and code security review. Check for common security issues like XSS, CSRF, SQL injection, and authentication flaws. Implement security fixes and verify their effectiveness.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Production Deployment",
+          "description": "Deploy the fully tested application to the production environment",
+          "dependencies": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "details": "Prepare deployment package with all necessary code, configuration files, and resources. Update databases and run migration scripts if needed. Deploy to production servers and verify the application is functioning correctly. Monitor for any post-deployment issues and be ready for quick fixes if needed.",
+          "status": "pending"
+        }
+      ]
     }
   ]
 }
