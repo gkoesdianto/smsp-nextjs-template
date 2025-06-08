@@ -1,0 +1,58 @@
+<context>
+# Overview
+SMS Perkasa Phase 1 MVP focuses on establishing a production-ready B2B e-commerce platform for steel and building materials with a read-only product catalog, company information, and foundational infrastructure.
+
+# Core Requirements
+- Next.js 15.1.0 with TypeScript in strict mode
+- Domain-Driven Design architecture
+- Test-Driven Development practices
+- Production deployment on DigitalOcean
+- Mobile-first responsive design
+- Bilingual support (Bahasa Indonesia/English)
+</context>
+<PRD>
+# Development Tasks in Logical Order
+
+## Foundation Setup (Tasks 1-5)
+1. Initialize Next.js 15 project with TypeScript, App Router, and essential configurations
+2. Configure Git repository with branch protection and GitHub Actions CI/CD pipeline
+3. Setup code quality tools: ESLint, Prettier, Husky, and lint-staged
+4. Setup PostgreSQL database with Docker Compose for local development
+5. Implement security headers and Content Security Policy
+
+## Architecture & Testing (Tasks 6-10)
+6. Implement Domain-Driven Design folder structure
+7. Configure testing infrastructure: Jest, React Testing Library, Playwright
+8. Setup Storybook for component documentation and development
+9. Configure Playwright visual regression testing with baseline management
+10. Setup Apollo Client with GraphQL as data layer foundation
+
+## UI Foundation (Tasks 11-13)
+11. Install and configure shadcn/ui component library with Tailwind CSS
+12. Create base layout components: Header, Footer, responsive layouts
+13. Implement internationalization with next-i18next
+
+## Product Domain (Tasks 14-16)
+14. Create Product domain entities with DDD principles
+15. Build product catalog page with filtering and categories
+16. Create product detail page with specifications and gallery
+
+## Content & Features (Tasks 17-20)
+17. Build static information pages: About, Contact, FAQ, guides
+18. Implement WhatsApp Business click-to-chat integration
+19. Create SEO optimization: meta tags, structured data, sitemap
+20. Implement Progressive Web App features
+
+## Production Ready (Tasks 21-23)
+21. Setup error handling, logging, and Sentry monitoring
+22. Configure DigitalOcean deployment with environment management
+23. Implement performance monitoring with Lighthouse CI
+
+# Task Dependencies
+- Database and security must be set up early (after initial project)
+- GraphQL/Apollo before domain entities (entities use GraphQL)
+- Testing infrastructure before any feature development
+- Visual regression after Storybook setup
+- Deployment configuration depends on SEO completion
+- All tasks follow TDD approach with tests written first
+</PRD>

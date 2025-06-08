@@ -58,46 +58,46 @@ export const appConfig = {
     },
   },
 
-  // Payment configuration (Midtrans)
+  // Payment configuration (Midtrans) - Phase 2
   payment: {
     midtrans: {
-      serverKey: env.MIDTRANS_SERVER_KEY,
-      clientKey: env.MIDTRANS_CLIENT_KEY,
-      merchantId: env.MIDTRANS_MERCHANT_ID,
-      environment: env.MIDTRANS_ENVIRONMENT,
-      notificationUrl: env.MIDTRANS_NOTIFICATION_URL,
-      snapUrl: env.NEXT_PUBLIC_MIDTRANS_SNAP_URL,
+      serverKey: env.MIDTRANS_SERVER_KEY || '',
+      clientKey: env.MIDTRANS_CLIENT_KEY || '',
+      merchantId: env.MIDTRANS_MERCHANT_ID || '',
+      environment: env.MIDTRANS_ENVIRONMENT || 'sandbox',
+      notificationUrl: env.MIDTRANS_NOTIFICATION_URL || '',
+      snapUrl: env.NEXT_PUBLIC_MIDTRANS_SNAP_URL || '',
     },
   },
 
-  // Shipping providers configuration
+  // Shipping providers configuration - Phase 2
   shipping: {
     jne: {
-      apiKey: env.JNE_API_KEY,
-      apiUrl: env.JNE_API_URL,
-      accountNumber: env.JNE_ACCOUNT_NUMBER,
+      apiKey: env.JNE_API_KEY || '',
+      apiUrl: env.JNE_API_URL || '',
+      accountNumber: env.JNE_ACCOUNT_NUMBER || '',
     },
     tiki: {
-      apiKey: env.TIKI_API_KEY,
-      apiUrl: env.TIKI_API_URL,
-      agentKey: env.TIKI_AGENT_KEY,
+      apiKey: env.TIKI_API_KEY || '',
+      apiUrl: env.TIKI_API_URL || '',
+      agentKey: env.TIKI_AGENT_KEY || '',
     },
     anteraja: {
-      apiKey: env.ANTERAJA_API_KEY,
-      apiUrl: env.ANTERAJA_API_URL,
-      secretKey: env.ANTERAJA_SECRET_KEY,
+      apiKey: env.ANTERAJA_API_KEY || '',
+      apiUrl: env.ANTERAJA_API_URL || '',
+      secretKey: env.ANTERAJA_SECRET_KEY || '',
     },
   },
 
-  // Tax integration (e-Faktur)
+  // Tax integration (e-Faktur) - Phase 3
   tax: {
     efaktur: {
-      apiUrl: env.EFAKTUR_API_URL,
-      kodeAktivasi: env.EFAKTUR_KODE_AKTIVASI,
-      password: env.EFAKTUR_PASSWORD,
-      npwp: env.EFAKTUR_NPWP,
-      certificatePath: env.EFAKTUR_CERTIFICATE_PATH,
-      certificatePassword: env.EFAKTUR_CERTIFICATE_PASSWORD,
+      apiUrl: env.EFAKTUR_API_URL || '',
+      kodeAktivasi: env.EFAKTUR_KODE_AKTIVASI || '',
+      password: env.EFAKTUR_PASSWORD || '',
+      npwp: env.EFAKTUR_NPWP || '',
+      certificatePath: env.EFAKTUR_CERTIFICATE_PATH || '',
+      certificatePassword: env.EFAKTUR_CERTIFICATE_PASSWORD || '',
     },
   },
 
@@ -114,9 +114,9 @@ export const appConfig = {
       senderId: env.SMS_SENDER_ID,
     },
     whatsapp: {
-      apiUrl: env.WHATSAPP_API_URL,
-      accessToken: env.WHATSAPP_ACCESS_TOKEN,
-      phoneNumberId: env.WHATSAPP_PHONE_NUMBER_ID,
+      apiUrl: env.WHATSAPP_API_URL || '',
+      accessToken: env.WHATSAPP_ACCESS_TOKEN || '',
+      phoneNumberId: env.WHATSAPP_PHONE_NUMBER_ID || '',
     },
   },
 
@@ -136,13 +136,13 @@ export const appConfig = {
     },
   },
 
-  // Feature flags configuration
+  // Feature flags configuration - Phase 4
   featureFlags: {
     unleash: {
-      apiUrl: env.UNLEASH_API_URL,
-      apiToken: env.UNLEASH_API_TOKEN,
-      appName: env.UNLEASH_APP_NAME,
-      environment: env.UNLEASH_ENVIRONMENT,
+      apiUrl: env.UNLEASH_API_URL || '',
+      apiToken: env.UNLEASH_API_TOKEN || '',
+      appName: env.UNLEASH_APP_NAME || '',
+      environment: env.UNLEASH_ENVIRONMENT || '',
     },
   },
 
@@ -202,15 +202,15 @@ export const appConfig = {
     facebookPixelId: env.FACEBOOK_PIXEL_ID,
   },
 
-  // Indonesian business validation APIs
+  // Indonesian business validation APIs - Phase 3
   validation: {
     dukcapil: {
-      apiUrl: env.DUKCAPIL_API_URL,
-      apiKey: env.DUKCAPIL_API_KEY,
+      apiUrl: env.DUKCAPIL_API_URL || '',
+      apiKey: env.DUKCAPIL_API_KEY || '',
     },
     oss: {
-      apiUrl: env.OSS_API_URL,
-      apiKey: env.OSS_API_KEY,
+      apiUrl: env.OSS_API_URL || '',
+      apiKey: env.OSS_API_KEY || '',
     },
   },
 } as const;

@@ -1,0 +1,56 @@
+# Docker Compose for test environment
+version: '3.8'
+
+services:
+  app-test:
+    build:
+      context: ../..
+      dockerfile: .docker/development/Dockerfile
+    command: npm run test
+    volumes:
+      - ../..:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=test
+      - DATABASE_URL=postgresql://smsp:smsp_test@db-test:5432/smsp_test
+    depends_on:
+      - db-test
+
+  db-test:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_USER=smsp
+      - POSTGRES_PASSWORD=smsp_test
+      - POSTGRES_DB=smsp_test
+    tmpfs:
+      - /var/lib/postgresql/data
+
+  e2e-test:
+    build:
+      context: ../..
+      dockerfile: .docker/development/Dockerfile
+    command: npm run test:e2e
+    volumes:
+      - ../..:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=test
+      - BASE_URL=http://app-test:3000
+    depends_on:
+      - app-test
+      - db-test
+
+  visual-test:
+    build:
+      context: ../..
+      dockerfile: .docker/development/Dockerfile
+    command: npm run test:visual
+    volumes:
+      - ../..:/app
+      - /app/node_modules
+      - ../../.playwright:/app/.playwright
+    environment:
+      - NODE_ENV=test
+      - BASE_URL=http://app-test:3000
+    depends_on:
+      - app-test

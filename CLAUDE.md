@@ -1,227 +1,191 @@
 # Claude Code Project Context
 
-This document provides project-specific context and instructions for Claude Code.
+This document provides Claude Code with project-specific context and navigation to detailed documentation.
 
-## Project Overview
+## Core Principle: Documentation-First Approach
 
-This is a Next.js 15 e-commerce storefront project built with:
+**Before starting ANY task**, Claude Code MUST:
+
+1. Read the relevant documentation from the appropriate guide below
+2. Understand existing patterns and conventions from the codebase
+3. Plan implementation according to documented guidelines
+
+**After completing ANY task**, Claude Code MUST:
+
+1. Update any affected documentation
+2. Run `npm run docs:check-sync` to verify consistency
+3. Create new documentation if implementing new patterns
+
+## Documentation Navigation Guide
+
+### Essential Documentation Map
+
+- **Project Overview**: [README.md](./README.md) - Start here for project goals and quick start
+- **Project Structure**: [docs/architecture/project-structure.md](./docs/architecture/project-structure.md) - Complete DDD architecture and folder organization
+- **Development Setup**: [docs/development/setup.md](./docs/development/setup.md) - Technical stack, environment setup, all commands
+- **Testing Practices**: [docs/development/testing-guide.md](./docs/development/testing-guide.md) - TDD workflow, testing strategies, examples
+- **Visual Testing**: [docs/development/visual-testing.md](./docs/development/visual-testing.md) - Storybook and Playwright visual regression
+- **Deployment**: [docs/deployment/digitalocean-guide.md](./docs/deployment/digitalocean-guide.md) - Production deployment procedures
+- **Documentation Sync**: [docs/development/documentation-sync.md](./docs/development/documentation-sync.md) - Maintaining documentation consistency
+
+### When to Read Which Documentation
+
+| Task Type | Primary Documentation | Secondary Documentation |
+|-----------|----------------------|------------------------|
+| Adding new features | Project Structure → Testing Guide | Setup Guide (for commands) |
+| Writing tests | Testing Guide | Visual Testing (for UI) |
+| Creating components | Project Structure → Visual Testing | Testing Guide |
+| Modifying architecture | Project Structure | Documentation Sync |
+| Setting up environment | Setup Guide | README |
+| Deploying changes | Deployment Guide | Setup Guide |
+| Updating any code | Relevant guide → Documentation Sync | - |
+
+## Project Quick Reference
+
+### Tech Stack Overview
 
 - **Framework**: Next.js 15.1.0 with App Router
-- **UI Library**: React 19 with shadcn/ui components
+- **UI**: React 18 with shadcn/ui components
 - **Styling**: TailwindCSS 3.x + CSS Modules
-- **State Management**: Zustand 4.x
-- **Data Fetching**: Apollo Client 3.x for GraphQL
-- **Language**: TypeScript 5.x
-- **Package Manager**: npm
-- **Testing**: Jest + React Testing Library, Playwright for E2E
-- **Visual Testing**: Playwright visual regression, Storybook for components
+- **State**: Zustand 4.x
+- **Data**: Apollo Client 3.x for GraphQL
+- **Language**: TypeScript 5.x (NO JavaScript files allowed except for configuration files)
+- **Testing**: Jest + React Testing Library, Playwright
 - **Architecture**: Domain-Driven Design (DDD)
-- **Development Approach**: Test-Driven Development (TDD)
+- **Development**: Test-Driven Development (TDD)
 
-## Project Structure
-
-```txt
-src/
-├── app/                    # Next.js app router pages
-├── application/           # Application services layer
-├── config/               # Configuration files
-├── domains/              # DDD domain layer
-│   ├── account/
-│   ├── approval/
-│   ├── commerce/
-│   ├── compliance/
-│   ├── content/
-│   ├── logistics/
-│   ├── marketing/
-│   └── support/
-├── infrastructure/       # External services, APIs
-├── presentation/        # UI components, hooks
-└── types/              # TypeScript type definitions
-```
-
-## Development Commands
+### Essential Commands
 
 ```bash
-# Install dependencies
-npm install
+# Most frequently used commands
+npm run dev              # Start development server
+npm test                # Run tests
+npm run test:watch      # Run tests in watch mode
+npm run lint            # Check code quality
+npm run typecheck       # Check TypeScript types
+npm run test:e2e        # Run E2E tests
+npm run storybook       # Start Storybook
 
-# Run development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Run production build
-npm start
-
-# Run tests
-npm test
-
-# Run tests in watch mode
-npm run test:watch
-
-# Run tests with coverage
-npm run test:coverage
-
-# Run linting
-npm run lint
-
-# Run type checking
-npm run typecheck
-
-# Run Playwright tests
-npm run test:e2e
-
-# Run Playwright visual regression tests
-npm run test:visual
-
-# Update visual regression baselines
-npm run test:visual:update
-
-# Run Storybook locally
-npm run storybook
-
-# Build Storybook for deployment
-npm run build-storybook
+# For complete command list, see docs/development/setup.md
 ```
 
-## Test-Driven Development (TDD) Guidelines
+### Critical File Naming Conventions
 
-### TDD Workflow
+- **Files**: kebab-case with `.ts` or `.tsx` (e.g., `product-repository.ts`)
+- **Test Files**: MUST use `.spec.ts` or `.spec.tsx` suffix (e.g., `product-repository.spec.ts`)
+- **Story Files**: Use `.stories.tsx` suffix (e.g., `button.stories.tsx`)
+- **Configuration Files**: May use `.js`, `.ts`, `.mjs`, or `.cjs` extensions for compatibility (e.g., `jest.config.js`, `playwright.config.ts`)
+- **Components**: PascalCase folders (e.g., `ProductGrid/`)
+- **Types**: PascalCase (e.g., `IProductRepository`, `ProductType`)
 
-1. **Red**: Write a failing test first
-2. **Green**: Write minimal code to make the test pass
-3. **Refactor**: Improve the code while keeping tests green
+For complete naming conventions, see [Project Structure - Naming Conventions](./docs/architecture/project-structure.md#naming-conventions).
 
-### Testing Structure
+## Claude-Specific Instructions
 
-- Unit tests should be colocated with the code they test
-- Use `.test.ts` or `.spec.ts` suffix for test files
-- Integration tests go in `__tests__` directories
-- E2E tests go in `e2e/` directory at root
-- Visual regression tests go in `e2e/visual/` directory
-- Storybook stories use `.stories.ts` or `.stories.tsx` suffix
-- Visual regression baselines stored in `.playwright/screenshots/`
+### Code Style Requirements
 
-### Testing Conventions
+1. **ALWAYS write tests first** - No production code without a failing test
+2. **TypeScript only** - Never create .js files (except config files)
+3. **Follow DDD principles** - Keep domains isolated
+4. **Use absolute imports** - From `@/` prefix
+5. **Pass all checks** - Run `npm run lint` and `npm run typecheck`
+
+**Note**: Configuration files (jest.config.js, *.config.mjs, etc.) may use JavaScript for tooling compatibility.
+
+### Documentation Update Protocol
+
+When changing project structure:
+
+1. Update `docs/architecture/project-structure.md` FIRST
+2. Update other affected documentation
+3. Run `npm run docs:check-sync`
+4. Update CHANGELOG.md
+5. Commit documentation changes with code changes
+
+### Markdown Documentation Standards
+
+When writing or editing markdown documentation:
+
+1. **Link Fragments**: Include emoji characters in anchor links (e.g., `[🎯 Overview](#-overview)` not `[🎯 Overview](#overview)`)
+2. **Blank Lines**: Always add blank lines:
+   - After headings before lists
+   - Around lists (before and after)
+3. **Trailing Spaces**: Remove trailing spaces (except for intentional line breaks with 2 spaces)
+4. **File Ending**: Ensure files end with a single newline character
+5. **Run Linting**: Check markdown with your editor's linter before committing
+
+### Important Behavioral Notes
+
+- **Never write production code without a failing test first**
+- **Never create documentation unless explicitly requested**
+- **Always check existing patterns before implementing new ones**
+- **Use the Task tool for complex searches to reduce context usage**
+- **Run lint and typecheck after making changes**
+
+### Quick Architecture Reference
+
+The project follows Domain-Driven Design with these layers:
+
+- **Domain Layer** (`src/domains/`) - Business logic, entities, value objects
+- **Application Layer** (`src/application/`) - Use cases, orchestration
+- **Infrastructure Layer** (`src/infrastructure/`) - External services, repositories
+- **Presentation Layer** (`src/presentation/`) - UI components, pages
+
+For detailed architecture, see [Project Structure](./docs/architecture/project-structure.md).
+
+### Infrastructure Configuration Usage
+
+When working with infrastructure components, use the configuration service:
 
 ```typescript
-// Example test structure
-describe('EntityName', () => {
-  describe('methodName', () => {
-    it('should handle specific scenario', () => {
-      // Arrange
-      // Act
-      // Assert
-    });
-  });
-});
+import { configurationService } from '@infrastructure/config';
 ```
 
-### What to Test
+See [Project Structure - Infrastructure Configuration](./docs/architecture/project-structure.md#infrastructure-configuration-management) for details.
 
-- **Domain Layer**: Test all business logic, entities, value objects
-- **Application Layer**: Test service orchestration and use cases
-- **Infrastructure Layer**: Mock external dependencies, test adapters
-- **Presentation Layer**: Test component behavior, not implementation
-- **Visual Regression**: Test UI consistency across changes
-- **Component Stories**: Document and test all component states
+### Testing Quick Reference
 
-## Visual Testing Guidelines
+Follow TDD cycle: Red → Green → Refactor
 
-### Playwright Visual Regression
+- Write test first (it should fail)
+- Write minimal code to pass
+- Refactor while keeping tests green
 
-1. **Baseline Management**:
-   - Baselines stored in `.playwright/screenshots/`
-   - Update baselines with `npm run test:visual:update`
-   - Separate baselines per viewport (desktop, tablet, mobile)
-   - Review visual diffs before accepting changes
+For complete testing guidelines, see [Testing Guide](./docs/development/testing-guide.md).
 
-2. **Visual Test Structure**:
+### Feature Flag Usage
 
-   ```typescript
-   test('homepage visual regression', async ({ page }) => {
-     await page.goto('/');
-     await expect(page).toHaveScreenshot('homepage.png');
-   });
-   ```
+```typescript
+import { isCommerceFeatureEnabled } from '@/config/features';
 
-3. **Viewport Testing**:
-   - Desktop: 1920x1080
-   - Tablet: 768x1024
-   - Mobile: 375x667
+if (isCommerceFeatureEnabled('productCatalog')) {
+  // Feature is enabled
+}
+```
 
-### Storybook Component Documentation
+For feature flag details, see [Setup Guide - Feature Development](./docs/development/setup.md#feature-development).
 
-1. **Story Structure**:
+## 12-Factor App Compliance
 
-   ```typescript
-   export default {
-     title: 'Components/Button',
-     component: Button,
-     parameters: {
-       docs: {
-         description: {
-           component: 'Base button component with multiple variants'
-         }
-       }
-     }
-   };
-   ```
+This project follows all 12 factors:
 
-2. **Story Best Practices**:
-   - Include all component states (default, loading, error, disabled)
-   - Add controls for interactive props
-   - Document accessibility requirements
-   - Include usage examples
+1. **Codebase**: Single codebase in Git
+2. **Dependencies**: Explicitly declared in package.json
+3. **Config**: Environment-based with validation
+4. **Backing Services**: Treated as attached resources
+5. **Build, Release, Run**: Docker-based separation
+6. **Processes**: Stateless application design
+7. **Port Binding**: Self-contained Next.js server
+8. **Concurrency**: Horizontal scaling ready
+9. **Disposability**: Fast startup, graceful shutdown
+10. **Dev/Prod Parity**: Docker ensures consistency
+11. **Logs**: Structured logging to stdout
+12. **Admin Processes**: Scripts in `scripts/` directory
 
-3. **Component Categories**:
-   - `Components/` - Reusable UI components
-   - `Features/` - Feature-specific components
-   - `Layouts/` - Layout components
-   - `Pages/` - Page-level components
+## Final Reminders
 
-## Key Technologies
-
-- **Next.js 15**: React framework with App Router
-- **TypeScript**: Type-safe JavaScript
-- **Testing**: Jest + React Testing Library
-- **Visual Testing**: Playwright + Storybook
-- **Tailwind CSS**: Utility-first CSS framework
-- **shadcn/ui**: Re-usable UI components
-- **React 19**: Latest React features
-
-## File Naming
-
-- **Files**: kebab-case (e.g., `product-repository.ts`)
-- **Directories**: kebab-case (e.g., `value-objects/`)
-- **Components**: PascalCase folders (e.g., `ProductGrid/`)
-- **Types**: PascalCase for interfaces and types (e.g., `IProductRepository`, `ProductType`)
-
-## Code Style Guidelines
-
-1. **Always write tests first** following TDD principles
-2. Use TypeScript for all new files
-3. Follow DDD principles for domain logic
-4. Keep components in the presentation layer
-5. Use absolute imports from `@/` prefix
-6. Follow existing naming conventions
-7. Ensure all code passes linting and type checking
-8. Maintain high test coverage (aim for >80%)
-
-## Important Notes
-
-- This is a clean architecture project following DDD principles
-- Each domain is isolated and should not depend on other domains directly
-- Use application services for orchestrating cross-domain operations
-- Infrastructure layer handles all external dependencies
-- **Never write production code without a failing test first**
-- Tests should be fast, isolated, and deterministic
-- Mock external dependencies in unit tests
-- Use integration tests sparingly for critical paths
-- **Visual Testing Requirements**:
-  - All new components must have Storybook stories
-  - Visual regression tests required for all user-facing changes
-  - Review visual diffs before merging PRs
-  - Update baselines only for intentional design changes
-- **Future Enhancement**: Chromatic integration planned when project scales
+1. **Read documentation before acting** - This is not optional
+2. **Keep documentation updated** - Part of every task
+3. **Follow existing patterns** - Check codebase for examples
+4. **Test everything** - TDD is mandatory
+5. **Reference, don't duplicate** - Point to docs for details
