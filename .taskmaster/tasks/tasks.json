@@ -9,7 +9,59 @@
       "priority": "high",
       "dependencies": [],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Repository Setup",
+          "description": "Initialize a new Git repository and create the base Next.js project",
+          "dependencies": [],
+          "details": "Create a new directory for the project, initialize Git repository, and use create-next-app to bootstrap the Next.js application with 'npx create-next-app@latest project-name --use-npm'",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Next.js Configuration",
+          "description": "Configure Next.js settings and environment variables",
+          "dependencies": [
+            1
+          ],
+          "details": "Set up next.config.js with appropriate settings, create environment files (.env.local, .env.development, .env.production), and configure the development server settings",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "TypeScript Setup",
+          "description": "Configure TypeScript for the project",
+          "dependencies": [
+            1
+          ],
+          "details": "Ensure TypeScript is properly configured, update tsconfig.json with project-specific settings, and create type definitions for project components",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Linting and Formatting Tools",
+          "description": "Set up ESLint, Prettier, and other code quality tools",
+          "dependencies": [
+            1,
+            3
+          ],
+          "details": "Install and configure ESLint with appropriate plugins, set up Prettier for code formatting, create configuration files (.eslintrc.js, .prettierrc), and add pre-commit hooks with Husky",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Folder Structure Creation",
+          "description": "Establish project folder structure following Domain-Driven Design principles",
+          "dependencies": [
+            1,
+            2,
+            3
+          ],
+          "details": "Create folders for components, pages, features, services, utils, hooks, contexts, and domain models according to DDD principles, and set up index files for clean imports",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 2,
@@ -100,7 +152,58 @@
         1
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Install and Configure shadcn/ui",
+          "description": "Set up the shadcn/ui component library in your project using the CLI tool",
+          "dependencies": [],
+          "details": "Run 'npx shadcn-ui init' to install dependencies, set up Tailwind CSS, and configure the cn utility. For Vite projects, create the project first with 'npx create-next-app' or set up a React app with Vite, then run the shadcn/ui initialization command.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Configure Tailwind CSS",
+          "description": "Ensure Tailwind CSS is properly configured to work with shadcn/ui components",
+          "dependencies": [
+            1
+          ],
+          "details": "Update the index.css file with Tailwind directives, create a jsconfig.json file for path aliases, and update the Vite configuration file (vite.config.js) to support the required features. Install any additional Tailwind plugins needed for the design system.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Implement Design Token System",
+          "description": "Create and configure design tokens for consistent styling across components",
+          "dependencies": [
+            2
+          ],
+          "details": "Define design tokens for colors, typography, spacing, and other design variables in a centralized location. Integrate these tokens with Tailwind's configuration to ensure they're accessible throughout the component library.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Set Up Storybook Integration",
+          "description": "Install and configure Storybook to showcase and document components",
+          "dependencies": [
+            2
+          ],
+          "details": "Install Storybook, set up the necessary configuration files, and ensure Tailwind CSS works properly within the Storybook environment. Create a basic structure for component stories and documentation.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Create Base Components",
+          "description": "Develop foundational components using shadcn/ui and custom design tokens",
+          "dependencies": [
+            1,
+            2,
+            3
+          ],
+          "details": "Use the shadcn/ui CLI to add initial components (e.g., 'npx shadcn-ui add button'). Customize these components according to your design system requirements, ensuring they utilize the established design tokens and follow consistent patterns.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 4,
@@ -200,7 +303,46 @@
         3
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Header Implementation",
+          "description": "Create a responsive header component with navigation elements",
+          "dependencies": [],
+          "details": "Develop the header component with logo placement, primary navigation menu, and responsive behavior. Include search functionality and user account access if needed. Ensure proper styling with CSS for both desktop and mobile views.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Footer Creation",
+          "description": "Design and implement the website footer with necessary sections",
+          "dependencies": [],
+          "details": "Create a structured footer with sections for contact information, site navigation links, social media icons, and copyright information. Implement responsive grid layout to ensure proper display across all device sizes.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Layout Wrapper Development",
+          "description": "Build the main layout wrapper to contain and organize page content",
+          "dependencies": [
+            1,
+            2
+          ],
+          "details": "Develop a component-based layout wrapper that properly positions the header, main content area, and footer. Implement CSS grid or flexbox for responsive behavior. Create reusable layout components that can be used across different page templates.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Mobile Navigation Functionality",
+          "description": "Implement collapsible mobile navigation with touch interactions",
+          "dependencies": [
+            1,
+            3
+          ],
+          "details": "Create a hamburger menu toggle for small screens that reveals navigation options. Implement smooth animations for menu transitions. Ensure proper touch target sizes and accessibility features for mobile users. Test across various device sizes.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 6,
@@ -279,7 +421,56 @@
         6
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Hero Section Creation",
+          "description": "Design and implement the homepage hero section, including prominent imagery, clear value proposition, and a primary call-to-action (CTA) above the fold.",
+          "dependencies": [],
+          "details": "Ensure the hero section is visually striking, aligns with the brand, and follows best practices for visual hierarchy and accessibility. Include alt text for images and ensure the CTA is prominent and accessible.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Product Carousel Development",
+          "description": "Develop a product carousel using Swiper.js to showcase featured or popular products, supporting responsive design and accessibility.",
+          "dependencies": [
+            1
+          ],
+          "details": "Implement Swiper.js for smooth transitions, add product images, titles, prices, and ratings. Ensure keyboard navigation and screen reader compatibility. Integrate lazy loading for carousel images to optimize performance.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Category Grid Implementation",
+          "description": "Create a visually distinct grid section displaying product categories with images and labels for easy navigation.",
+          "dependencies": [
+            2
+          ],
+          "details": "Design the grid to be scannable and accessible, using clear images and text. Ensure adequate white space and visual separation from other sections. Add alt text and keyboard navigation support.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Trust Indicators Section",
+          "description": "Implement a section highlighting trust indicators such as customer reviews, security badges, and guarantees.",
+          "dependencies": [
+            3
+          ],
+          "details": "Display trust signals in a visually distinct block, using icons and concise text. Ensure the section is accessible and does not clutter the page. Place it strategically to reinforce credibility before key conversion points.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Performance Optimization",
+          "description": "Optimize homepage performance by implementing lazy loading, minifying HTML, and ensuring fast load times across all sections.",
+          "dependencies": [
+            4
+          ],
+          "details": "Audit the homepage for unnecessary elements, enable lazy loading for images (especially in carousel and category grid), and minify HTML/CSS/JS. Test load times and accessibility to ensure a smooth user experience.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 8,
@@ -528,7 +719,42 @@
         6
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Create About Us page",
+          "description": "Implement a static About Us page with company information, team details, and mission statement",
+          "dependencies": [],
+          "details": "Use HTML for structure and CSS for styling. Include sections for company history, team member profiles with photos, and mission/vision statements. Ensure responsive design for mobile compatibility.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Develop Contact page with form",
+          "description": "Build a Contact page with a functional form for user inquiries",
+          "dependencies": [],
+          "details": "Create HTML structure with form elements including name, email, subject, and message fields. Implement client-side validation using JavaScript. Style the form with CSS for user-friendly interface. Include contact information and location map.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Implement FAQ page with collapsible sections",
+          "description": "Create an FAQ page with expandable/collapsible question and answer sections",
+          "dependencies": [],
+          "details": "Structure the page with HTML for FAQ content. Use JavaScript to implement the collapsible functionality. Style with CSS for visual cues on expandable sections. Organize FAQs by categories for better user navigation.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Set up email submission handling",
+          "description": "Implement backend functionality to process form submissions and send emails",
+          "dependencies": [
+            2
+          ],
+          "details": "Create a server-side script to handle form data from the Contact page. Implement email sending functionality using appropriate libraries or services. Add confirmation messages for successful submissions and error handling for failed attempts. Set up form data validation on the server side.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 12,
@@ -618,7 +844,56 @@
         9
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Implement Dynamic Meta Tags",
+          "description": "Develop and integrate logic to generate dynamic meta tags (title, description, keywords) for all relevant page types, ensuring content is unique and optimized for SEO.",
+          "dependencies": [],
+          "details": "Meta tags should be generated based on page content and context, supporting dynamic routes and templates.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Add Structured Data Markup",
+          "description": "Integrate structured data (e.g., JSON-LD with Schema.org) into page templates to help search engines understand the content and improve eligibility for rich results.",
+          "dependencies": [
+            1
+          ],
+          "details": "Follow Google and Schema.org guidelines for structured data. Ensure markup is dynamic and reflects the actual page content, such as products, articles, or events.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Generate and Maintain XML Sitemap",
+          "description": "Create an automated process to generate and update an XML sitemap that includes all indexable pages, ensuring search engines can efficiently crawl the site.",
+          "dependencies": [
+            1
+          ],
+          "details": "Sitemap should be updated dynamically as content changes and submitted to search engines as needed.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Configure robots.txt File",
+          "description": "Set up and maintain a robots.txt file to control search engine crawler access to specific site sections, balancing crawl efficiency and privacy.",
+          "dependencies": [
+            3
+          ],
+          "details": "Ensure robots.txt allows crawling of important pages and blocks sensitive or duplicate content as appropriate.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Implement Social Sharing Meta Tags",
+          "description": "Add Open Graph and Twitter Card meta tags to all relevant pages to optimize how content appears when shared on social media platforms.",
+          "dependencies": [
+            1
+          ],
+          "details": "Meta tags should be dynamically generated to reflect the page's title, description, image, and URL for enhanced social sharing.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 14,

@@ -9,3 +9,35 @@ Build hero section with company tagline, value proposition, and CTA button. Impl
 
 # Test Strategy:
 Test hero section loads within 2 seconds, carousel displays 6-8 products with smooth transitions, category grid navigates correctly, and page achieves Lighthouse score > 90.
+
+# Subtasks:
+## 1. Hero Section Creation [pending]
+### Dependencies: None
+### Description: Design and implement the homepage hero section, including prominent imagery, clear value proposition, and a primary call-to-action (CTA) above the fold.
+### Details:
+Ensure the hero section is visually striking, aligns with the brand, and follows best practices for visual hierarchy and accessibility. Include alt text for images and ensure the CTA is prominent and accessible.
+
+## 2. Product Carousel Development [pending]
+### Dependencies: 7.1
+### Description: Develop a product carousel using Swiper.js to showcase featured or popular products, supporting responsive design and accessibility.
+### Details:
+Implement Swiper.js for smooth transitions, add product images, titles, prices, and ratings. Ensure keyboard navigation and screen reader compatibility. Integrate lazy loading for carousel images to optimize performance.
+
+## 3. Category Grid Implementation [pending]
+### Dependencies: 7.2
+### Description: Create a visually distinct grid section displaying product categories with images and labels for easy navigation.
+### Details:
+Design the grid to be scannable and accessible, using clear images and text. Ensure adequate white space and visual separation from other sections. Add alt text and keyboard navigation support.
+
+## 4. Trust Indicators Section [pending]
+### Dependencies: 7.3
+### Description: Implement a section highlighting trust indicators such as customer reviews, security badges, and guarantees.
+### Details:
+Display trust signals in a visually distinct block, using icons and concise text. Ensure the section is accessible and does not clutter the page. Place it strategically to reinforce credibility before key conversion points.
+
+## 5. Performance Optimization [pending]
+### Dependencies: 7.4
+### Description: Optimize homepage performance by implementing lazy loading, minifying HTML, and ensuring fast load times across all sections.
+### Details:
+Audit the homepage for unnecessary elements, enable lazy loading for images (especially in carousel and category grid), and minify HTML/CSS/JS. Test load times and accessibility to ensure a smooth user experience.
+

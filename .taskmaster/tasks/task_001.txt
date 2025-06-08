@@ -9,3 +9,35 @@ Initialize Git repository with comprehensive .gitignore. Set up Next.js 15.1.0 w
 
 # Test Strategy:
 Verify project builds without errors, TypeScript compilation passes, linting rules enforce, and pre-commit hooks prevent bad commits. Test hot reload and development server startup.
+
+# Subtasks:
+## 1. Repository Setup [pending]
+### Dependencies: None
+### Description: Initialize a new Git repository and create the base Next.js project
+### Details:
+Create a new directory for the project, initialize Git repository, and use create-next-app to bootstrap the Next.js application with 'npx create-next-app@latest project-name --use-npm'
+
+## 2. Next.js Configuration [pending]
+### Dependencies: 1.1
+### Description: Configure Next.js settings and environment variables
+### Details:
+Set up next.config.js with appropriate settings, create environment files (.env.local, .env.development, .env.production), and configure the development server settings
+
+## 3. TypeScript Setup [pending]
+### Dependencies: 1.1
+### Description: Configure TypeScript for the project
+### Details:
+Ensure TypeScript is properly configured, update tsconfig.json with project-specific settings, and create type definitions for project components
+
+## 4. Linting and Formatting Tools [pending]
+### Dependencies: 1.1, 1.3
+### Description: Set up ESLint, Prettier, and other code quality tools
+### Details:
+Install and configure ESLint with appropriate plugins, set up Prettier for code formatting, create configuration files (.eslintrc.js, .prettierrc), and add pre-commit hooks with Husky
+
+## 5. Folder Structure Creation [pending]
+### Dependencies: 1.1, 1.2, 1.3
+### Description: Establish project folder structure following Domain-Driven Design principles
+### Details:
+Create folders for components, pages, features, services, utils, hooks, contexts, and domain models according to DDD principles, and set up index files for clean imports
+
