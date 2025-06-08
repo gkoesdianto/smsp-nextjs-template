@@ -1,55 +1,55 @@
 # Task ID: 14
-# Title: Create Product domain entities with DDD principles
+# Title: Performance Optimization and Caching Implementation
 # Status: pending
-# Dependencies: 6, 10
+# Dependencies: 4, 12
 # Priority: high
-# Description: Implement Product domain entities, value objects, and repository interfaces following DDD
+# Description: Optimize application performance with caching strategies and bundle optimization
 # Details:
-Create Product entity with properties: id, name, description, category, specifications, images, price, availability. Implement ProductCategory value object with steel/building material categories. Create ProductSpecification value object for technical details. Define IProductRepository interface with methods: findById, findByCategory, search, getAll. Implement domain events for product updates.
+Implement Redis caching for API responses with TTL strategies (products: 1h, inventory: 5min). Add React Query cache configuration with stale-while-revalidate pattern. Optimize JavaScript bundles using Next.js bundle analyzer and dynamic imports. Implement image optimization with next/image, WebP format, and responsive sizes. Add CDN configuration for static assets. Implement critical CSS inlining for above-fold content. Configure compression middleware (gzip/brotli). Add performance monitoring with Web Vitals tracking.
 
 # Test Strategy:
-Write unit tests for entity validation, value object immutability, domain logic correctness, and repository interface contracts.
+Test First Contentful Paint < 1.5s, Time to Interactive < 3.5s, Cumulative Layout Shift < 0.1, JavaScript bundle < 200KB, and Lighthouse score > 90 across all categories.
 
 # Subtasks:
-## 1. Define Product Entity [pending]
+## 1. Implement Redis Caching [pending]
 ### Dependencies: None
-### Description: Create the Product entity with core attributes, behaviors, and business rules following DDD principles
+### Description: Set up and configure Redis caching to store frequently accessed data and reduce database load.
 ### Details:
-Identify essential attributes and behaviors of the Product entity. Implement invariants and business rules within the entity. Ensure the entity has a unique identity and encapsulates domain logic. Use ubiquitous language in naming conventions.
+Install Redis, integrate it with the backend, and identify data suitable for caching. Ensure cache invalidation strategies are in place.
 
-## 2. Create Value Objects [pending]
+## 2. Configure React Query for Optimal Data Fetching [pending]
 ### Dependencies: 14.1
-### Description: Identify and implement value objects related to the Product entity
+### Description: Optimize React Query settings for efficient data fetching, caching, and background updates.
 ### Details:
-Identify attributes that should be value objects (immutable, no identity). Implement value objects for concepts like price, dimensions, weight, etc. Ensure value objects are immutable and validate their state upon creation. Define equality based on attribute values rather than identity.
+Adjust cache times, refetch intervals, and query deduplication. Integrate with Redis cache where possible for server-side data.
 
-## 3. Implement Repository Interface [pending]
-### Dependencies: 14.1, 14.2
-### Description: Design and implement the repository interface for Product persistence
+## 3. Optimize JavaScript Bundle Size [pending]
+### Dependencies: 14.2
+### Description: Analyze and reduce the size of JavaScript bundles to improve load times and performance.
 ### Details:
-Define repository interface with methods for CRUD operations. Ensure the repository abstracts persistence details from the domain. Include methods for querying products based on domain-specific criteria. Follow the Repository pattern principles from DDD.
+Implement code splitting, tree shaking, and remove unused dependencies. Use tools like Webpack Bundle Analyzer.
 
-## 4. Add Domain Events [pending]
-### Dependencies: 14.1
-### Description: Implement domain events for significant state changes in the Product entity
-### Details:
-Identify key state changes that should trigger domain events. Create event classes for each significant domain occurrence. Implement event publishing mechanism within the Product entity. Ensure events carry all necessary information about what happened.
-
-## 5. Write Unit Tests for Entity and Value Objects [pending]
-### Dependencies: 14.1, 14.2
-### Description: Create comprehensive unit tests for the Product entity and its associated value objects
-### Details:
-Test entity creation with valid and invalid parameters. Verify business rules and invariants are enforced. Test value object immutability and equality comparison. Ensure all domain logic behaves as expected under various scenarios.
-
-## 6. Write Integration Tests for Repository [pending]
+## 4. Optimize Images [pending]
 ### Dependencies: 14.3
-### Description: Develop integration tests to verify the repository implementation works correctly
+### Description: Compress and serve images in modern formats, and implement lazy loading to reduce initial page load time.
 ### Details:
-Test CRUD operations through the repository interface. Verify query methods return expected results. Test transaction handling and concurrency scenarios. Ensure the repository correctly persists and retrieves domain objects with their full state.
+Convert images to WebP, use responsive image sizes, and add lazy loading attributes. Use image optimization tools and CDNs for delivery[5].
 
-## 7. Verify DDD Compliance [pending]
-### Dependencies: 14.1, 14.2, 14.3, 14.4, 14.5, 14.6
-### Description: Review the implementation to ensure it adheres to DDD principles and patterns
+## 5. Set Up CDN for Asset Delivery [pending]
+### Dependencies: 14.4
+### Description: Configure a Content Delivery Network (CDN) to serve static assets and images from edge locations closer to users.
 ### Details:
-Check that ubiquitous language is used consistently. Verify proper separation of bounded contexts if applicable. Ensure entities, value objects, and repositories follow DDD patterns. Review for proper encapsulation of domain logic within the domain layer.
+Choose a CDN provider, configure DNS, and ensure all static assets (JS, CSS, images) are served via the CDN[5].
+
+## 6. Optimize CSS Delivery [pending]
+### Dependencies: 14.5
+### Description: Minimize and optimize CSS files to reduce render-blocking resources and improve page rendering speed.
+### Details:
+Remove unused CSS, use critical CSS inlining, and defer non-critical styles. Minify CSS files and consider using CSS modules or styled-components.
+
+## 7. Implement Performance Monitoring [pending]
+### Dependencies: None
+### Description: Set up tools to monitor and analyze frontend performance metrics and user experience in real time.
+### Details:
+Integrate tools like Google Lighthouse, Web Vitals, or custom PerformanceObserver scripts to track metrics and identify bottlenecks[4].
 

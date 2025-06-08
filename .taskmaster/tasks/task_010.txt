@@ -1,55 +1,43 @@
 # Task ID: 10
-# Title: Setup Apollo Client with GraphQL foundation
+# Title: Implement Product Search with Instant Results
 # Status: pending
-# Dependencies: 4, 6
-# Priority: high
-# Description: Configure Apollo Client 3.8 for GraphQL data management with caching and error handling
+# Dependencies: 4, 5, 6
+# Priority: medium
+# Description: Add search functionality with debouncing and search history
 # Details:
-Install @apollo/client@3.8.8, graphql@16.8.1, @graphql-codegen/cli@5.0.0. Configure Apollo Client with InMemoryCache, error handling, and authentication context. Setup GraphQL Code Generator with TypeScript plugin for type-safe queries. Create Apollo Provider wrapper and custom hooks for data fetching. Configure cache policies and error boundaries.
+Create search bar component in header with autocomplete dropdown. Implement instant search using useDebounce hook (300ms delay) to prevent excessive API calls. Build search results page with highlighting of matched terms. Add search history management using localStorage with 10-item limit. Create empty state component for no results. Implement search suggestions based on popular queries. Use Fuse.js 7.x for client-side fuzzy search as fallback. Add keyboard navigation (arrow keys, enter, escape) for accessibility.
 
 # Test Strategy:
-Verify Apollo Client connects successfully, GraphQL queries execute correctly, caching works as expected, and error handling manages network failures gracefully.
+Verify search results appear within 500ms, debouncing prevents excessive requests, search history persists across sessions, empty states display appropriately, and keyboard navigation works correctly.
 
 # Subtasks:
-## 1. Install Apollo Client dependencies [pending]
+## 1. Implement Search Bar Component [pending]
 ### Dependencies: None
-### Description: Install the required packages for Apollo Client integration with React
+### Description: Design and develop the search bar UI, ensuring it is prominent, appropriately sized, and includes placeholder text for user guidance.
 ### Details:
-Run 'npm install @apollo/client graphql' to install the core Apollo Client package and GraphQL dependency. These are the fundamental packages needed to work with GraphQL in a React application.
+Follow best practices for discoverability and usability. Ensure the search bar is visually accessible and aligns with the overall layout.
 
-## 2. Initialize ApolloClient instance [pending]
+## 2. Integrate Debounced Search Functionality [pending]
 ### Dependencies: 10.1
-### Description: Create and configure the Apollo Client with URI and cache settings
+### Description: Implement debouncing logic to optimize search requests and prevent excessive API calls as the user types.
 ### Details:
-Import necessary components from '@apollo/client' and create a new ApolloClient instance with configuration for the GraphQL server URI and InMemoryCache setup. This establishes the connection to your GraphQL endpoint.
+Ensure the search bar triggers search queries only after a short delay following user input, improving performance and user experience.
 
-## 3. Set up Apollo Provider [pending]
+## 3. Develop Search Results Page [pending]
 ### Dependencies: 10.2
-### Description: Wrap the React application with ApolloProvider to enable GraphQL throughout the component tree
+### Description: Create a dedicated page or component to display search results, supporting filtering and clear presentation of results.
 ### Details:
-Import ApolloProvider from '@apollo/client' and wrap your main App component with it, passing the client instance as a prop. This makes the Apollo Client available throughout your React component tree.
+Ensure results are easy to scan, relevant, and update dynamically based on user queries. Consider pagination or infinite scroll if needed.
 
-## 4. Configure error handling [pending]
-### Dependencies: 10.2
-### Description: Implement error handling strategies for GraphQL operations
+## 4. Implement Search History Management [pending]
+### Dependencies: 10.1, 10.2
+### Description: Enable tracking and display of recent search queries, allowing users to revisit or reuse previous searches.
 ### Details:
-Set up error policies in the ApolloClient configuration and implement error handling in components using Apollo hooks. Create standardized error handling patterns for query and mutation errors.
+Store search history locally or in user profiles, and provide UI for accessing and managing past searches.
 
-## 5. Set up GraphQL code generation [pending]
-### Dependencies: 10.1
-### Description: Configure and implement code generation for GraphQL operations
+## 5. Add Keyboard Navigation Support [pending]
+### Dependencies: 10.1, 10.2, 10.3, 10.4
+### Description: Ensure the search bar, suggestions, and results are fully navigable via keyboard for accessibility.
 ### Details:
-Install and configure a GraphQL code generator to automatically create TypeScript types from your GraphQL schema and operations. This improves type safety and developer experience when working with GraphQL data.
-
-## 6. Implement custom cache policies [pending]
-### Dependencies: 10.2
-### Description: Configure cache policies for different types of data
-### Details:
-Define type policies and field policies in the InMemoryCache configuration to control how different types of data are cached and merged. This optimizes performance and ensures data consistency across the application.
-
-## 7. Verify Apollo Client integration [pending]
-### Dependencies: 10.3, 10.4, 10.5, 10.6
-### Description: Test the Apollo Client setup with a sample query
-### Details:
-Create a test component that uses the useQuery hook to fetch data from your GraphQL API. Implement loading and error states, and verify that data is correctly displayed when the query completes successfully.
+Implement keyboard shortcuts, focus management, and ARIA attributes to support users who rely on keyboard navigation.
 

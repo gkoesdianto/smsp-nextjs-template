@@ -1,49 +1,43 @@
 # Task ID: 6
-# Title: Implement Domain-Driven Design folder structure
+# Title: Implement Internationalization (i18n) System
 # Status: pending
-# Dependencies: 1
-# Priority: high
-# Description: Create DDD-compliant folder structure with clear domain boundaries and separation of concerns
+# Dependencies: 1, 5
+# Priority: medium
+# Description: Set up bilingual support for Indonesian and English content
 # Details:
-Create folder structure: src/domains/{product,company,shared}/entities, src/domains/{product,company,shared}/repositories, src/domains/{product,company,shared}/services, src/infrastructure/{database,external}, src/application/{use-cases,dto}, src/presentation/{components,pages}. Setup barrel exports (index.ts) for each domain. Create domain interfaces and abstract classes.
+Install next-i18next 15.x compatible with Next.js 15 App Router. Configure i18n routing for /id and /en locales. Create translation files for common UI elements, navigation, and static content. Implement useTranslation hook usage throughout components. Set up number and date formatting with Intl API for Indonesian locale (IDR currency, dd/mm/yyyy dates). Create language switcher component with smooth transitions. Configure locale detection from browser preferences and URL. Prepare RTL support structure for future Arabic/Hebrew languages.
 
 # Test Strategy:
-Verify folder structure follows DDD principles, imports respect domain boundaries, and circular dependencies are avoided using dependency analysis tools.
+Verify language switching works without page reload, all text displays in correct language, number/date formatting matches locale expectations, and URL routing includes locale prefix.
 
 # Subtasks:
-## 1. Create domain folders based on bounded contexts [pending]
+## 1. Set Up next-i18next in Next.js Project [pending]
 ### Dependencies: None
-### Description: Identify and create separate folders for each bounded context in the domain model
+### Description: Install next-i18next and its peer dependencies, and configure the Next.js app for i18n support by creating the necessary configuration files.
 ### Details:
-Create a folder structure that reflects the domain model rather than technical concerns. Each bounded context should have its own folder (e.g., UserManagement, ContentManagement, etc.). This approach follows the 'Screaming Architecture' principle where the structure communicates the purpose of the application.
+Run 'npm install next-i18next react-i18next i18next'. Create 'next-i18next.config.js' and update 'next.config.js' to include i18n settings such as supported locales and default locale.
 
-## 2. Set up domain entities and value objects [pending]
+## 2. Create Translation Files [pending]
 ### Dependencies: 6.1
-### Description: Define core domain entities and value objects within each bounded context
+### Description: Set up the directory structure for translation files and add JSON files for each supported language containing key-value pairs for translatable strings.
 ### Details:
-Within each domain folder, create the necessary domain entities and value objects that represent the core business concepts. These should encapsulate business rules and maintain invariants. Focus on modeling the domain accurately rather than technical concerns.
+Create a 'locales' directory at the project root. Inside, add language folders (e.g., 'en', 'fr') and corresponding JSON files (e.g., 'common.json') with translation keys and values.
 
-## 3. Implement domain repositories and services [pending]
-### Dependencies: 6.2
-### Description: Create repository interfaces and domain services for each bounded context
+## 3. Implement Locale Detection [pending]
+### Dependencies: 6.1
+### Description: Configure automatic locale detection using Next.js routing and middleware to extract the language from the URL or browser settings.
 ### Details:
-Add repository interfaces within each domain folder to define how entities are persisted and retrieved. Create domain services to handle complex business operations that don't naturally fit within entities. Ensure these components focus purely on domain logic without infrastructure concerns.
+Use Next.js hooks (e.g., useParams) for client-side locale extraction and middleware for server-side detection. Ensure the app responds to locale changes in the URL and sets the correct language context.
 
-## 4. Configure infrastructure layer [pending]
+## 4. Build Language Switcher Component [pending]
+### Dependencies: 6.2, 6.3
+### Description: Develop a UI component that allows users to switch between available languages, updating the locale and reloading translations as needed.
+### Details:
+Create a React component that lists supported languages and updates the URL or locale context when a new language is selected. Ensure it integrates with next-i18next and triggers re-rendering with the new locale.
+
+## 5. Implement Number and Date Formatting [pending]
 ### Dependencies: 6.3
-### Description: Implement concrete repository classes and external service integrations
+### Description: Add logic to format numbers and dates according to the active locale using appropriate libraries or JavaScript APIs.
 ### Details:
-Create an infrastructure layer that implements the repository interfaces defined in the domain layer. This layer should handle database connections, external API calls, and other technical concerns. Keep this separate from domain logic to maintain clean separation of concerns.
-
-## 5. Set up application and presentation layers [pending]
-### Dependencies: 6.3, 6.4
-### Description: Create application services, DTOs, and controllers/UI components
-### Details:
-Develop the application layer to coordinate between domain and infrastructure layers. Implement use cases as application services, create DTOs for data transfer, and set up controllers or UI components in the presentation layer that interact with the application services.
-
-## 6. Add barrel exports and verify bounded context boundaries [pending]
-### Dependencies: 6.1, 6.2, 6.3, 6.4, 6.5
-### Description: Create index files for exports and ensure proper separation between contexts
-### Details:
-Add barrel exports (index files) in each folder to simplify imports. Verify that bounded contexts are properly separated with clear boundaries, and that cross-context communication happens through well-defined interfaces. Ensure that the folder structure accurately reflects the domain model and facilitates maintainability.
+Use Intl.NumberFormat and Intl.DateTimeFormat or similar utilities to display numbers and dates in the correct format for each locale. Integrate formatting into components where such data is shown.
 

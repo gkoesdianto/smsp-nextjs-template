@@ -1,812 +1,441 @@
-# DigitalOcean Deployment Guide - SMS Perkasa B2B Platform v2.2
+# 🚀 SMS Perkasa Storefront - DigitalOcean Deployment Guide
 
-This guide covers deploying the SMS Perkasa B2B Platform v2.2 to DigitalOcean App Platform with production-ready infrastructure including health checks, rate limiting, caching, and database migrations.
+This guide covers deploying the SMS Perkasa stateless storefront to DigitalOcean App Platform. The storefront requires no database, only Redis for caching and session management.
 
-**Version**: 2.2  
-**Last Updated**: January 2025 (v2.2 - Enhanced with TypeScript and production infrastructure)  
-**Audience**: DevOps engineers, system administrators, and developers
+## 📋 Prerequisites
 
-## 📋 Table of Contents
-
-1. [📌 Prerequisites](#-prerequisites)
-2. [🚀 DigitalOcean App Platform Setup](#-digitalocean-app-platform-setup)
-   - [Create New App](#1-create-new-app)
-   - [Configure App Settings](#2-configure-app-settings)
-   - [Database Configuration](#3-database-configuration)
-   - [Static Assets with Spaces CDN](#4-static-assets-with-spaces-cdn)
-3. [📦 Deployment Process](#-deployment-process)
-   - [Initial Deployment](#1-initial-deployment)
-   - [Deployment Workflow](#2-deployment-workflow)
-   - [Staging Environment](#3-staging-environment)
-4. [📊 Monitoring and Logging](#-monitoring-and-logging)
-   - [App Platform Monitoring](#1-app-platform-monitoring)
-   - [Custom Monitoring](#2-custom-monitoring)
-   - [Logging Configuration](#3-logging-configuration)
-5. [⚡ Performance Optimization](#-performance-optimization)
-   - [Caching Strategy](#1-caching-strategy)
-   - [Image Optimization](#2-image-optimization)
-   - [Database Optimization](#3-database-optimization)
-6. [🔒 Security Configuration](#-security-configuration)
-   - [Security Headers](#1-security-headers)
-   - [Environment Security](#2-environment-security)
-   - [DDoS Protection](#3-ddos-protection)
-7. [📈 Scaling Configuration](#-scaling-configuration)
-   - [Auto-scaling](#1-auto-scaling)
-   - [Load Testing](#2-load-testing)
-   - [Scaling Checklist](#3-scaling-checklist)
-8. [💾 Backup and Recovery](#-backup-and-recovery)
-   - [Database Backups](#1-database-backups)
-   - [Application Backups](#2-application-backups)
-   - [Disaster Recovery](#3-disaster-recovery)
-9. [💰 Cost Optimization](#-cost-optimization)
-   - [Resource Monitoring](#1-resource-monitoring)
-   - [Cost Breakdown](#2-cost-breakdown-monthly)
-   - [Optimization Tips](#3-optimization-tips)
-10. [🔧 Troubleshooting](#-troubleshooting)
-    - [Common Issues](#common-issues)
-    - [Support Resources](#support-resources)
-11. [🛠️ Maintenance](#️-maintenance)
-    - [Regular Tasks](#regular-tasks)
-    - [Monitoring Dashboard](#monitoring-dashboard)
-12. [🏗️ v2.2 Production Infrastructure](#️-v22-production-infrastructure)
-    - [Rate Limiting Configuration](#rate-limiting-configuration)
-    - [Cache Configuration](#cache-configuration)
-    - [Performance Monitoring](#performance-monitoring)
-13. [📄 Changelog](#-changelog)
-
-## 📌 Prerequisites
-
+### Required
 - DigitalOcean account with billing enabled
-- GitHub repository connected to DigitalOcean
-- Domain name (optional, can use DO subdomain)
-- Environment variables prepared
+- GitHub repository with the storefront code
+- Domain name (optional but recommended)
+- Backend API endpoints (staging or production)
 
-## 🚀 DigitalOcean App Platform Setup
+### Environment Preparation
+- All environment variables documented
+- SSL certificates (auto-managed by DO)
+- API keys for external services (SendGrid, Sentry, etc.)
 
-### 1. Create New App
+## 🏗️ Architecture Overview
 
-1. Log in to DigitalOcean Control Panel
-2. Navigate to "Apps" → "Create App"
-3. Choose source:
-   - Select "GitHub"
-   - Authorize DigitalOcean
-   - Choose your repository
-   - Select branch (e.g., `main` for production)
+### Deployment Components
+```
+┌─────────────────────────────────────────┐
+│         DigitalOcean App Platform       │
+├─────────────────────────────────────────┤
+│  Next.js App    │  Managed Redis        │
+│  (Stateless)    │  (Sessions/Cache)     │
+├─────────────────────────────────────────┤
+│       Spaces CDN (Static Assets)        │
+└─────────────────────────────────────────┘
+          │                    │
+          ▼                    ▼
+   Backend APIs         Meilisearch
+   (External)           (External)
+```
 
-### 2. Configure App Settings
+## 🚀 Step 1: Create DigitalOcean App
 
-#### Basic Settings
+### 1.1 App Platform Setup
+1. Navigate to DigitalOcean Control Panel
+2. Click "Create" → "Apps"
+3. Choose "GitHub" as source
+4. Authorize DigitalOcean to access your repository
+5. Select the `smsp-storefront` repository
+6. Choose branch: `main` for production, `staging` for staging
 
+### 1.2 App Configuration
 ```yaml
 # .digitalocean/app.yaml
-name: smsp-storefront
-region: sgp1  # Singapore region for Indonesia
-services:
+spec:
+  name: smsp-storefront
+  region: sgp1  # Singapore for Indonesia proximity
+  services:
   - name: web
-    github:
+    environment_slug: node-js
+    source:
+      type: git
       repo: your-org/smsp-storefront
       branch: main
       deploy_on_push: true
     build_command: npm run build
     run_command: npm start
-    environment_slug: node-js
-    instance_size_slug: professional-xs
-    instance_count: 2
     http_port: 3000
-
-    # Health check
+    instance_size: basic-s  # $12/month, upgrade as needed
+    instance_count: 1       # Scale horizontally as needed
     health_check:
       http_path: /api/health
       initial_delay_seconds: 30
       period_seconds: 10
-      timeout_seconds: 3
-      success_threshold: 1
-      failure_threshold: 3
+    envs:
+    - key: NODE_ENV
+      value: production
+    - key: NEXT_PUBLIC_APP_URL
+      value: https://smsperkasa.com
+    # Add other environment variables
 ```
 
-#### Environment Variables
+## 🔧 Step 2: Configure Environment Variables
 
-Set these in the App Platform dashboard:
+### 2.1 Required Variables
+In DigitalOcean App Platform settings, add:
 
 ```bash
-# Application
+# Application Settings
 NODE_ENV=production
-NEXT_PUBLIC_APP_URL=https://smsperkasa.co.id
+NEXT_PUBLIC_APP_URL=https://smsperkasa.com
+NEXT_PUBLIC_APP_NAME=SMS Perkasa
+APP_SECRET=${APP_SECRET}  # Generate secure 32+ char secret
 
-# Database
-DATABASE_URL=postgresql://user:pass@host:port/db?sslmode=require
+# API Configuration
+NEXT_PUBLIC_API_URL=https://api.smsperkasa.com/graphql
+NEXT_PUBLIC_REST_API_URL=https://api.smsperkasa.com/api
 
-# Authentication
-NEXTAUTH_URL=https://smsperkasa.co.id
-NEXTAUTH_SECRET=your-secret-key
+# Redis (will be auto-configured by DO)
+REDIS_URL=${redis.DATABASE_URL}
 
-# Email
-SENDGRID_API_KEY=your-sendgrid-key
-SMTP_FROM=noreply@smsperkasa.co.id
+# Email Service
+SENDGRID_API_KEY=${SENDGRID_API_KEY}
+EMAIL_FROM=noreply@smsperkasa.com
+EMAIL_REPLY_TO=support@smsperkasa.com
 
-# Storage
-DO_SPACES_KEY=your-spaces-key
-DO_SPACES_SECRET=your-spaces-secret
-DO_SPACES_ENDPOINT=sgp1.digitaloceanspaces.com
-DO_SPACES_BUCKET=smsp-assets
+# Monitoring (Optional but Recommended)
+SENTRY_DSN=${SENTRY_DSN}
+GOOGLE_ANALYTICS_ID=${GA_ID}
 
-# Analytics
-GA_MEASUREMENT_ID=G-XXXXXXXXXX
-SENTRY_DSN=https://xxx@sentry.io/xxx
-
-# Feature Flags (Domain-based v2.2)
-FEATURE_OVERRIDES='{"paymentGateway":true,"bulkOrdering":false}'
+# CDN Configuration
+NEXT_PUBLIC_CDN_URL=https://cdn.smsperkasa.com
 ```
 
-### 3. Database Configuration
+### 2.2 Feature Flags (Production)
+```bash
+# Phase 1 - MVP Features
+NEXT_PUBLIC_FF_COMMERCE_PRODUCT_CATALOG=true
+NEXT_PUBLIC_FF_COMMERCE_BASIC_SEARCH=true
+NEXT_PUBLIC_FF_CONTENT_ABOUT_US=true
+NEXT_PUBLIC_FF_CONTENT_CONTACT_US=true
 
-#### Managed Database
+# Phase 2+ Features (disabled initially)
+NEXT_PUBLIC_FF_COMMERCE_SHOPPING_CART=false
+NEXT_PUBLIC_FF_COMMERCE_CHECKOUT=false
+NEXT_PUBLIC_FF_COMMERCE_ADVANCED_SEARCH=false
+```
 
-1. Create managed PostgreSQL database:
+## 💾 Step 3: Add Managed Redis
 
-   ```bash
-   doctl databases create smsp-db \
-     --engine pg \
-     --region sgp1 \
-     --size db-s-1vcpu-1gb \
-     --num-nodes 1
-   ```
+### 3.1 Create Redis Database
+1. In App Platform settings, click "Create Component"
+2. Choose "Database"
+3. Select "Redis"
+4. Configuration:
+   - Name: `redis`
+   - Size: Basic ($15/month for 1GB RAM)
+   - Region: Same as app (sgp1)
 
-2. Configure connection pooling:
+### 3.2 Redis Connection
+The Redis connection URL will be automatically injected as:
+```bash
+${redis.DATABASE_URL}
+```
 
-   ```yaml
-   databases:
-     - name: smsp-db
-       engine: PG
-       version: "14"
-       size: db-s-2vcpu-4gb
-       num_nodes: 1
-       # Enable connection pooling
-       connection_pool:
-         mode: transaction
-         size: 20
-   ```
+### 3.3 Redis Configuration
+```typescript
+// Automatic in production via DigitalOcean
+// No additional configuration needed
+```
 
-3. Set up database migrations (v2.2):
+## 📦 Step 4: Configure Static Assets (Spaces)
 
-   ```bash
-   # In your build command
-   npm run build && npm run migration:up
+### 4.1 Create Spaces Bucket
+1. Navigate to Spaces in DO Control Panel
+2. Create new Space:
+   - Name: `smsp-static`
+   - Region: `sgp1`
+   - Enable CDN
+   - Configure CORS for your domain
 
-   # Migration commands available:
-   npm run migration:create -- [name]  # Create new migration
-   npm run migration:up               # Run pending migrations
-   npm run migration:down             # Rollback last migration
-   npm run migration:status           # Check migration status
-   ```
-
-### 4. Static Assets with Spaces CDN
-
-#### Configure Spaces
-
-1. Create a Space for static assets:
-
-   ```bash
-   doctl spaces create smsp-assets --region sgp1
-   ```
-
-2. Configure CORS:
-
-   ```json
-   {
-     "CORSRules": [{
-       "AllowedHeaders": ["*"],
-       "AllowedMethods": ["GET", "HEAD"],
-       "AllowedOrigins": ["https://smsperkasa.co.id"],
-       "MaxAgeSeconds": 3600
-     }]
-   }
-   ```
-
-3. Set up CDN:
-
-   ```bash
-   doctl spaces cdn create smsp-assets \
-     --domain cdn.smsperkasa.co.id
-   ```
-
-#### Next.js Configuration
-
+### 4.2 Configure Next.js for CDN
 ```typescript
 // next.config.ts
-import type { NextConfig } from 'next';
-
-const nextConfig: NextConfig = {
+module.exports = {
   images: {
-    domains: ['smsp-assets.sgp1.digitaloceanspaces.com'],
+    domains: ['cdn.smsperkasa.com'],
     loader: 'custom',
-    loaderFile: './lib/image-loader.js',
+    loaderFile: './src/lib/image-loader.ts',
   },
-
-  assetPrefix: process.env.NODE_ENV === 'production'
-    ? 'https://cdn.smsperkasa.co.id'
-    : '',
+  assetPrefix: process.env.NEXT_PUBLIC_CDN_URL,
 };
+```
 
-// src/lib/image-loader.ts
-interface ImageLoaderProps {
-  src: string;
-  width: number;
-  quality?: number;
-}
+### 4.3 Upload Static Assets
+```bash
+# Install DO CLI
+brew install doctl
 
-export default function imageLoader({ src, width, quality }: ImageLoaderProps): string {
-  const params = [`w=${width}`];
-  if (quality) params.push(`q=${quality}`);
+# Configure authentication
+doctl auth init
 
-  return `https://smsp-assets.sgp1.digitaloceanspaces.com/${src}?${params.join('&')}`;
+# Upload static assets
+doctl spaces upload public/* spaces://smsp-static/
+```
+
+## 🔒 Step 5: Security Configuration
+
+### 5.1 Environment Security
+- Use DO's encrypted environment variables for secrets
+- Never commit secrets to repository
+- Rotate secrets regularly
+
+### 5.2 Security Headers
+```typescript
+// next.config.ts security headers
+const securityHeaders = [
+  {
+    key: 'X-Frame-Options',
+    value: 'DENY'
+  },
+  {
+    key: 'X-Content-Type-Options',
+    value: 'nosniff'
+  },
+  {
+    key: 'X-XSS-Protection',
+    value: '1; mode=block'
+  },
+  {
+    key: 'Referrer-Policy',
+    value: 'strict-origin-when-cross-origin'
+  },
+  {
+    key: 'Content-Security-Policy',
+    value: ContentSecurityPolicy.replace(/\n/g, '')
+  }
+];
+```
+
+### 5.3 Rate Limiting
+Configure in app code (no database needed):
+```typescript
+// Using Redis for rate limiting
+import { RateLimiterRedis } from 'rate-limiter-flexible';
+
+const rateLimiter = new RateLimiterRedis({
+  storeClient: redisClient,
+  keyPrefix: 'middleware',
+  points: 100, // requests
+  duration: 900, // per 15 minutes
+});
+```
+
+## 🌐 Step 6: Domain Configuration
+
+### 6.1 Add Custom Domain
+1. In App Platform settings → Domains
+2. Add domain: `smsperkasa.com`
+3. Add www redirect: `www.smsperkasa.com`
+4. Update DNS records:
+   ```
+   Type  Name  Value
+   A     @     <DO_PROVIDED_IP>
+   CNAME www   <DO_PROVIDED_CNAME>
+   ```
+
+### 6.2 SSL Configuration
+- SSL certificates are automatically provisioned by Let's Encrypt
+- Force HTTPS redirect is enabled by default
+- HSTS headers configured in Next.js
+
+## 📊 Step 7: Monitoring Setup
+
+### 7.1 DigitalOcean Monitoring
+Built-in monitoring includes:
+- CPU and memory usage
+- Response time metrics
+- Error rate tracking
+- Custom alerts configuration
+
+### 7.2 Application Monitoring
+```bash
+# Configure Sentry
+SENTRY_DSN=your-sentry-dsn
+SENTRY_ENVIRONMENT=production
+
+# Configure custom metrics
+DO_METRICS_ENDPOINT=your-metrics-endpoint
+```
+
+### 7.3 Health Checks
+```typescript
+// app/api/health/route.ts
+export async function GET() {
+  const checks = {
+    app: 'healthy',
+    redis: await checkRedis(),
+    apiConnection: await checkAPI(),
+  };
+  
+  const healthy = Object.values(checks).every(s => s === 'healthy');
+  
+  return NextResponse.json(
+    { status: healthy ? 'healthy' : 'unhealthy', checks },
+    { status: healthy ? 200 : 503 }
+  );
 }
 ```
 
-## 📦 Deployment Process
+## 🔄 Step 8: Deployment Process
 
-### 1. Initial Deployment
+### 8.1 Automatic Deployments
+Configure GitHub integration:
+- Main branch → Production
+- Staging branch → Staging environment
+- PR previews for feature branches
 
+### 8.2 Manual Deployment
 ```bash
-# Via DigitalOcean CLI
-doctl apps create --spec .digitalocean/app.yaml
+# Using DO CLI
+doctl apps create-deployment <app-id>
 
-# Or via GitHub integration
-# Push to main branch triggers deployment
+# Or trigger via GitHub
 git push origin main
 ```
 
-### 2. Deployment Workflow
+### 8.3 Rollback Process
+1. Navigate to App Platform → Activity
+2. Find previous successful deployment
+3. Click "Rollback to this deployment"
+4. Confirm rollback
 
+## 📈 Step 9: Scaling Configuration
+
+### 9.1 Horizontal Scaling
 ```yaml
-# .github/workflows/deploy.yml
-name: Deploy to DigitalOcean
+# Increase instance count
+instance_count: 3  # Run 3 instances
 
-on:
-  push:
-    branches: [main]
-
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-
-      - name: Install doctl
-        uses: digitalocean/action-doctl@v2
-        with:
-          token: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
-
-      - name: Deploy app
-        run: |
-          doctl apps update ${{ secrets.APP_ID }} \
-            --spec .digitalocean/app.yaml
-```
-
-### 3. Staging Environment
-
-Create separate staging app:
-
-```yaml
-# .digitalocean/app-staging.yaml
-name: smsp-storefront-staging
+# Configure load balancing
 services:
-  - name: web
-    github:
-      branch: staging
-    instance_size_slug: basic-xs
-    instance_count: 1
-    envs:
-      - key: NODE_ENV
-        value: "staging"
-      - key: FEATURE_OVERRIDES
-        value: '{"experimental":true}'
+- name: web
+  instance_count: 3
+  health_check:
+    http_path: /api/health
 ```
 
-## 📊 Monitoring and Logging
+### 9.2 Vertical Scaling
+Available instance sizes:
+- `basic-xxs`: $4/month (512 MB RAM, 1 vCPU)
+- `basic-xs`: $6/month (512 MB RAM, 1 vCPU)
+- `basic-s`: $12/month (1 GB RAM, 1 vCPU) ← Recommended start
+- `basic-m`: $24/month (2 GB RAM, 2 vCPUs)
+- `basic-l`: $48/month (4 GB RAM, 2 vCPUs)
+- `basic-xl`: $96/month (8 GB RAM, 4 vCPUs)
 
-### 1. App Platform Monitoring
-
-Built-in metrics available in dashboard:
-
-- CPU usage
-- Memory usage
-- Response time
-- Error rate
-- Request volume
-
-### 2. Custom Monitoring
-
-```javascript
-// src/lib/monitoring.ts
-import * as Sentry from '@sentry/nextjs';
-
-export function initMonitoring() {
-  if (process.env.NODE_ENV === 'production') {
-    Sentry.init({
-      dsn: process.env.SENTRY_DSN,
-      environment: process.env.NODE_ENV,
-      tracesSampleRate: 0.1,
-
-      beforeSend(event) {
-        // Filter sensitive data
-        if (event.request?.cookies) {
-          delete event.request.cookies;
-        }
-        return event;
-      },
-    });
-  }
-}
-
-// Health check endpoint (v2.2)
-// src/app/api/health/route.ts
-import { NextRequest, NextResponse } from 'next/server';
-import { DatabaseHealthCheck } from '@/health/checks/database-check';
-import { RedisHealthCheck } from '@/health/checks/redis-check';
-
-export async function GET(request: NextRequest) {
-  const dbCheck = new DatabaseHealthCheck();
-  const redisCheck = new RedisHealthCheck();
-
-  const [dbResult, redisResult] = await Promise.all([
-    dbCheck.execute(),
-    redisCheck.execute()
-  ]);
-
-  const isHealthy = dbResult.status === 'healthy' && redisResult.status === 'healthy';
-
-  return NextResponse.json({
-    status: isHealthy ? 'healthy' : 'unhealthy',
-    timestamp: new Date().toISOString(),
-    version: process.env.APP_VERSION || 'unknown',
-    services: {
-      database: dbResult.status,
-      redis: redisResult.status
-    }
-  }, {
-    status: isHealthy ? 200 : 503
-  });
-}
-```
-
-### 3. Logging Configuration
-
-```javascript
-// lib/logger.js
-import winston from 'winston';
-
-const logger = winston.createLogger({
-  level: process.env.LOG_LEVEL || 'info',
-  format: winston.format.json(),
-  transports: [
-    new winston.transports.Console({
-      format: winston.format.simple(),
-    }),
-  ],
-});
-
-// Structured logging
-export function logEvent(event, metadata = {}) {
-  logger.info({
-    event,
-    timestamp: new Date().toISOString(),
-    environment: process.env.NODE_ENV,
-    ...metadata,
-  });
-}
-```
-
-## ⚡ Performance Optimization
-
-### 1. Caching Strategy
-
-```javascript
-// Configure caching headers
-export async function getServerSideProps() {
-  const res = context.res;
-
-  // Cache for 1 hour, revalidate in background
-  res.setHeader(
-    'Cache-Control',
-    'public, s-maxage=3600, stale-while-revalidate=86400'
-  );
-
-  return { props: {} };
-}
-```
-
-### 2. Image Optimization
-
-```javascript
-// Use Next.js Image with DO Spaces
-import Image from 'next/image';
-
-function ProductImage({ src, alt }) {
-  return (
-    <Image
-      src={src}
-      alt={alt}
-      width={800}
-      height={600}
-      quality={85}
-      placeholder="blur"
-      blurDataURL={generateBlurDataURL(src)}
-    />
-  );
-}
-```
-
-### 3. Database Optimization
-
-```sql
--- Create indexes for common queries
-CREATE INDEX idx_products_category ON products(category_id);
-CREATE INDEX idx_products_status ON products(status);
-CREATE INDEX idx_orders_user ON orders(user_id, created_at DESC);
-
--- Enable query performance insights
-ALTER DATABASE smsp_production SET log_min_duration_statement = 100;
-```
-
-## 🔒 Security Configuration
-
-### 1. Security Headers
-
-```javascript
-// next.config.js
-module.exports = {
-  async headers() {
-    return [
-      {
-        source: '/:path*',
-        headers: [
-          {
-            key: 'X-DNS-Prefetch-Control',
-            value: 'on'
-          },
-          {
-            key: 'Strict-Transport-Security',
-            value: 'max-age=63072000; includeSubDomains; preload'
-          },
-          {
-            key: 'X-Content-Type-Options',
-            value: 'nosniff'
-          },
-          {
-            key: 'X-Frame-Options',
-            value: 'DENY'
-          },
-          {
-            key: 'X-XSS-Protection',
-            value: '1; mode=block'
-          },
-          {
-            key: 'Referrer-Policy',
-            value: 'origin-when-cross-origin'
-          },
-          {
-            key: 'Content-Security-Policy',
-            value: CSP_POLICY.replace(/\s{2,}/g, ' ').trim()
-          }
-        ]
-      }
-    ];
-  }
-};
-
-const CSP_POLICY = `
-  default-src 'self';
-  script-src 'self' 'unsafe-eval' 'unsafe-inline' *.google-analytics.com;
-  style-src 'self' 'unsafe-inline';
-  img-src 'self' data: https: *.digitaloceanspaces.com;
-  font-src 'self';
-  connect-src 'self' *.google-analytics.com *.sentry.io;
-`;
-```
-
-### 2. Environment Security
-
-```bash
-# Use DO's secret management
-doctl apps update $APP_ID \
-  --env-file .env.production.encrypted
-```
-
-### 3. DDoS Protection
-
-Configure App Platform firewall:
-
+### 9.3 Auto-scaling (Future)
 ```yaml
-# .digitalocean/firewall.yaml
-rules:
-  - type: rate_limit
-    value: 100
-    period: minute
-    action: throttle
-
-  - type: geo_block
-    countries: []  # Add countries to block if needed
-
-  - type: ip_whitelist
-    ips:
-      - "office.ip.address/32"  # Office IP
+# Configure auto-scaling rules
+autoscaling:
+  min_instance_count: 2
+  max_instance_count: 10
+  metrics:
+    cpu:
+      percent: 80
 ```
 
-## 📈 Scaling Configuration
+## 🧪 Step 10: Post-Deployment Testing
 
-### 1. Auto-scaling
-
-```yaml
-# .digitalocean/app.yaml
-services:
-  - name: web
-    instance_size_slug: professional-xs
-    instance_count: 2
-
-    # Auto-scaling configuration
-    autoscaling:
-      min_instance_count: 2
-      max_instance_count: 10
-      metrics:
-        cpu:
-          percent: 70
-        memory:
-          percent: 80
-```
-
-### 2. Load Testing
-
+### 10.1 Smoke Tests
 ```bash
-# Test scaling behavior
-artillery quick \
-  --count 1000 \
-  --num 50 \
-  https://smsperkasa.co.id
+# Health check
+curl https://smsperkasa.com/api/health
+
+# Homepage load
+curl -I https://smsperkasa.com
+
+# API connectivity
+curl https://smsperkasa.com/api/products
 ```
 
-### 3. Scaling Checklist
+### 10.2 Performance Testing
+```bash
+# Using Apache Bench
+ab -n 1000 -c 10 https://smsperkasa.com/
 
-- [ ] Database connection pooling configured
-- [ ] Redis cache implemented
-- [ ] Static assets on CDN
-- [ ] Image optimization enabled
-- [ ] API rate limiting in place
+# Using k6 for load testing
+k6 run load-test.js
+```
+
+### 10.3 Monitoring Checklist
+- [ ] Health endpoint returning 200
+- [ ] Redis connection established
+- [ ] API connections working
+- [ ] Static assets loading from CDN
+- [ ] SSL certificate valid
 - [ ] Monitoring alerts configured
 
-## 💾 Backup and Recovery
-
-### 1. Database Backups
-
-```bash
-# Enable automated backups
-doctl databases update $DB_ID \
-  --backup-hour 2 \
-  --backup-minute 0
-
-# Manual backup
-doctl databases backups create $DB_ID
-```
-
-### 2. Application Backups
-
-```yaml
-# Backup strategy
-backups:
-  - type: database
-    schedule: "0 2 * * *"  # 2 AM daily
-    retention: 30  # days
-
-  - type: spaces
-    schedule: "0 3 * * 0"  # Weekly
-    retention: 90  # days
-```
-
-### 3. Disaster Recovery
-
-```bash
-# Recovery runbook
-1. Restore database from backup
-   doctl databases restore $DB_ID --backup-id $BACKUP_ID
-
-2. Redeploy application
-   doctl apps create --spec .digitalocean/app.yaml
-
-3. Update DNS records
-   doctl domains records update smsperkasa.co.id \
-     --record-id $RECORD_ID \
-     --data $NEW_APP_IP
-
-4. Verify functionality
-   npm run test:smoke
-```
-
-## 💰 Cost Optimization
-
-### 1. Resource Monitoring
-
-```javascript
-// Track resource usage
-async function checkResourceUsage() {
-  const metrics = await doctl.apps.getMetrics(APP_ID);
-
-  if (metrics.cpu.average < 30 && metrics.memory.average < 40) {
-    console.log('Consider downsizing instances');
-  }
-}
-```
-
-### 2. Cost Breakdown (Monthly)
-
-| Service | Specification | Cost (USD) |
-|---------|--------------|------------|
-| App Platform | 2x Professional-XS | $40 |
-| Database | Managed PostgreSQL | $60 |
-| Spaces | 250GB + CDN | $25 |
-| Bandwidth | 1TB transfer | $10 |
-| **Total** | | **$135** |
-
-### 3. Optimization Tips
-
-- Use reserved instances for predictable workloads
-- Implement aggressive caching
-- Optimize images before upload
-- Use CDN for all static assets
-- Monitor and remove unused resources
-
-## 🔧 Troubleshooting
+## 🚨 Troubleshooting
 
 ### Common Issues
 
-1. **Build Failures**
+#### Build Failures
+```bash
+# Check build logs
+doctl apps logs <app-id> --type=build
 
-   ```bash
-   # Check build logs
-   doctl apps logs $APP_ID --type=build
+# Common fixes:
+- Verify Node.js version
+- Check package-lock.json is committed
+- Ensure all env vars are set
+```
 
-   # Common fixes:
-   - Verify NODE_VERSION in package.json
-   - Check for missing dependencies
-   - Ensure build command is correct
-   ```
+#### Redis Connection Issues
+```bash
+# Verify Redis is provisioned
+doctl databases list
 
-2. **Database Connection Issues**
+# Check connection string
+doctl databases connection <db-id>
 
-   ```bash
-   # Test connection
-   doctl databases connection $DB_ID
+# Test connection
+redis-cli -u $REDIS_URL ping
+```
 
-   # Common fixes:
-   - Verify DATABASE_URL format
-   - Check SSL mode settings
-   - Ensure app is in same region
-   ```
+#### Performance Issues
+- Enable build caching
+- Optimize bundle size
+- Configure CDN caching headers
+- Scale horizontally before vertically
 
-3. **Performance Issues**
+## 💰 Cost Optimization
 
-   ```bash
-   # Check metrics
-   doctl apps metrics $APP_ID
+### Estimated Monthly Costs
+- App (basic-s): $12/month
+- Redis (basic): $15/month
+- Spaces + CDN: ~$5/month
+- **Total**: ~$32/month starting
 
-   # Common fixes:
-   - Scale up instances
-   - Implement caching
-   - Optimize database queries
-   ```
+### Cost Saving Tips
+1. Use Spaces CDN for all static assets
+2. Implement aggressive caching
+3. Start with basic tier, scale as needed
+4. Monitor usage to right-size resources
 
-### Support Resources
+## 📚 Additional Resources
 
 - [DigitalOcean App Platform Docs](https://docs.digitalocean.com/products/app-platform/)
-- [Community Q&A](https://www.digitalocean.com/community/questions)
-- Support ticket (for paid accounts)
+- [Next.js Deployment Guide](https://nextjs.org/docs/deployment)
+- [Redis Best Practices](https://redis.io/docs/manual/patterns/)
+- [DO Community Tutorials](https://www.digitalocean.com/community/tutorials)
 
-## 🛠️ Maintenance
+## 🎯 Next Steps
 
-### Regular Tasks
+1. **Monitor Performance**: Set up alerts for response times
+2. **Optimize Caching**: Fine-tune Redis TTLs
+3. **Enable Features**: Gradually enable feature flags
+4. **Scale Resources**: Based on actual usage patterns
+5. **Backup Strategy**: Although stateless, backup Redis sessions
 
-```bash
-# Weekly
-- Review error logs
-- Check resource usage
-- Update dependencies
+## 🆘 Support Channels
 
-# Monthly
-- Security patches
-- Performance review
-- Cost optimization
-
-# Quarterly
-- Disaster recovery test
-- Scale testing
-- Architecture review
-```
-
-### Monitoring Dashboard
-
-Create custom dashboard for key metrics:
-
-- Response time (p50, p95, p99)
-- Error rate by endpoint
-- Database query performance
-- Cache hit ratio
-- Cost per transaction
-
-## 🏗️ v2.2 Production Infrastructure
-
-### Rate Limiting Configuration
-
-```typescript
-// src/infrastructure/rate-limiting/middleware/api-rate-limiter.ts
-import { RateLimitManager } from '../rate-limit-manager';
-import { TokenBucket } from '../strategies/token-bucket';
-
-export const apiRateLimiter = new RateLimitManager({
-  strategy: new TokenBucket({
-    capacity: 100,
-    refillRate: 10 // 10 requests per second
-  }),
-  keyGenerator: (req) => req.ip || 'anonymous'
-});
-```
-
-### Cache Configuration
-
-```typescript
-// src/infrastructure/cache/cache-manager.ts
-import { RedisCache } from './providers/redis/redis-cache';
-import { CacheManager } from './cache-manager';
-
-export const cacheManager = new CacheManager({
-  provider: new RedisCache({
-    url: process.env.REDIS_URL,
-    ttl: 3600 // 1 hour default
-  }),
-  namespace: 'smsp'
-});
-```
-
-### Performance Monitoring
-
-```bash
-# Run performance benchmarks
-npm run benchmark
-
-# Compare with baseline
-npm run benchmark:compare
-
-# Monitor specific endpoints
-npm run benchmark -- api/product-search
-```
-
-This deployment guide ensures a robust, scalable, and cost-effective deployment of the SMS Perkasa platform v2.2 on DigitalOcean with production-ready infrastructure.
-
-## 📄 Changelog
-
-### Version 2.2 - January 2025
-
-- Added production infrastructure features (health checks, rate limiting, caching)
-- Updated to TypeScript configuration examples
-- Added database migration commands and setup
-- Enhanced security configuration with CSP and headers
-- Added performance benchmarking section
-- Updated cost breakdown for 2025 pricing
-
-### Version 2.1 - December 2024
-
-- Added auto-scaling configuration
-- Improved monitoring setup with Sentry integration
-- Added disaster recovery procedures
-- Enhanced backup strategies
-
-### Version 2.0 - November 2024
-
-- Major update for Next.js 15 App Router
-- Added Spaces CDN configuration
-- Updated deployment workflow for GitHub Actions
-- Added staging environment setup
-
-### Version 1.0 - October 2024
-
-- Initial deployment guide for DigitalOcean App Platform
-- Basic setup and configuration
-- Database and environment variable setup
+- DigitalOcean Support (for infrastructure)
+- GitHub Issues (for application bugs)
+- Internal Slack #deployment channel
+- Runbook documentation in `/docs/operations/`

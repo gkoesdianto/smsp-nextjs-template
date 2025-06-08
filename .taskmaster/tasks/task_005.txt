@@ -1,49 +1,37 @@
 # Task ID: 5
-# Title: Implement security headers and Content Security Policy
+# Title: Create Layout Components and Navigation
 # Status: pending
-# Dependencies: 1
+# Dependencies: 3
 # Priority: high
-# Description: Configure comprehensive security headers and CSP for production security
+# Description: Build responsive header, footer, and layout wrapper components
 # Details:
-Configure next.config.js with security headers: X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy. Implement strict Content Security Policy with nonce support for inline scripts. Install @next/csp for CSP management. Setup security middleware in middleware.ts for additional protection. Configure HTTPS redirect and HSTS headers.
+Create responsive Header component with logo, navigation menu, search bar, and language toggle. Implement mobile-first navigation with hamburger menu using Headless UI. Build Footer with company information, links, and contact details. Create Layout wrapper component with consistent structure and meta tag management. Implement breadcrumb navigation component. Add WhatsApp click-to-chat floating button with fixed positioning. Use next/image for optimized logo and icons. Ensure 44x44px minimum touch targets for mobile.
 
 # Test Strategy:
-Use security scanning tools like Mozilla Observatory and SecurityHeaders.com to verify all security headers are properly configured and CSP blocks unauthorized resources.
+Test navigation works on all screen sizes, mobile menu toggles correctly, search bar accepts input, language switching functions, and WhatsApp button opens correct URL with pre-filled message.
 
 # Subtasks:
-## 1. Configure Basic Security Headers in next.config.js [pending]
+## 1. Header Implementation [pending]
 ### Dependencies: None
-### Description: Set up the basic security headers structure in the Next.js configuration file
+### Description: Create a responsive header component with navigation elements
 ### Details:
-Modify next.config.js to include an async headers() function that returns an array of objects with source and headers properties. Configure essential security headers like X-Frame-Options, X-Content-Type-Options, and Referrer-Policy for all routes using '/(.*)'.
+Develop the header component with logo placement, primary navigation menu, and responsive behavior. Include search functionality and user account access if needed. Ensure proper styling with CSS for both desktop and mobile views.
 
-## 2. Implement Content Security Policy (CSP) [pending]
-### Dependencies: 5.1
-### Description: Create and configure a comprehensive Content Security Policy
+## 2. Footer Creation [pending]
+### Dependencies: None
+### Description: Design and implement the website footer with necessary sections
 ### Details:
-Define a detailed CSP header value that specifies trusted sources for content, scripts, stylesheets, images, fonts, and other resources. Include directives like default-src, script-src, style-src, img-src, font-src, and connect-src with appropriate values to prevent XSS and other injection attacks.
+Create a structured footer with sections for contact information, site navigation links, social media icons, and copyright information. Implement responsive grid layout to ensure proper display across all device sizes.
 
-## 3. Install and Configure CSP Management Packages [pending]
-### Dependencies: 5.2
-### Description: Add helper packages to manage CSP configuration more effectively
+## 3. Layout Wrapper Development [pending]
+### Dependencies: 5.1, 5.2
+### Description: Build the main layout wrapper to contain and organize page content
 ### Details:
-Research and install appropriate npm packages for CSP management in Next.js applications. Configure the packages to generate nonces for inline scripts, handle CSP reporting, and manage policy updates across different environments (development, staging, production).
+Develop a component-based layout wrapper that properly positions the header, main content area, and footer. Implement CSS grid or flexbox for responsive behavior. Create reusable layout components that can be used across different page templates.
 
-## 4. Set Up Middleware for Dynamic Headers [pending]
-### Dependencies: 5.2
-### Description: Create middleware to handle dynamic security headers
+## 4. Mobile Navigation Functionality [pending]
+### Dependencies: 5.1, 5.3
+### Description: Implement collapsible mobile navigation with touch interactions
 ### Details:
-Create a middleware.js file to dynamically set security headers that can't be configured statically in next.config.js. Implement logic to conditionally apply headers based on routes, request properties, or environment variables. Configure middleware matchers to control which routes the middleware applies to.
-
-## 5. Configure HTTPS and HSTS Settings [pending]
-### Dependencies: 5.1
-### Description: Ensure secure connections with HTTPS and HSTS configuration
-### Details:
-Add Strict-Transport-Security header to enforce HTTPS connections. Configure appropriate max-age, includeSubDomains, and preload options. Ensure proper HTTPS setup in development and production environments. Update next.config.js to handle redirects from HTTP to HTTPS if needed.
-
-## 6. Verify Security Configuration with Testing Tools [pending]
-### Dependencies: 5.1, 5.2, 5.3, 5.4, 5.5
-### Description: Test and validate the security headers implementation
-### Details:
-Use security testing tools like Mozilla Observatory, Security Headers, or CSP Evaluator to verify the effectiveness of implemented security headers. Run automated security scans to identify potential vulnerabilities. Fix any issues found during testing and retest until all security requirements are met.
+Create a hamburger menu toggle for small screens that reveals navigation options. Implement smooth animations for menu transitions. Ensure proper touch target sizes and accessibility features for mobile users. Test across various device sizes.
 

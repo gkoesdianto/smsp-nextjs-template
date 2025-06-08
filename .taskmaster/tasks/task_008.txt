@@ -1,49 +1,55 @@
 # Task ID: 8
-# Title: Setup Storybook for component documentation
+# Title: Develop Product Catalog with Filtering and Pagination
 # Status: pending
-# Dependencies: 1, 6
-# Priority: medium
-# Description: Configure Storybook 7.6 for component development, documentation, and design system
+# Dependencies: 4, 5, 6
+# Priority: high
+# Description: Create product listing page with server-side rendering and client-side filtering
 # Details:
-Install @storybook/nextjs@7.6.3, @storybook/addon-essentials, @storybook/addon-a11y, @storybook/addon-docs. Configure .storybook/main.ts with Next.js framework, TypeScript support, and addon configuration. Setup .storybook/preview.ts with global decorators, Tailwind CSS imports, and i18n context. Create component story templates and documentation standards.
+Build ProductCard component displaying image, name, SKU, price tiers, and stock status. Implement server-side rendered listing page using Next.js App Router with searchParams. Create filter sidebar with category multi-select using Headless UI Listbox. Add grid/list view toggle with localStorage persistence. Implement pagination with Next.js router.push for SEO-friendly URLs. Use React Query for client-side filtering without page reloads. Add skeleton loading states during data fetching. Implement infinite scroll as progressive enhancement.
 
 # Test Strategy:
-Verify Storybook builds and serves correctly, components render in isolation, accessibility addon detects issues, and documentation generates properly.
+Verify 20 products display per page, pagination works with URL updates, filters apply without page reload, grid/list toggle persists across sessions, and loading states appear during data fetching.
 
 # Subtasks:
-## 1. Install Storybook in the Project [pending]
+## 1. Implement ProductCard Component [pending]
 ### Dependencies: None
-### Description: Use the Storybook CLI to install Storybook and its dependencies in the project's root directory.
+### Description: Develop a reusable ProductCard component to display individual product details such as image, title, price, and key attributes.
 ### Details:
-Run the appropriate Storybook CLI command (e.g., npx storybook@latest init) to set up Storybook, including scripts and default configuration files.
+Ensure the component is flexible to support different layouts (grid/list) and can handle loading and error states.
 
-## 2. Configure Main and Preview Files [pending]
+## 2. Set Up Server-Side Rendering (SSR) [pending]
 ### Dependencies: 8.1
-### Description: Edit the main.js and preview.js (or main.ts/preview.ts) configuration files to customize Storybook for the project's needs.
+### Description: Configure server-side rendering for the product catalog to improve SEO and initial load performance.
 ### Details:
-Adjust settings such as stories paths, static directories, and global parameters in the main and preview configuration files.
+Integrate SSR framework (e.g., Next.js) and ensure product data is fetched and rendered on the server.
 
-## 3. Add and Configure Storybook Addons [pending]
+## 3. Create Filter Sidebar [pending]
 ### Dependencies: 8.2
-### Description: Install and set up desired Storybook addons to enhance functionality (e.g., Docs, Controls, Actions).
+### Description: Design and implement a sidebar for filtering products by attributes such as category, price, and brand.
 ### Details:
-Update the main configuration to include and configure addons as needed for the project.
+Ensure the sidebar supports multi-select filters and communicates filter changes to the main catalog view.
 
-## 4. Set Up Tailwind CSS Integration [pending]
-### Dependencies: 8.2
-### Description: Integrate Tailwind CSS with Storybook to ensure consistent styling in component stories.
+## 4. Implement View Toggle Functionality [pending]
+### Dependencies: 8.1, 8.2
+### Description: Add functionality to toggle between grid and list views for the product catalog.
 ### Details:
-Configure PostCSS and Tailwind in Storybook, ensuring styles are loaded and available in the preview environment.
+Ensure the toggle updates the layout of ProductCard components and persists user preference if needed.
 
-## 5. Configure Internationalization (i18n) [pending]
-### Dependencies: 8.2
-### Description: Set up i18n support in Storybook to allow for component localization and language switching.
+## 5. Implement Pagination [pending]
+### Dependencies: 8.2, 8.3
+### Description: Add pagination controls to navigate through multiple pages of products.
 ### Details:
-Integrate i18n libraries and configure Storybook to support multiple languages in stories and UI.
+Support both server-side and client-side pagination as appropriate, updating the product list and maintaining filter state.
 
-## 6. Create Story Templates and Verify Documentation [pending]
-### Dependencies: 8.3, 8.4, 8.5
-### Description: Develop reusable story templates for components and verify that documentation and component isolation work as expected.
+## 6. Implement Client-Side Filtering [pending]
+### Dependencies: 8.3, 8.5
+### Description: Enable client-side filtering of products based on selected filters from the sidebar.
 ### Details:
-Write story files using templates, check that addons (Docs, Controls) function, and confirm that components render correctly with Tailwind and i18n.
+Ensure filtering logic is efficient and works seamlessly with pagination and view toggling.
+
+## 7. Handle Loading States [pending]
+### Dependencies: 8.1, 8.2, 8.3, 8.5, 8.6
+### Description: Implement loading indicators for product list, filters, and pagination to enhance user experience during data fetches.
+### Details:
+Display skeletons or spinners while data is loading and handle empty or error states gracefully.
 

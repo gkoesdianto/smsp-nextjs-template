@@ -1,49 +1,43 @@
 # Task ID: 1
-# Title: Initialize Next.js 15 project with TypeScript and App Router
+# Title: Initialize Project Repository and Foundation Setup
 # Status: pending
 # Dependencies: None
 # Priority: high
-# Description: Create new Next.js 15.1.0 project with TypeScript in strict mode, App Router, and essential configurations
+# Description: Set up the foundational project structure with Next.js 15.1.0, TypeScript, and development tooling
 # Details:
-Use `npx create-next-app@15.1.0 --typescript --tailwind --eslint --app --src-dir --import-alias '@/*'`. Configure tsconfig.json with strict mode, enable experimental features for App Router. Setup next.config.js with i18n support preparation and security headers. Install @types/node, @types/react, @types/react-dom. Configure package.json scripts for dev, build, start, lint, and test.
+Initialize Git repository with comprehensive .gitignore. Set up Next.js 15.1.0 with App Router and TypeScript 5.x strict mode. Configure ESLint with @typescript-eslint/recommended, Prettier with 2-space indentation, and Husky pre-commit hooks. Create DDD folder structure: domains/, application/, infrastructure/, presentation/. Install core dependencies: react@18, typescript@5.x, tailwindcss@3.4, zustand@4.4. Configure tsconfig.json with strict mode, baseUrl, and path mapping. Set up package.json scripts for dev, build, test, lint, and type-check.
 
 # Test Strategy:
-Verify project builds successfully, TypeScript compilation passes, and development server starts without errors. Test App Router functionality with basic page routing.
+Verify project builds without errors, TypeScript compilation passes, linting rules enforce, and pre-commit hooks prevent bad commits. Test hot reload and development server startup.
 
 # Subtasks:
-## 1. Create a New Next.js 15 Project with TypeScript and App Router [pending]
+## 1. Repository Setup [pending]
 ### Dependencies: None
-### Description: Initialize a new Next.js 15 project using the create-next-app CLI with TypeScript and the App Router enabled.
+### Description: Initialize a new Git repository and create the base Next.js project
 ### Details:
-Run the command: npx create-next-app@latest my-app -ts. Ensure the /app directory is present for App Router support.
+Create a new directory for the project, initialize Git repository, and use create-next-app to bootstrap the Next.js application with 'npx create-next-app@latest project-name --use-npm'
 
-## 2. Enable TypeScript Strict Mode [pending]
+## 2. Next.js Configuration [pending]
 ### Dependencies: 1.1
-### Description: Configure TypeScript to use strict mode for better type safety.
+### Description: Configure Next.js settings and environment variables
 ### Details:
-Open tsconfig.json and set 'strict': true along with other recommended strict flags (e.g., noImplicitAny, strictNullChecks).
+Set up next.config.js with appropriate settings, create environment files (.env.local, .env.development, .env.production), and configure the development server settings
 
-## 3. Configure Essential Project Files [pending]
-### Dependencies: 1.2
-### Description: Set up and review essential configuration files including tsconfig.json and next.config.js.
+## 3. TypeScript Setup [pending]
+### Dependencies: 1.1
+### Description: Configure TypeScript for the project
 ### Details:
-Verify tsconfig.json for correct paths and strict settings. Edit next.config.js to include any required settings such as i18n, security headers, or custom configurations.
+Ensure TypeScript is properly configured, update tsconfig.json with project-specific settings, and create type definitions for project components
 
-## 4. Install Essential Packages and Type Definitions [pending]
-### Dependencies: 1.3
-### Description: Install any additional packages and type definitions required for development.
+## 4. Linting and Formatting Tools [pending]
+### Dependencies: 1.1, 1.3
+### Description: Set up ESLint, Prettier, and other code quality tools
 ### Details:
-Run npm install for any needed dependencies (e.g., @types/node, @types/react, eslint, etc.). Ensure all type packages are up to date.
+Install and configure ESLint with appropriate plugins, set up Prettier for code formatting, create configuration files (.eslintrc.js, .prettierrc), and add pre-commit hooks with Husky
 
-## 5. Set Up and Verify NPM Scripts [pending]
-### Dependencies: 1.4
-### Description: Ensure package.json scripts are correctly set up for development, build, and linting.
+## 5. Folder Structure Creation [pending]
+### Dependencies: 1.1, 1.2, 1.3
+### Description: Establish project folder structure following Domain-Driven Design principles
 ### Details:
-Check that scripts like 'dev', 'build', 'start', and 'lint' are present and correctly configured in package.json.
-
-## 6. Run and Verify the Project Setup [pending]
-### Dependencies: 1.5
-### Description: Start the development server and verify that the project runs correctly with TypeScript and App Router.
-### Details:
-Run npm run dev and visit the local server. Confirm that the home page renders and TypeScript/App Router features are working.
+Create folders for components, pages, features, services, utils, hooks, contexts, and domain models according to DDD principles, and set up index files for clean imports
 

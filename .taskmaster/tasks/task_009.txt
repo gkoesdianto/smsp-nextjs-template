@@ -1,49 +1,49 @@
 # Task ID: 9
-# Title: Configure Playwright visual regression testing
+# Title: Create Product Detail Pages with Image Gallery
 # Status: pending
-# Dependencies: 7, 8
-# Priority: medium
-# Description: Setup Playwright visual regression testing with baseline image management and CI integration
+# Dependencies: 4, 5, 6
+# Priority: high
+# Description: Build comprehensive product information pages with specifications and inquiry functionality
 # Details:
-Configure playwright.config.ts with visual comparison settings, screenshot options, and threshold configuration. Create visual test utilities for consistent screenshot capture. Setup baseline image storage and update workflows. Configure CI to handle visual regression failures and baseline updates. Install @playwright/test with visual comparison capabilities.
+Create dynamic product detail pages using Next.js generateStaticParams for ISR. Build image gallery with zoom functionality using react-image-gallery 1.3.x. Create specifications table component with collapsible sections. Implement bulk pricing tier display with quantity breaks. Add real-time stock status with color-coded indicators. Create WhatsApp inquiry button with pre-filled message including product details. Build related products section with horizontal scroll. Use next/image with multiple sizes for responsive images.
 
 # Test Strategy:
-Verify visual regression tests capture consistent screenshots, detect UI changes accurately, and baseline management works in CI/CD pipeline.
+Test image gallery zoom works on desktop/mobile, specifications display correctly, pricing tiers show accurate data, stock status updates in real-time, and WhatsApp button opens with correct pre-filled message.
 
 # Subtasks:
-## 1. Configure Playwright for Visual Testing [pending]
+## 1. Set up dynamic page generation framework [pending]
 ### Dependencies: None
-### Description: Set up the Playwright configuration file to enable visual testing capabilities
+### Description: Create the foundation for dynamically generating product detail pages based on product data from the database or API.
 ### Details:
-Update the Playwright configuration file to include visual comparison settings. Configure timeout values, retry settings, and snapshot directories. Set up the proper environment for consistent screenshot comparisons across different test runs.
+Implement a template system that can handle different product types and their unique attributes. Ensure the page layout maintains consistency across all product variations while allowing for dynamic content insertion.
 
-## 2. Implement Screenshot Capture Options [pending]
+## 2. Develop image gallery with zoom functionality [pending]
 ### Dependencies: 9.1
-### Description: Create customized screenshot options for different test scenarios
+### Description: Create an interactive image gallery that displays 8-10 high-quality product images with zoom capability.
 ### Details:
-Define screenshot capture parameters including full page vs. element-specific screenshots, masking dynamic content, handling animations, and setting appropriate viewport sizes. Create helper functions to standardize screenshot capture across tests.
+Implement a gallery that shows the product from multiple angles, supports automatic video playback for product demonstrations, and includes zoom functionality to let users examine product details closely. Ensure mobile responsiveness for the gallery component.
 
-## 3. Establish Baseline Image Management [pending]
-### Dependencies: 9.2
-### Description: Create a system for managing and updating baseline images
+## 3. Build specifications table component [pending]
+### Dependencies: 9.1
+### Description: Create a structured, collapsible specifications table that clearly presents all product technical details.
 ### Details:
-Implement a workflow for generating, storing, and versioning baseline images. Create procedures for reviewing and approving visual changes. Set up a directory structure that organizes snapshots by component, page, or feature.
+Design a specifications component that organizes technical information in an easy-to-scan format. Include collapsible sections for different specification categories to prevent information overload while ensuring all details are accessible.
 
-## 4. Integrate Visual Testing with CI Pipeline [pending]
-### Dependencies: 9.3
-### Description: Configure CI system to run visual tests and report results
+## 4. Implement pricing tier display system [pending]
+### Dependencies: 9.1
+### Description: Develop a component that shows different pricing options based on quantity, features, or subscription models.
 ### Details:
-Set up CI configuration to execute visual tests in a consistent environment. Configure artifact storage for test results and failed comparisons. Implement reporting mechanisms to highlight visual regressions in pull requests.
+Create a visually clear pricing display that highlights discounts, shows price breakdowns for different quantities or options, and updates dynamically based on user selections. Include clear CTAs for each pricing tier.
 
-## 5. Create Visual Testing Utilities [pending]
-### Dependencies: 9.2
-### Description: Develop utility functions to enhance visual testing workflow
+## 5. Create stock status indicators [pending]
+### Dependencies: 9.1, 9.4
+### Description: Implement real-time stock availability indicators with clear messaging for different inventory states.
 ### Details:
-Build helper functions for common visual testing scenarios. Create utilities for handling responsive design testing across multiple viewport sizes. Implement tools for masking dynamic content or flaky elements that may cause false positives.
+Develop indicators that show if products are in stock, low stock, or out of stock with appropriate visual cues. Include estimated shipping times and backorder information when relevant. Ensure these indicators update in real-time based on inventory data.
 
-## 6. Verify Regression Detection Accuracy [pending]
-### Dependencies: 9.4, 9.5
-### Description: Test the system's ability to detect various types of visual regressions
+## 6. Develop related products section [pending]
+### Dependencies: 9.1, 9.5
+### Description: Create a personalized recommendation system that displays relevant related products to encourage additional purchases.
 ### Details:
-Create test cases that introduce different types of visual changes (layout shifts, color changes, missing elements). Measure and optimize the system's sensitivity to meaningful changes while avoiding false positives. Document best practices for the team.
+Implement an algorithm to suggest complementary or alternative products based on the current product being viewed. Design a visually appealing carousel or grid layout for these recommendations that appears below the main product information but above the fold when possible.
 

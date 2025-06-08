@@ -1,766 +1,309 @@
-# Testing Guide - SMS Perkasa B2B Platform v2.2
+# 🧪 SMS Perkasa Storefront - Testing Guide
 
-This comprehensive guide covers all testing approaches for the SMS Perkasa B2B Platform v2.2, including Test-Driven Development (TDD), unit testing, integration testing, E2E testing, performance testing, and infrastructure testing.
+This guide covers testing strategies for the SMS Perkasa stateless storefront application. We follow **Test-Driven Development (TDD)** principles with comprehensive testing at all levels.
 
-**Version**: v2.2
-**Audience**: Full-Stack Developers, QA Engineers, DevOps Engineers
-**Last Updated**: January 2025 (v2.2 - Consolidated guide combining TDD and testing strategies)
+## 📋 Testing Philosophy
 
-## 📑 Table of Contents
+### Core Principles
+1. **Write Tests First**: Always write failing tests before implementation
+2. **Test Behavior, Not Implementation**: Focus on what components do, not how
+3. **Mock External Dependencies**: All API calls should be mocked in tests
+4. **Fast and Isolated**: Tests should run quickly and independently
+5. **Comprehensive Coverage**: Aim for >80% coverage overall
 
-1. [🎯 Testing Philosophy](#-testing-philosophy)
-2. [🔄 Test-Driven Development (TDD)](#-test-driven-development-tdd)
-3. [📋 Testing Conventions](#-testing-conventions)
-4. [🧪 Testing Types & Examples](#-testing-types--examples)
-5. [▶️ Running Tests](#️-running-tests)
-6. [✨ Writing Good Tests](#-writing-good-tests)
-7. [📊 Test Coverage](#-test-coverage)
-8. [🚀 CI/CD Integration](#-cicd-integration)
-9. [🐛 Debugging Tests](#-debugging-tests)
-10. [📚 Resources](#-resources)
+## 🏗️ Testing Architecture
 
-## 🎯 Testing Philosophy
+### Testing Layers
+```
+┌─────────────────────────────────────┐
+│          E2E Tests                  │ ← Critical user journeys
+├─────────────────────────────────────┤
+│      Visual Regression Tests        │ ← UI consistency (Playwright)
+├─────────────────────────────────────┤
+│    Integration Tests                │ ← API client behavior
+├─────────────────────────────────────┤
+│      Component Tests                │ ← React component logic
+├─────────────────────────────────────┤
+│        Unit Tests                   │ ← Pure functions, utilities
+└─────────────────────────────────────┘
+```
 
-We follow a **Test-First** approach where tests are written before the implementation code. This ensures:
+## 🛠️ Testing Tools
 
-- **Better Design**: Writing tests first forces you to think about the interface before implementation
-- **Confidence**: Every line of code is covered by tests
-- **Documentation**: Tests serve as living documentation
-- **Refactoring Safety**: Changes can be made confidently
-- **Fewer Bugs**: Issues are caught early in development
+### Primary Tools
+- **Jest**: Unit and integration testing
+- **React Testing Library**: Component testing
+- **Playwright**: E2E and visual regression testing
+- **Mock Service Worker (MSW)**: API mocking
+- **Storybook**: Component documentation and testing
 
-## 🔄 Test-Driven Development (TDD)
-
-### The TDD Cycle
-
-1. **Red** - Write a failing test
-2. **Green** - Write minimal code to make the test pass
-3. **Refactor** - Improve the code while keeping tests green
-
-### TDD Workflow Example
-
-Let's implement a product pricing calculator using TDD:
-
-#### Step 1: Red - Write a Failing Test
-
+### Testing Utilities
 ```typescript
-// src/domains/commerce/services/product-pricing-calculator.spec.ts
-import { ProductPricingCalculator } from './product-pricing-calculator';
-import { PricingParams, PricingResult } from '../types';
+// src/__tests__/helpers/test-utils.ts
+import { render } from '@testing-library/react';
+import { MockedProvider } from '@apollo/client/testing';
 
-describe('ProductPricingCalculator', () => {
-  it('should calculate price for retail quantity', () => {
-    const calculator = new ProductPricingCalculator();
-    const params: PricingParams = {
-      basePrice: 100000,
-      quantity: 500, // 500 kg
-      customerType: 'retail'
-    };
+export function renderWithProviders(ui: React.ReactElement, options = {}) {
+  return render(
+    <MockedProvider mocks={options.mocks || []}>
+      {ui}
+    </MockedProvider>,
+    options
+  );
+}
+```
 
-    const result: PricingResult = calculator.calculate(params);
+## 📝 TDD Workflow
 
-    expect(result.unitPrice).toBe(100000);
-    expect(result.totalPrice).toBe(50000000);
-    expect(result.discount).toBe(0);
+### 1. Red Phase - Write Failing Test
+```typescript
+// product-service.spec.ts
+describe('ProductService', () => {
+  it('should fetch products with filters', async () => {
+    const service = new ProductService(mockClient);
+    const products = await service.getProducts({ category: 'steel' });
+    expect(products).toHaveLength(10);
+    expect(products[0]).toHaveProperty('sku');
   });
 });
 ```
 
-Run the test: `npm test product-pricing-calculator.spec.ts`
-
-The test fails because `ProductPricingCalculator` doesn't exist yet.
-
-#### Step 2: Green - Make the Test Pass
-
-Write the minimal code to make the test pass:
-
+### 2. Green Phase - Make Test Pass
 ```typescript
-// src/domains/commerce/services/product-pricing-calculator.ts
-import { PricingParams, PricingResult } from '../types';
-
-export class ProductPricingCalculator {
-  calculate(params: PricingParams): PricingResult {
-    return {
-      unitPrice: params.basePrice,
-      totalPrice: params.basePrice * params.quantity,
-      discount: 0
-    };
+// product-service.ts
+export class ProductService {
+  async getProducts(filters?: ProductFilters) {
+    const { data } = await this.client.query({
+      query: GET_PRODUCTS,
+      variables: { filters }
+    });
+    return data.products;
   }
 }
 ```
 
-#### Step 3: Refactor
+### 3. Refactor Phase - Improve Code
+Refactor while keeping tests green. Add error handling, optimize, etc.
 
-Now that tests are passing, refactor for better code:
+## 🔌 API Mocking Strategies
 
+### Mock Service Worker (MSW) Setup
 ```typescript
-interface PricingTier {
-  threshold: number;
-  discount: number;
-  name: string;
-}
-
-export class ProductPricingCalculator {
-  private readonly pricingTiers: PricingTier[] = [
-    { threshold: 20000, discount: 0.10, name: 'bulk' },
-    { threshold: 5000, discount: 0.05, name: 'wholesale' },
-    { threshold: 0, discount: 0, name: 'retail' }
-  ];
-
-  calculate(params: PricingParams): PricingResult {
-    const tier = this.getPricingTier(params.quantity);
-    const unitPrice = this.applyDiscount(params.basePrice, tier.discount);
-
-    return {
-      unitPrice,
-      totalPrice: unitPrice * params.quantity,
-      discount: tier.discount * 100,
-      tierName: tier.name
-    };
-  }
-
-  private getPricingTier(quantity: number): PricingTier {
-    return this.pricingTiers.find(tier => quantity >= tier.threshold)!;
-  }
-
-  private applyDiscount(basePrice: number, discount: number): number {
-    return basePrice * (1 - discount);
-  }
-}
-```
-
-### TDD Best Practices
-
-1. **Start Small**: Begin with the simplest test case and gradually add complexity
-2. **One Assertion Per Test**: Keep tests focused on a single behavior
-3. **Test Behavior, Not Implementation**: Focus on what the code does, not how
-4. **Use Descriptive Test Names**: Make test intent clear
-5. **Follow AAA Pattern**: Arrange-Act-Assert
-
-## 📋 Testing Conventions
-
-### File Naming Conventions
-
-- **Unit tests**: `*.spec.ts` or `*.spec.tsx` (colocated with source files)
-- **Performance tests**: `*.bench.ts` (in `benchmarks/` directory)
-- **E2E tests**: `*.spec.ts` (in `e2e/` directory)
-- **Visual tests**: `*.spec.ts` (in `e2e/visual/` directory)
-- **Story files**: `*.stories.tsx` (for Storybook)
-
-**Important**: All test files must use TypeScript. No JavaScript files are allowed.
-
-### Test Structure
-
-Tests are colocated with the source files they test. Here's an example of the testing structure:
-
-```txt
-src/
-├── domains/
-│   └── commerce/
-│       ├── entities/
-│       │   ├── product.ts
-│       │   ├── product.spec.ts        # Unit test
-│       │   └── index.ts
-│       └── services/
-│           ├── pricing-calculator.ts
-│           └── pricing-calculator.spec.ts
-├── presentation/
-│   └── components/
-│       └── features/
-│           └── commerce/
-│               └── ProductCard/
-│                   ├── ProductCard.tsx
-│                   ├── ProductCard.spec.tsx
-│                   ├── ProductCard.stories.tsx
-│                   └── index.ts
-```
-
-For the complete project structure, see [Project Structure](../architecture/project-structure.md).
-
-### Test Organization Pattern
-
-```typescript
-describe('EntityName', () => {
-  describe('methodName', () => {
-    it('should handle specific scenario', () => {
-      // Arrange
-      // Act
-      // Assert
-    });
-  });
-});
-```
-
-## 🧪 Testing Types & Examples
-
-### Unit Testing
-
-**What to Test:**
-
-- Business logic in domain entities
-- Value objects validation
-- Pure utility functions
-- Component behavior (not implementation)
-- Custom hooks
-
-**Example - Domain Entity Testing:**
-
-```typescript
-// src/domains/commerce/entities/product.spec.ts
-import { Product } from './product';
-import { Result } from '@/domains/shared/types/result';
-
-describe('Product Entity', () => {
-  describe('creation', () => {
-    it('should create valid product with all required fields', () => {
-      const product = Product.create({
-        name: 'Besi Hollow 4x4',
-        sku: 'BH-4X4-GAL',
-        price: 125000,
-        unit: 'batang',
-        category: 'hollow-steel'
-      });
-
-      expect(product.isSuccess).toBe(true);
-      expect(product.value?.name).toBe('Besi Hollow 4x4');
-    });
-
-    it('should fail when price is negative', () => {
-      const product = Product.create({
-        name: 'Besi Hollow 4x4',
-        sku: 'BH-4X4-GAL',
-        price: -1000,
-        unit: 'batang',
-        category: 'hollow-steel'
-      });
-
-      expect(product.isFailure).toBe(true);
-      expect(product.error).toContain('Price must be positive');
-    });
-  });
-});
-```
-
-**Example - Component Testing:**
-
-```typescript
-// src/presentation/components/ui/Button/Button.spec.tsx
-import { render, screen, fireEvent } from '@testing-library/react';
-import { Button } from './Button';
-
-describe('Button Component', () => {
-  it('should render with text', () => {
-    render(<Button>Click me</Button>);
-    expect(screen.getByText('Click me')).toBeInTheDocument();
-  });
-
-  it('should call onClick handler when clicked', () => {
-    const handleClick = jest.fn();
-    render(<Button onClick={handleClick}>Click me</Button>);
-
-    fireEvent.click(screen.getByText('Click me'));
-    expect(handleClick).toHaveBeenCalledTimes(1);
-  });
-
-  it('should be disabled when disabled prop is true', () => {
-    render(<Button disabled>Click me</Button>);
-    expect(screen.getByText('Click me')).toBeDisabled();
-  });
-});
-```
-
-### Integration Testing
-
-**What to Test:**
-
-- Database operations
-- API endpoints
-- Service layer interactions
-- External API integrations
-
-**Example - Repository Integration Test:**
-
-```typescript
-// src/infrastructure/repositories/product-repository.spec.ts
-import { ProductRepository } from './product-repository';
-import { testDb } from '@/__tests__/helpers/test-db';
-
-describe('ProductRepository Integration', () => {
-  let repository: ProductRepository;
-
-  beforeAll(async () => {
-    await testDb.connect();
-    repository = new ProductRepository(testDb);
-  });
-
-  afterAll(async () => {
-    await testDb.disconnect();
-  });
-
-  beforeEach(async () => {
-    await testDb.clear();
-  });
-
-  it('should create and retrieve a product', async () => {
-    const productData = {
-      name: 'Besi Beton 10mm',
-      price: 85000,
-      unit: 'batang',
-      stock: 100,
-    };
-
-    const created = await repository.create(productData);
-    expect(created.id).toBeDefined();
-
-    const retrieved = await repository.findById(created.id);
-    expect(retrieved).toMatchObject(productData);
-  });
-});
-```
-
-### E2E Testing
-
-**What to Test:**
-
-- Critical user journeys
-- Full application workflows
-- Cross-browser compatibility
-- Mobile responsiveness
-
-**Example - E2E Test:**
-
-```typescript
-// e2e/specs/smoke/homepage.spec.ts
-import { test, expect } from '@playwright/test';
-
-test.describe('Homepage', () => {
-  test('should load and display hero section', async ({ page }) => {
-    await page.goto('/');
-
-    await expect(page).toHaveTitle(/SMS Perkasa/);
-    await expect(page.locator('h1')).toContainText('Distributor Baja');
-
-    const ctaButton = page.locator('text=Lihat Katalog Produk');
-    await expect(ctaButton).toBeVisible();
-  });
-
-  test('should navigate to product catalog', async ({ page }) => {
-    await page.goto('/');
-
-    await page.click('text=Lihat Katalog Produk');
-    await expect(page).toHaveURL('/produk');
-    await expect(page.locator('h1')).toContainText('Katalog Produk');
-  });
-});
-```
-
-### Performance Testing
-
-**What to Test:**
-
-- API endpoint response times
-- Database query performance
-- Component rendering speed
-- Search functionality performance
-- Bulk operations
-
-**Example - Performance Test:**
-
-```typescript
-// benchmarks/suites/api/product-search.bench.ts
-import { ProductSearchService } from '@/infrastructure/search/elasticsearch/queries/product-search';
-import { benchmark } from '@/benchmarks/helpers';
-
-describe('ProductSearchService Performance', () => {
-  const searchService = new ProductSearchService();
-
-  benchmark('should search products within 100ms', async () => {
-    const results = await searchService.search('besi beton');
-    return results;
-  }, {
-    maxDuration: 100, // milliseconds
-    iterations: 1000
-  });
-
-  benchmark('should handle concurrent searches', async () => {
-    const searches = Array(10).fill(null).map(() =>
-      searchService.search('steel plate')
-    );
-    return Promise.all(searches);
-  }, {
-    maxDuration: 500,
-    iterations: 100
-  });
-});
-```
-
-### Infrastructure Testing
-
-**Health Check Testing:**
-
-```typescript
-// src/health/checks/database-check.spec.ts
-import { DatabaseHealthCheck } from './database-check';
-import { HealthCheckResult } from '../types';
-
-describe('DatabaseHealthCheck', () => {
-  it('should report healthy when database is accessible', async () => {
-    const check = new DatabaseHealthCheck();
-    const result: HealthCheckResult = await check.execute();
-
-    expect(result.status).toBe('healthy');
-    expect(result.latency).toBeLessThan(100);
-  });
-
-  it('should report unhealthy on connection failure', async () => {
-    const check = new DatabaseHealthCheck({
-      connectionString: 'invalid://connection'
-    });
-    const result: HealthCheckResult = await check.execute();
-
-    expect(result.status).toBe('unhealthy');
-    expect(result.error).toBeDefined();
-  });
-});
-```
-
-**Rate Limiting Testing:**
-
-```typescript
-// src/infrastructure/rate-limiting/strategies/token-bucket.spec.ts
-import { TokenBucket } from './token-bucket';
-import { RateLimitConfig } from '../types';
-
-describe('TokenBucket', () => {
-  it('should allow requests within rate limit', () => {
-    const config: RateLimitConfig = {
-      capacity: 10,
-      refillRate: 2 // 2 tokens per second
-    };
-    const bucket = new TokenBucket(config);
-
-    for (let i = 0; i < 10; i++) {
-      expect(bucket.consume()).toBe(true);
-    }
-
-    // 11th request should fail
-    expect(bucket.consume()).toBe(false);
-  });
-});
-```
-
-**Cache Testing:**
-
-```typescript
-// src/infrastructure/cache/providers/redis/redis-cache.spec.ts
-import { RedisCache } from './redis-cache';
-import { CacheOptions } from '../../types';
-
-interface ProductCache {
-  name: string;
-  price: number;
-}
-
-describe('RedisCache', () => {
-  let cache: RedisCache;
-
-  beforeEach(() => {
-    cache = new RedisCache({ mock: true });
-  });
-
-  it('should store and retrieve values', async () => {
-    const product: ProductCache = { name: 'Steel Bar', price: 85000 };
-    await cache.set('product:123', product);
-    const value = await cache.get<ProductCache>('product:123');
-
-    expect(value).toEqual(product);
-  });
-
-  it('should respect TTL', async () => {
-    const options: CacheOptions = { ttl: 1 }; // 1 second
-    await cache.set('temp:123', 'temporary', options);
-
-    // Value should exist immediately
-    expect(await cache.get('temp:123')).toBe('temporary');
-
-    // Wait for expiration
-    await new Promise(resolve => setTimeout(resolve, 1100));
-
-    // Value should be gone
-    expect(await cache.get('temp:123')).toBeNull();
-  });
-});
-```
-
-**Migration Testing:**
-
-```typescript
-// migrations/tests/20240107120000-initial-schema.spec.ts
-import { runMigration, rollbackMigration } from '../scripts/migration-runner';
-import { testDb } from '../scripts/test-helpers';
-
-describe('Initial Schema Migration', () => {
-  beforeEach(async () => {
-    await testDb.clean();
-  });
-
-  it('should create all required tables', async () => {
-    await runMigration('20240107120000-initial-schema');
-
-    const tables = await testDb.getTables();
-    expect(tables).toContain('products');
-    expect(tables).toContain('users');
-    expect(tables).toContain('orders');
-  });
-
-  it('should rollback cleanly', async () => {
-    await runMigration('20240107120000-initial-schema');
-    await rollbackMigration('20240107120000-initial-schema');
-
-    const tables = await testDb.getTables();
-    expect(tables).toHaveLength(0);
-  });
-});
-```
-
-## ▶️ Running Tests
-
-### Test Commands
-
-```bash
-# Run all tests
-npm test
-
-# Run tests in watch mode
-npm run test:watch
-
-# Run tests with coverage
-npm run test:coverage
-
-# Run specific test file
-npm test product.spec.ts
-
-# Run tests matching pattern
-npm test -- --testNamePattern="should format"
-
-# Run E2E tests
-npm run test:e2e
-
-# Run visual regression tests
-npm run test:visual
-
-# Update visual regression baselines
-npm run test:visual:update
-
-# Run performance benchmarks
-npm run benchmark
-
-# Run specific benchmark suite
-npm run benchmark -- api/product-search
-
-# Compare benchmarks with baseline
-npm run benchmark:compare
-
-# Run tests in CI mode
-npm run test:ci
-```
-
-### Using Makefile Commands
-
-```bash
-# Run all tests
-make test
-
-# Run tests in watch mode
-make test-watch
-
-# Run tests with coverage
-make test-coverage
-
-# Run E2E tests
-make test-e2e
-
-# Run visual tests
-make test-visual
-```
-
-## ✨ Writing Good Tests
-
-### Best Practices
-
-1. **Descriptive Test Names**
-
-   ```typescript
-   // ❌ Bad
-   it('should work', () => {});
-
-   // ✅ Good
-   it('should return formatted currency with Rp symbol for positive amounts', () => {});
-   ```
-
-2. **Arrange-Act-Assert Pattern**
-
-   ```typescript
-   it('should calculate total with tax', () => {
-     // Arrange
-     const basePrice = 1000000;
-     const taxRate = 0.11;
-
-     // Act
-     const result = calculatePriceWithTax(basePrice, taxRate);
-
-     // Assert
-     expect(result.total).toBe(1110000);
-   });
-   ```
-
-3. **Test One Thing**
-
-   ```typescript
-   // ❌ Bad - Testing multiple things
-   it('should validate and format phone number', () => {
-     expect(isValidPhone('+62812345678')).toBe(true);
-     expect(formatPhone('+62812345678')).toBe('+62 812 345 678');
-   });
-
-   // ✅ Good - Separate tests
-   it('should validate Indonesian phone number', () => {
-     expect(isValidPhone('+62812345678')).toBe(true);
-   });
-
-   it('should format phone number with spaces', () => {
-     expect(formatPhone('+62812345678')).toBe('+62 812 345 678');
-   });
-   ```
-
-4. **Use Test Factories**
-
-   ```typescript
-   // test-factories.ts
-   export const createTestProduct = (overrides = {}) => ({
-     id: 'PROD-TEST-001',
-     name: 'Test Product',
-     price: 100000,
-     unit: 'pcs',
-     ...overrides,
-   });
-
-   // In tests
-   const product = createTestProduct({ price: 200000 });
-   ```
-
-5. **Mock External Dependencies**
-
-   ```typescript
-   jest.mock('@/infrastructure/email/sendgrid');
-
-   it('should send order confirmation email', async () => {
-     const mockSend = jest.fn().mockResolvedValue({ id: 'msg-123' });
-     (sendEmail as jest.Mock).mockImplementation(mockSend);
-
-     await orderService.confirmOrder(orderId);
-
-     expect(mockSend).toHaveBeenCalledWith({
-       to: 'customer@example.com',
-       template: 'order-confirmation',
-       data: expect.objectContaining({ orderId }),
-     });
-   });
-   ```
-
-### Common Testing Patterns
-
-#### Testing Validation
-
-```typescript
-// src/domains/shared/utils/indonesia/phone-validator.spec.ts
-import { IndonesianPhoneNumber } from './phone-validator';
-
-describe('IndonesianPhoneNumber', () => {
-  it.each([
-    ['+628123456789', true],
-    ['08123456789', true],
-    ['628123456789', true],
-    ['+1234567890', false],
-    ['123', false],
-  ])('should validate %s as %s', (phone: string, expected: boolean) => {
-    expect(IndonesianPhoneNumber.isValid(phone)).toBe(expected);
-  });
-});
-```
-
-#### Testing Async Operations
-
-```typescript
-// src/infrastructure/repositories/product-repository.spec.ts
-import { ProductRepository } from './product-repository';
-import { Product } from '@/domains/commerce/entities/product';
-
-describe('ProductRepository', () => {
-  it('should fetch product by ID', async () => {
-    const repository = new ProductRepository();
-
-    const product: Product | null = await repository.findById('PROD-001');
-
-    expect(product).toBeDefined();
-    expect(product?.id.value).toBe('PROD-001');
-  });
-});
-```
-
-#### Testing with Mocks
-
-```typescript
-// src/application/services/order-service.spec.ts
-import { OrderService } from './order-service';
-import { IEmailService } from '@/infrastructure/integrations/email/types';
-import { CreateOrderDTO } from '../dtos/create-order.dto';
-
-describe('OrderService', () => {
-  it('should send email after order creation', async () => {
-    const mockEmailService: IEmailService = {
-      send: jest.fn().mockResolvedValue(true)
-    };
-
-    const orderService = new OrderService(mockEmailService);
-    const orderData: CreateOrderDTO = {
-      customerEmail: 'customer@example.com',
-      items: []
-    };
-
-    await orderService.createOrder(orderData);
-
-    expect(mockEmailService.send).toHaveBeenCalledWith(
-      expect.objectContaining({
-        template: 'order-confirmation',
-        to: orderData.customerEmail
+// src/__tests__/mocks/handlers.ts
+import { graphql } from 'msw';
+
+export const handlers = [
+  graphql.query('GetProducts', (req, res, ctx) => {
+    return res(
+      ctx.data({
+        products: [
+          {
+            id: '1',
+            name: 'Steel Beam H-100',
+            sku: 'STL-H100',
+            pricing: {
+              tiers: [
+                { minQuantity: 1, price: 1500000 },
+                { minQuantity: 100, price: 1400000 }
+              ]
+            }
+          }
+        ]
       })
     );
+  })
+];
+```
+
+### Apollo Client Mocking
+```typescript
+// Component test with mocked queries
+const mocks = [
+  {
+    request: {
+      query: GET_PRODUCTS,
+      variables: { category: 'steel' }
+    },
+    result: {
+      data: {
+        products: mockProducts
+      }
+    }
+  }
+];
+
+test('displays products', async () => {
+  const { findByText } = renderWithProviders(
+    <ProductList category="steel" />,
+    { mocks }
+  );
+  
+  expect(await findByText('Steel Beam H-100')).toBeInTheDocument();
+});
+```
+
+## 🧩 Component Testing
+
+### Testing Patterns
+```typescript
+// ProductCard.spec.tsx
+import { render, screen, fireEvent } from '@testing-library/react';
+import { ProductCard } from './ProductCard';
+
+describe('ProductCard', () => {
+  const mockProduct = {
+    id: '1',
+    name: 'Steel Plate 10mm',
+    sku: 'PLT-10',
+    price: 850000,
+    image: '/images/steel-plate.jpg'
+  };
+
+  it('should display product information', () => {
+    render(<ProductCard product={mockProduct} />);
+    
+    expect(screen.getByText('Steel Plate 10mm')).toBeInTheDocument();
+    expect(screen.getByText('PLT-10')).toBeInTheDocument();
+    expect(screen.getByText('Rp 850.000')).toBeInTheDocument();
+  });
+
+  it('should handle add to cart click', () => {
+    const onAddToCart = jest.fn();
+    render(
+      <ProductCard 
+        product={mockProduct} 
+        onAddToCart={onAddToCart} 
+      />
+    );
+    
+    fireEvent.click(screen.getByRole('button', { name: /add to cart/i }));
+    expect(onAddToCart).toHaveBeenCalledWith(mockProduct);
+  });
+});
+```
+
+### Testing Hooks
+```typescript
+// use-auth.spec.ts
+import { renderHook, act } from '@testing-library/react';
+import { useAuth } from './use-auth';
+
+describe('useAuth', () => {
+  it('should handle login', async () => {
+    const { result } = renderHook(() => useAuth());
+    
+    await act(async () => {
+      await result.current.login('user@example.com', 'password');
+    });
+    
+    expect(result.current.isAuthenticated).toBe(true);
+    expect(result.current.user).toHaveProperty('email', 'user@example.com');
+  });
+});
+```
+
+## 🎭 Visual Regression Testing
+
+### Configuration
+Visual testing is already configured with Playwright. Tests are in `e2e/visual/`.
+
+### Writing Visual Tests
+```typescript
+// e2e/visual/product-page-visual.spec.ts
+import { test, expect } from '@playwright/test';
+
+test.describe('Product Page Visual Regression', () => {
+  test('product detail page screenshot', async ({ page }) => {
+    // Mock API response
+    await page.route('**/api/products/*', route => {
+      route.fulfill({
+        status: 200,
+        body: JSON.stringify(mockProductData)
+      });
+    });
+
+    await page.goto('/products/steel-beam-h100');
+    
+    // Wait for content to load
+    await page.waitForSelector('[data-testid="product-details"]');
+    
+    // Take screenshot
+    await expect(page).toHaveScreenshot('product-detail.png');
+  });
+
+  test('responsive layouts', async ({ page }) => {
+    await page.goto('/products');
+    
+    // Desktop
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    await expect(page).toHaveScreenshot('products-desktop.png');
+    
+    // Mobile
+    await page.setViewportSize({ width: 375, height: 667 });
+    await expect(page).toHaveScreenshot('products-mobile.png');
+  });
+});
+```
+
+### Managing Baselines
+```bash
+# Update baselines after intentional UI changes
+npm run test:visual:update
+
+# Run visual tests in CI
+npm run test:visual
+```
+
+## 🚀 E2E Testing
+
+### Critical User Journeys
+```typescript
+// e2e/specs/critical/checkout-flow.spec.ts
+import { test, expect } from '@playwright/test';
+
+test.describe('Checkout Flow', () => {
+  test('complete purchase journey', async ({ page }) => {
+    // 1. Browse products
+    await page.goto('/products');
+    await page.click('[data-testid="product-card"]:first-child');
+    
+    // 2. Add to cart
+    await page.click('button:has-text("Add to Cart")');
+    await expect(page.locator('[data-testid="cart-count"]')).toHaveText('1');
+    
+    // 3. Proceed to checkout
+    await page.click('[data-testid="cart-icon"]');
+    await page.click('button:has-text("Checkout")');
+    
+    // 4. Fill shipping info
+    await page.fill('[name="address"]', 'Jl. Sudirman No. 1');
+    await page.fill('[name="city"]', 'Jakarta');
+    
+    // 5. Complete order
+    await page.click('button:has-text("Place Order")');
+    await expect(page).toHaveURL(/\/orders\/confirmation/);
   });
 });
 ```
 
 ## 📊 Test Coverage
 
-### Coverage Goals
+### Coverage Requirements
+- **Overall**: Minimum 80%
+- **Domain Layer**: 90%+ (business logic)
+- **Components**: 80%+ (UI logic)
+- **Utilities**: 100% (pure functions)
 
-- Overall: **80%** minimum
-- Critical paths: **95%** minimum
-- Domain layer: **90%** minimum
-- New code: **100%** (enforced via pre-commit)
-
-### Viewing Coverage
-
+### Running Coverage Reports
 ```bash
 # Generate coverage report
 npm run test:coverage
 
-# Open HTML report
+# View HTML report
 open coverage/lcov-report/index.html
 ```
 
 ### Coverage Configuration
-
 ```javascript
 // jest.config.js
 module.exports = {
@@ -769,179 +312,158 @@ module.exports = {
       branches: 80,
       functions: 80,
       lines: 80,
-      statements: 80,
+      statements: 80
     },
     './src/domains/': {
       branches: 90,
       functions: 90,
       lines: 90,
-      statements: 90,
-    },
-  },
+      statements: 90
+    }
+  }
 };
 ```
 
-## 🚀 CI/CD Integration
+## 🎯 Testing Best Practices
 
-Tests run automatically on:
+### Do's ✅
+- Write tests before code (TDD)
+- Test user behavior, not implementation
+- Use descriptive test names
+- Keep tests simple and focused
+- Mock all external dependencies
+- Use data-testid for E2E selectors
+- Maintain visual regression baselines
 
-- Pre-commit (unit tests for changed files)
-- Pre-push (full test suite)
-- Pull requests (all tests + coverage)
-- Main branch (full suite + E2E + visual)
+### Don'ts ❌
+- Don't test implementation details
+- Don't make real API calls in tests
+- Don't use random/time-based data
+- Don't skip failing tests
+- Don't test third-party libraries
+- Don't use CSS selectors in E2E tests
 
-### Git Hooks
+## 🔧 Debugging Tests
 
+### Jest Debugging
 ```bash
-# .husky/pre-commit
-npm run test:staged
+# Run specific test file
+npm test -- product-service.spec.ts
 
-# .husky/pre-push
-npm run test:ci
+# Run tests matching pattern
+npm test -- --testNamePattern="should fetch products"
+
+# Debug in VS Code
+# Add breakpoint and use Jest: Debug option
 ```
 
-### GitHub Actions Example
-
-```yaml
-# .github/workflows/test.yml
-name: Test Suite
-
-on:
-  pull_request:
-    types: [opened, synchronize]
-
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-
-      - name: Setup Node
-        uses: actions/setup-node@v3
-        with:
-          node-version: '18'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run tests with coverage
-        run: npm run test:coverage
-
-      - name: Upload coverage
-        uses: codecov/codecov-action@v3
-```
-
-## 🐛 Debugging Tests
-
-### VS Code Debugging
-
-```json
-// .vscode/launch.json
-{
-  "type": "node",
-  "request": "launch",
-  "name": "Jest Current File",
-  "program": "${workspaceFolder}/node_modules/.bin/jest",
-  "args": ["${fileBasename}", "--runInBand"],
-  "console": "integratedTerminal",
-  "internalConsoleOptions": "neverOpen"
-}
-```
-
-### Debugging Common Issues
-
-1. **Async Tests**
-
-   ```typescript
-   // ❌ Missing async/await
-   it('should fetch data', () => {
-     const data = fetchData();
-     expect(data).toBeDefined();
-   });
-
-   // ✅ Proper async handling
-   it('should fetch data', async () => {
-     const data = await fetchData();
-     expect(data).toBeDefined();
-   });
-   ```
-
-2. **Cleanup**
-
-   ```typescript
-   afterEach(() => {
-     jest.clearAllMocks();
-     cleanup(); // React Testing Library
-   });
-   ```
-
-3. **Flaky Tests**
-   - Use `waitFor` for async operations
-   - Mock timers when testing time-dependent code
-   - Use fixed dates/times in tests
-
-### Debug Mode
-
+### Playwright Debugging
 ```bash
-# Enable Jest debug mode
-node --inspect-brk node_modules/.bin/jest --runInBand
+# Run in headed mode
+npm run test:e2e:headed
 
-# Run with verbose output
-npm test -- --verbose
+# Debug specific test
+npx playwright test --debug checkout-flow.spec.ts
 
-# Run single test with debugging
-npm test -- --runInBand --detectOpenHandles
+# Use Playwright Inspector
+PWDEBUG=1 npm run test:e2e
 ```
 
-## ✅ TDD Checklist
+## 📚 Testing Patterns
 
-Before writing code:
+### Testing Async Operations
+```typescript
+// Testing loading states
+it('should show loading state', async () => {
+  const { getByTestId } = render(<ProductList />);
+  expect(getByTestId('loading-spinner')).toBeInTheDocument();
+  
+  await waitFor(() => {
+    expect(getByTestId('product-grid')).toBeInTheDocument();
+  });
+});
+```
 
-- [ ] Write a failing test
-- [ ] Run the test and see it fail
-- [ ] Understand why it fails
+### Testing Error States
+```typescript
+// Mock error response
+const errorMock = {
+  request: { query: GET_PRODUCTS },
+  error: new Error('Failed to fetch products')
+};
 
-While writing code:
+it('should display error message', async () => {
+  const { findByText } = renderWithProviders(
+    <ProductList />,
+    { mocks: [errorMock] }
+  );
+  
+  expect(await findByText(/failed to load products/i)).toBeInTheDocument();
+});
+```
 
-- [ ] Write minimal code to pass
-- [ ] Don't add unnecessary features
-- [ ] Run tests frequently
+### Testing User Interactions
+```typescript
+it('should filter products by category', async () => {
+  const { getByRole, findByText } = render(<ProductCatalog />);
+  
+  const filterButton = getByRole('button', { name: /steel plates/i });
+  fireEvent.click(filterButton);
+  
+  expect(await findByText('Steel Plate 10mm')).toBeInTheDocument();
+  expect(queryByText('Steel Beam H-100')).not.toBeInTheDocument();
+});
+```
 
-After tests pass:
+## 🚨 Common Testing Pitfalls
 
-- [ ] Refactor if needed
-- [ ] Ensure all tests still pass
-- [ ] Add more test cases
-- [ ] Consider edge cases
+### 1. Testing Implementation
+```typescript
+// ❌ Bad - Testing implementation
+expect(component.state.isLoading).toBe(true);
 
-## 📚 Resources
+// ✅ Good - Testing behavior
+expect(screen.getByTestId('loading-spinner')).toBeInTheDocument();
+```
 
-- [Jest Documentation](https://jestjs.io/docs/getting-started)
-- [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/)
-- [Playwright Documentation](https://playwright.dev/docs/intro)
-- [Test-Driven Development by Example - Kent Beck](https://www.amazon.com/Test-Driven-Development-Kent-Beck/dp/0321146530)
-- [Growing Object-Oriented Software, Guided by Tests](https://www.amazon.com/Growing-Object-Oriented-Software-Guided-Tests/dp/0321503627)
-- [Testing Best Practices](https://github.com/goldbergyoni/javascript-testing-best-practices)
+### 2. Not Waiting for Async
+```typescript
+// ❌ Bad - Not waiting
+fireEvent.click(submitButton);
+expect(screen.getByText('Success')).toBeInTheDocument();
 
-## 📝 Changelog
+// ✅ Good - Proper waiting
+fireEvent.click(submitButton);
+expect(await screen.findByText('Success')).toBeInTheDocument();
+```
 
-### v2.2 - January 2025
+### 3. Overusing Mocks
+```typescript
+// ❌ Bad - Mocking everything
+jest.mock('./utils/format-currency');
 
-- **Consolidated Guide**: Merged TDD Guide and Testing Strategy into comprehensive Testing Guide
-- **Added Infrastructure Testing**: New section covering health checks, rate limiting, caching, and migrations
-- **Enhanced TDD Examples**: Added step-by-step TDD workflow with practical calculator example
-- **Improved Organization**: Better structure with clear testing types and examples
-- **Added Performance Testing**: Benchmarking examples and patterns
-- **Updated Commands**: Added Makefile commands and new testing scripts
-- **Visual Testing References**: Links to dedicated visual testing guide
-- **Added Metadata**: Version and audience information for clarity
+// ✅ Good - Test actual behavior
+import { formatCurrency } from './utils/format-currency';
+expect(formatCurrency(1000000)).toBe('Rp 1.000.000');
+```
 
-### v2.1 - December 2024
+## 📈 Continuous Improvement
 
-- Initial separation of TDD and testing strategies
-- Basic testing patterns and examples
+### Test Metrics to Track
+- Coverage percentage trends
+- Test execution time
+- Flaky test frequency
+- Visual regression catch rate
 
-### v2.0 - November 2024
+### Regular Reviews
+- Weekly: Review new test patterns
+- Monthly: Analyze coverage reports
+- Quarterly: Update testing strategies
 
-- First version with Next.js 15 App Router patterns
-- Basic Jest and React Testing Library setup
+## 🎓 Learning Resources
+
+- [Testing Library Docs](https://testing-library.com/)
+- [Jest Documentation](https://jestjs.io/)
+- [Playwright Guides](https://playwright.dev/docs/intro)
+- [MSW Documentation](https://mswjs.io/)
+- Internal: Review existing test files for patterns

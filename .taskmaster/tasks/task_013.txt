@@ -1,55 +1,43 @@
 # Task ID: 13
-# Title: Implement internationalization with next-i18next
+# Title: Implement SEO Foundation and Meta Management
 # Status: pending
-# Dependencies: 1, 12
-# Priority: high
-# Description: Setup bilingual support for Bahasa Indonesia and English using next-i18next
+# Dependencies: 7, 8, 9
+# Priority: medium
+# Description: Add technical SEO features including structured data and dynamic meta tags
 # Details:
-Install next-i18next@15.2.0 and configure next-i18next.config.js with Indonesian (id) and English (en) locales. Create translation files in public/locales/{id,en}/common.json, navigation.json, products.json. Setup useTranslation hooks and Trans components. Configure language detection and switching. Implement RTL support preparation.
+Implement dynamic meta tags using Next.js Metadata API for all pages. Add JSON-LD structured data for products using Schema.org Product markup. Create XML sitemap generation using next-sitemap 4.x with dynamic product URLs. Configure robots.txt with proper crawling directives. Implement Open Graph and Twitter Card meta tags for social sharing. Add canonical URLs to prevent duplicate content issues. Create breadcrumb structured data markup. Implement hreflang tags for bilingual content.
 
 # Test Strategy:
-Verify language switching works correctly, translations load properly, URL routing includes locale prefixes, and fallback language handles missing translations.
+Verify meta tags generate correctly for all pages, structured data validates in Google Rich Results Test, sitemap includes all pages, and social sharing displays proper previews.
 
 # Subtasks:
-## 1. Install next-i18next and Dependencies [pending]
+## 1. Implement Dynamic Meta Tags [pending]
 ### Dependencies: None
-### Description: Add next-i18next and any required peer dependencies to the Next.js project using npm or yarn.
+### Description: Develop and integrate logic to generate dynamic meta tags (title, description, keywords) for all relevant page types, ensuring content is unique and optimized for SEO.
 ### Details:
-Run `npm install next-i18next` or `yarn add next-i18next` in the project root. Ensure i18next is also installed if not included.
+Meta tags should be generated based on page content and context, supporting dynamic routes and templates.
 
-## 2. Configure Locales in next-i18next.config.js [pending]
+## 2. Add Structured Data Markup [pending]
 ### Dependencies: 13.1
-### Description: Set up the next-i18next configuration file to define supported locales and the default locale.
+### Description: Integrate structured data (e.g., JSON-LD with Schema.org) into page templates to help search engines understand the content and improve eligibility for rich results.
 ### Details:
-Create a `next-i18next.config.js` file at the project root. Specify `locales` (e.g., ['en', 'ar']) and `defaultLocale` (e.g., 'en'). Optionally, configure `localePath` and other advanced options as needed.
+Follow Google and Schema.org guidelines for structured data. Ensure markup is dynamic and reflects the actual page content, such as products, articles, or events.
 
-## 3. Integrate next-i18next with Next.js Configuration [pending]
-### Dependencies: 13.2
-### Description: Import and use the next-i18next configuration in next.config.js to enable internationalized routing.
+## 3. Generate and Maintain XML Sitemap [pending]
+### Dependencies: 13.1
+### Description: Create an automated process to generate and update an XML sitemap that includes all indexable pages, ensuring search engines can efficiently crawl the site.
 ### Details:
-Modify `next.config.js` to import the i18n config from `next-i18next.config.js` and include it in the exported configuration object.
+Sitemap should be updated dynamically as content changes and submitted to search engines as needed.
 
-## 4. Create Translation Files for Each Locale [pending]
-### Dependencies: 13.2
-### Description: Set up translation JSON files for each supported language and namespace in the appropriate directory.
+## 4. Configure robots.txt File [pending]
+### Dependencies: 13.3
+### Description: Set up and maintain a robots.txt file to control search engine crawler access to specific site sections, balancing crawl efficiency and privacy.
 ### Details:
-Create folders for each locale (e.g., `public/locales/en`, `public/locales/ar`) and add translation files (e.g., `common.json`) with key-value pairs for translations.
+Ensure robots.txt allows crawling of important pages and blocks sensitive or duplicate content as appropriate.
 
-## 5. Set Up Translation Hooks and Components [pending]
-### Dependencies: 13.3, 13.4
-### Description: Implement hooks and components to access and display translations in the application.
+## 5. Implement Social Sharing Meta Tags [pending]
+### Dependencies: 13.1
+### Description: Add Open Graph and Twitter Card meta tags to all relevant pages to optimize how content appears when shared on social media platforms.
 ### Details:
-Use the `useTranslation` hook from next-i18next in components/pages to retrieve and render translated strings.
-
-## 6. Configure Language Detection and Switching [pending]
-### Dependencies: 13.5
-### Description: Enable automatic language detection and implement UI controls for switching languages.
-### Details:
-Configure language detection in the i18next config and add a language switcher component that updates the locale based on user selection.
-
-## 7. Implement RTL (Right-to-Left) Preparation and Verify Language Switching [pending]
-### Dependencies: None
-### Description: Add logic to handle RTL layouts for languages like Arabic and verify that language switching and fallbacks work as expected.
-### Details:
-Detect RTL languages and apply appropriate direction styles (e.g., `dir='rtl'`). Test the app to ensure translations load, layout adjusts, and switching between languages works correctly.
+Meta tags should be dynamically generated to reflect the page's title, description, image, and URL for enhanced social sharing.
 

@@ -1,49 +1,37 @@
 # Task ID: 11
-# Title: Install and configure shadcn/ui with Tailwind CSS
+# Title: Build Static Information Pages
 # Status: pending
-# Dependencies: 1
-# Priority: high
-# Description: Setup shadcn/ui component library with Tailwind CSS for consistent design system
+# Dependencies: 5, 6
+# Priority: medium
+# Description: Create About Us, Contact, and FAQ pages with forms and bilingual content
 # Details:
-Install shadcn/ui CLI and initialize with Next.js preset. Configure tailwind.config.js with shadcn/ui theme, custom colors for steel/building materials industry (grays, blues, oranges). Install core components: Button, Card, Input, Select, Dialog, Sheet. Setup CSS variables for theming and dark mode support. Configure component variants and size systems.
+Build About Us page with company history, mission, values, and team information. Create Contact page with multiple communication channels and embedded map. Implement contact form using react-hook-form 7.x with zod validation. Build FAQ page with collapsible sections using Headless UI Disclosure. Add form submission handling with success/error states. Implement email sending via API route using nodemailer or similar. Create breadcrumb navigation for all static pages. Ensure all content supports bilingual display with proper i18n keys.
 
 # Test Strategy:
-Verify all shadcn/ui components render correctly, theming system works, responsive design functions properly, and accessibility standards are met.
+Test contact form validates correctly, submissions succeed with proper feedback, FAQ sections expand/collapse smoothly, and all content displays in both languages correctly.
 
 # Subtasks:
-## 1. Install shadcn/ui and Initialize Project [pending]
+## 1. Create About Us page [pending]
 ### Dependencies: None
-### Description: Set up the project and install shadcn/ui using the CLI, ensuring all dependencies are added.
+### Description: Implement a static About Us page with company information, team details, and mission statement
 ### Details:
-Use the appropriate CLI command (e.g., `npx shadcn-ui init`) to initialize the project and install shadcn/ui. This step may also scaffold necessary files and folders.
+Use HTML for structure and CSS for styling. Include sections for company history, team member profiles with photos, and mission/vision statements. Ensure responsive design for mobile compatibility.
 
-## 2. Install and Configure Tailwind CSS [pending]
-### Dependencies: 11.1
-### Description: Install Tailwind CSS and configure it for the project as required by shadcn/ui.
+## 2. Develop Contact page with form [pending]
+### Dependencies: None
+### Description: Build a Contact page with a functional form for user inquiries
 ### Details:
-Follow Tailwind CSS installation instructions, update configuration files (e.g., tailwind.config.js), and ensure Tailwind is properly integrated with the project.
+Create HTML structure with form elements including name, email, subject, and message fields. Implement client-side validation using JavaScript. Style the form with CSS for user-friendly interface. Include contact information and location map.
 
-## 3. Customize Tailwind Theme [pending]
+## 3. Implement FAQ page with collapsible sections [pending]
+### Dependencies: None
+### Description: Create an FAQ page with expandable/collapsible question and answer sections
+### Details:
+Structure the page with HTML for FAQ content. Use JavaScript to implement the collapsible functionality. Style with CSS for visual cues on expandable sections. Organize FAQs by categories for better user navigation.
+
+## 4. Set up email submission handling [pending]
 ### Dependencies: 11.2
-### Description: Modify the Tailwind configuration to customize the theme according to project requirements.
+### Description: Implement backend functionality to process form submissions and send emails
 ### Details:
-Edit tailwind.config.js to adjust colors, fonts, spacing, and other theme settings as needed for your design.
-
-## 4. Install Core shadcn/ui Components [pending]
-### Dependencies: 11.2
-### Description: Add essential shadcn/ui components to the project using the CLI or registry.
-### Details:
-Use the shadcn CLI to add core components (e.g., Button, Input) to your project, ensuring they are available for use.
-
-## 5. Set Up Theming and Dark Mode [pending]
-### Dependencies: 11.3, 11.4
-### Description: Configure theming and enable dark mode support in Tailwind and shadcn/ui.
-### Details:
-Update Tailwind and shadcn/ui configuration to support dark mode, and ensure theme switching logic is implemented if required.
-
-## 6. Verify Component Rendering [pending]
-### Dependencies: 11.5
-### Description: Test and verify that shadcn/ui components render correctly with the customized theme and dark mode.
-### Details:
-Render core components in the app, check for correct styling, and ensure theme and dark mode work as expected.
+Create a server-side script to handle form data from the Contact page. Implement email sending functionality using appropriate libraries or services. Add confirmation messages for successful submissions and error handling for failed attempts. Set up form data validation on the server side.
 

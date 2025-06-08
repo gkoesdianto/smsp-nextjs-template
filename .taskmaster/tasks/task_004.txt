@@ -1,55 +1,55 @@
 # Task ID: 4
-# Title: Setup PostgreSQL database with Docker Compose
+# Title: Implement Data Layer and API Integration
 # Status: pending
-# Dependencies: 1
+# Dependencies: 1, 2
 # Priority: high
-# Description: Configure PostgreSQL database using Docker Compose for local development environment
+# Description: Set up Apollo Client, GraphQL integration, and caching strategies
 # Details:
-Create docker-compose.yml with PostgreSQL 15 service, persistent volume, and environment variables. Setup .env.local with DATABASE_URL connection string. Install pg@8.11.3, @types/pg, and prisma@5.7.1 as ORM. Initialize Prisma with schema.prisma, configure PostgreSQL provider. Create npm scripts for database operations: db:up, db:down, db:reset, db:migrate.
+Install Apollo Client 3.8+ with @apollo/experimental-nextjs-app-support for App Router. Configure GraphQL client with error handling, request/response interceptors, and retry logic (3 attempts, exponential backoff). Set up React Query 5.x as fallback for REST endpoints. Install and configure Redis client (ioredis 5.x) for server-side caching. Create type-safe API client with GraphQL Code Generator. Implement request deduplication and cache invalidation strategies. Set up MSW handlers for development API mocking.
 
 # Test Strategy:
-Verify Docker container starts successfully, database connection established, Prisma can connect and run migrations, and environment variables load correctly.
+Test GraphQL queries execute successfully, caching works as expected, error handling gracefully manages network failures, and MSW mocks provide consistent development data.
 
 # Subtasks:
-## 1. Create docker-compose.yml file [pending]
+## 1. Apollo Client Setup [pending]
 ### Dependencies: None
-### Description: Create a docker-compose.yml file that defines the PostgreSQL database service with appropriate configuration
+### Description: Configure and initialize Apollo Client for GraphQL data fetching
 ### Details:
-Define a PostgreSQL service with proper image version, port mapping (5432:5432), volume for data persistence, and restart policy. Include container name and network settings for easy reference.
+Install required packages (@apollo/client and graphql). Create an ApolloClient instance with proper configuration including URI pointing to the GraphQL server and InMemoryCache setup. Wrap the application with ApolloProvider to make the client available throughout the component tree.
 
-## 2. Configure environment variables [pending]
+## 2. GraphQL Integration [pending]
 ### Dependencies: 4.1
-### Description: Set up environment variables for database connection and application configuration
+### Description: Implement GraphQL schema, queries, and mutations
 ### Details:
-Create a .env file with DATABASE_URL, POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB variables. Ensure the docker-compose.yml references these variables instead of hardcoding values for better security and flexibility.
+Define GraphQL schema with type definitions. Create query and mutation operations for data fetching and manipulation. Implement resolvers to handle the operations. Set up proper error handling within GraphQL operations. Ensure proper authentication and authorization mechanisms.
 
-## 3. Install project dependencies [pending]
-### Dependencies: None
-### Description: Install necessary npm packages for database connectivity
-### Details:
-Run npm install to add required packages: prisma, @prisma/client, pg, and any other database-related dependencies needed for the project.
-
-## 4. Initialize Prisma ORM [pending]
-### Dependencies: 4.2, 4.3
-### Description: Set up Prisma schema and configuration for database access
-### Details:
-Run npx prisma init to create the initial Prisma setup. Configure the schema.prisma file with the correct database connection and define your data models according to project requirements.
-
-## 5. Create database scripts [pending]
-### Dependencies: 4.4
-### Description: Develop scripts for database operations like migrations and seeding
-### Details:
-Add npm scripts in package.json for common database operations: generate Prisma client, run migrations, seed data, and reset the database when needed. Include a script to validate database connectivity.
-
-## 6. Start Docker containers [pending]
+## 3. React Query Configuration [pending]
 ### Dependencies: 4.1, 4.2
-### Description: Launch the database container using Docker Compose
+### Description: Set up React Query alongside Apollo Client for optimized state management
 ### Details:
-Run docker-compose up command to start the database container. Use appropriate flags like -d for detached mode. Verify the container is running with docker ps and check logs with docker-compose logs.
+Install and configure React Query library. Implement custom hooks for data fetching using useQuery and useMutation. Set up query invalidation strategies and refetching policies. Configure proper stale time and cache time settings for different query types.
 
-## 7. Verify database connectivity [pending]
-### Dependencies: 4.5, 4.6
-### Description: Test the connection to the PostgreSQL database
+## 4. Redis Caching Implementation [pending]
+### Dependencies: 4.2
+### Description: Integrate Redis for server-side caching of GraphQL responses
 ### Details:
-Create and run a test script that connects to the database using Prisma client. Verify that the application can successfully connect to the database, perform basic operations, and handle connection errors appropriately.
+Set up Redis server connection. Implement cache middleware for GraphQL responses. Configure cache expiration policies based on data types. Implement cache invalidation strategies for mutations. Add monitoring for cache hit/miss rates.
+
+## 5. Type Generation [pending]
+### Dependencies: 4.2
+### Description: Implement automatic type generation from GraphQL schema
+### Details:
+Set up GraphQL Code Generator or similar tool. Configure type generation for queries, mutations, and fragments. Integrate generated types with Apollo Client and React components. Implement continuous type generation in the build process. Create type guards for runtime type checking.
+
+## 6. Error Handling [pending]
+### Dependencies: 4.1, 4.2, 4.3
+### Description: Implement comprehensive error handling for network and GraphQL errors
+### Details:
+Create error boundary components for React. Implement global error handling for Apollo Client. Set up retry logic for failed network requests. Create user-friendly error messages and notifications. Implement logging for errors to monitoring services.
+
+## 7. API Mocking [pending]
+### Dependencies: 4.2, 4.5
+### Description: Set up mock API responses for development and testing
+### Details:
+Implement GraphQL mocking server using tools like MSW or Apollo Server. Create realistic mock data that conforms to the schema. Set up conditional mocking based on environment. Create mock scenarios for error states and edge cases. Implement delay simulation for testing loading states.
 
