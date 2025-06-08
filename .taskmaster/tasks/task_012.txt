@@ -1,0 +1,11 @@
+# Task ID: 12
+# Title: Create base layout components: Header, Footer, responsive layouts
+# Status: pending
+# Dependencies: 11
+# Priority: high
+# Description: Build foundational layout components that provide consistent structure across all pages with mobile-first responsive design
+# Details:
+Create Header component with logo, navigation menu, language switcher, and WhatsApp contact button. Build Footer with company info, links, and social media. Implement responsive navigation with mobile hamburger menu. Create Layout wrapper component for consistent page structure. Add skip navigation link for accessibility. Implement sticky header with scroll behavior.
+
+# Test Strategy:
+Test responsive behavior at mobile (375px), tablet (768px), and desktop (1440px) breakpoints. Verify navigation menu works on touch devices. Test keyboard navigation through all interactive elements. Check layout consistency across different pages. Test sticky header performance on scroll.

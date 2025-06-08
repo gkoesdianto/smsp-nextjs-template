@@ -1,0 +1,11 @@
+# Task ID: 16
+# Title: Create product detail page with specifications and gallery
+# Status: pending
+# Dependencies: 14, 15
+# Priority: high
+# Description: Build detailed product pages showcasing full product information, image galleries, and comprehensive specifications
+# Details:
+Create dynamic /products/[slug] pages with SSG and ISR. Implement image gallery with zoom functionality and thumbnail navigation. Display detailed specifications in organized sections. Add breadcrumb navigation. Include related products section. Implement structured data for SEO. Add WhatsApp inquiry button with pre-filled product info. Create print-friendly view option.
+
+# Test Strategy:
+Test image gallery on touch and mouse devices. Verify all product data displays correctly. Test breadcrumb navigation accuracy. Check structured data validation. Test WhatsApp integration with product context. Verify print view formatting.

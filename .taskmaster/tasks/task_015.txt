@@ -1,0 +1,11 @@
+# Task ID: 15
+# Title: Build product catalog page with filtering and categories
+# Status: pending
+# Dependencies: 14, 11, 13
+# Priority: high
+# Description: Create a comprehensive product catalog page with category navigation, filtering capabilities, and responsive grid layout
+# Details:
+Create /products page with SSG for performance. Implement product grid with responsive columns. Add category sidebar navigation with nested categories support. Create filter components for specifications and attributes. Implement pagination or infinite scroll. Add loading skeletons for better UX. Create ProductCard component with image, name, category, and view details CTA.
+
+# Test Strategy:
+Test filtering logic with multiple filter combinations. Verify pagination/infinite scroll works correctly. Test responsive grid layout on different devices. Check that filters persist on navigation. Test performance with large product datasets.

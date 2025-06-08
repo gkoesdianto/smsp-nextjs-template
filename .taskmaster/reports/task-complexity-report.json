@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2025-06-07T18:09:04.478Z",
+    "generatedAt": "2025-06-08T03:08:02.492Z",
     "tasksAnalyzed": 23,
     "totalTasks": 23,
     "analysisCount": 23,
@@ -11,187 +11,187 @@
   "complexityAnalysis": [
     {
       "taskId": 1,
-      "taskTitle": "Initialize Next.js 15 project with TypeScript",
+      "taskTitle": "Initialize Next.js 15 project with TypeScript, App Router, and essential configurations",
       "complexityScore": 6,
       "recommendedSubtasks": 6,
-      "expansionPrompt": "Break down the initialization of a Next.js 15 project with TypeScript into subtasks such as: running the create-next-app command with the correct flags, verifying TypeScript strict mode, configuring next.config.js for i18n, setting up environment variable files, enabling App Router and import aliases, and validating the setup with build/type-check commands.",
-      "reasoning": "This task involves multiple configuration steps beyond a basic project setup, including strict TypeScript, i18n, environment management, and production readiness. Each step is straightforward but collectively requires careful attention to detail and verification to ensure a robust foundation.[1][3][5]"
+      "expansionPrompt": "Break down the initialization of a Next.js 15 project with TypeScript, App Router, and essential configurations into subtasks such as project scaffolding, TypeScript strict mode setup, App Router verification, Tailwind and ESLint integration, i18n configuration, and environment variable structure setup.",
+      "reasoning": "While the initialization process is well-documented and mostly guided by CLI prompts, it involves several configuration steps (TypeScript strict mode, App Router, Tailwind, ESLint, i18n, env setup) that require attention to detail for a production-ready foundation.[1][3][5]"
     },
     {
       "taskId": 2,
-      "taskTitle": "Configure Git repository with CI/CD pipeline",
-      "complexityScore": 8,
+      "taskTitle": "Configure Git repository with branch protection and GitHub Actions CI/CD pipeline",
+      "complexityScore": 7,
       "recommendedSubtasks": 7,
-      "expansionPrompt": "Expand this task into subtasks covering: initializing the Git repository, setting up .gitignore, creating and protecting branches, configuring GitHub Actions for CI (lint, type-check, tests, build), adding deployment workflow for DigitalOcean, managing secrets, and creating PR/issue templates.",
-      "reasoning": "Setting up a secure and automated CI/CD pipeline with branch protection, multiple workflows, and deployment integration is complex and critical for team collaboration and production reliability. Each aspect (CI, CD, branch rules, templates) is a significant subtask."
+      "expansionPrompt": "Expand this task into subtasks covering Git initialization, .gitignore setup, branch creation, branch protection rule configuration, GitHub Actions workflow for CI, deployment workflow stub, and semantic versioning/conventional commits setup.",
+      "reasoning": "This task spans both repository management and CI/CD automation, requiring knowledge of GitHub branch protection, workflow YAML, and semantic commit conventions. Each area is distinct and critical for team collaboration and code quality."
     },
     {
       "taskId": 3,
-      "taskTitle": "Setup code quality tools",
-      "complexityScore": 7,
+      "taskTitle": "Setup code quality tools: ESLint, Prettier, Husky, and lint-staged",
+      "complexityScore": 6,
       "recommendedSubtasks": 6,
-      "expansionPrompt": "List subtasks for installing and configuring ESLint, Prettier, Husky, lint-staged, customizing lint rules, adding scripts to package.json, and setting up pre-commit hooks.",
-      "reasoning": "Integrating multiple code quality tools and ensuring they work together (including pre-commit hooks and CI integration) requires careful configuration and testing, especially for a team environment."
+      "expansionPrompt": "Decompose this task into subtasks for ESLint installation/configuration, Prettier setup, Husky installation, lint-staged configuration, ignore file creation, and commit message validation.",
+      "reasoning": "Setting up code quality tools involves multiple tools and their integration, but each step is well-supported by documentation and community best practices."
     },
     {
       "taskId": 4,
-      "taskTitle": "Setup PostgreSQL database with Docker",
-      "complexityScore": 8,
+      "taskTitle": "Setup PostgreSQL database with Docker Compose for local development",
+      "complexityScore": 7,
       "recommendedSubtasks": 7,
-      "expansionPrompt": "Break down into subtasks: writing docker-compose.yml, configuring pgAdmin and Redis, creating init scripts, setting up Prisma ORM and initial schema, configuring migrations, setting up environment variables, and adding health checks.",
-      "reasoning": "This task covers multi-service Docker setup, database initialization, ORM integration, and migration workflows, each of which is a substantial technical step requiring validation and coordination."
+      "expansionPrompt": "Break down into subtasks for Docker Compose file creation, PostgreSQL and pgAdmin setup, volume configuration, Prisma ORM setup, initial schema modeling, seed script creation, and health check/migration automation.",
+      "reasoning": "This task requires orchestration of multiple services, schema design, and automation, making it moderately complex and suitable for several focused subtasks."
     },
     {
       "taskId": 5,
-      "taskTitle": "Implement security headers and CSP",
-      "complexityScore": 8,
+      "taskTitle": "Implement security headers and Content Security Policy",
+      "complexityScore": 7,
       "recommendedSubtasks": 7,
-      "expansionPrompt": "Expand into subtasks for middleware implementation, configuring each security header, setting up CSP, configuring CORS, adding rate limiting, implementing CSRF protection, and securing cookies.",
-      "reasoning": "Comprehensive security configuration involves multiple independent mechanisms, each with its own best practices and testing requirements, making this a high-complexity task."
+      "expansionPrompt": "Expand into subtasks for middleware creation, individual security header implementation, CSP with nonces, HSTS configuration, API route headers, rate limiting middleware, and CORS policy setup.",
+      "reasoning": "Security configuration is critical and involves several independent headers and middleware, each requiring careful implementation and testing."
     },
     {
       "taskId": 6,
-      "taskTitle": "Implement DDD folder structure",
-      "complexityScore": 7,
-      "recommendedSubtasks": 6,
-      "expansionPrompt": "List subtasks for creating the folder structure, implementing base classes, defining bounded contexts, setting up dependency injection, and documenting architecture decisions.",
-      "reasoning": "Establishing a DDD architecture requires thoughtful planning, code organization, and documentation to ensure maintainability and scalability."
+      "taskTitle": "Implement Domain-Driven Design folder structure",
+      "complexityScore": 8,
+      "recommendedSubtasks": 8,
+      "expansionPrompt": "Decompose into subtasks for creating domain, application, infrastructure, and presentation folders; implementing base classes; setting up domain events; dependency injection; and configuring module aliases.",
+      "reasoning": "Establishing a scalable DDD architecture impacts the entire codebase and requires both structural and code-level setup, making it a high-complexity foundational task.[3]"
     },
     {
       "taskId": 7,
-      "taskTitle": "Configure testing infrastructure",
+      "taskTitle": "Configure testing infrastructure: Jest, React Testing Library, Playwright",
       "complexityScore": 8,
-      "recommendedSubtasks": 7,
-      "expansionPrompt": "Break down into subtasks for configuring Jest, React Testing Library, Playwright, creating test utilities, setting up coverage thresholds, adding scripts, and organizing test folders.",
-      "reasoning": "Setting up a comprehensive testing stack for unit, integration, and E2E tests with coverage and CI integration is a multi-faceted and critical task."
+      "recommendedSubtasks": 8,
+      "expansionPrompt": "Expand into subtasks for Jest setup, React Testing Library integration, Playwright configuration, test utilities creation, coverage reporting, separate test commands, CI integration, and documentation.",
+      "reasoning": "Comprehensive testing infrastructure spans multiple tools and test types, each with its own configuration and integration requirements."
     },
     {
       "taskId": 8,
-      "taskTitle": "Setup Storybook for components",
+      "taskTitle": "Setup Storybook for component documentation and development",
       "complexityScore": 6,
-      "recommendedSubtasks": 5,
-      "expansionPrompt": "Expand into subtasks for installing Storybook, configuring with Next.js/TypeScript/Tailwind, setting up addons, creating stories, and configuring static build/deployment.",
-      "reasoning": "Storybook setup is well-documented but involves several integration steps, especially for custom configurations and accessibility testing."
+      "recommendedSubtasks": 6,
+      "expansionPrompt": "Break down into subtasks for Storybook installation, Next.js/TypeScript integration, Tailwind/shadcn/ui setup, addon configuration, story creation, and accessibility addon setup.",
+      "reasoning": "Storybook setup is straightforward but involves several integration points and configuration steps for a seamless developer experience."
     },
     {
       "taskId": 9,
-      "taskTitle": "Configure visual regression testing",
+      "taskTitle": "Configure Playwright visual regression testing with baseline management",
       "complexityScore": 7,
-      "recommendedSubtasks": 6,
-      "expansionPrompt": "List subtasks for Playwright visual regression setup, baseline management, writing visual tests, configuring CI integration, setting up approval workflow, and multi-viewport testing.",
-      "reasoning": "Visual regression testing requires both technical setup and process management for baselines and approvals, adding to its complexity."
+      "recommendedSubtasks": 7,
+      "expansionPrompt": "Expand into subtasks for Playwright screenshot setup, baseline management, test creation for key pages, CI integration, npm scripts for baseline updates, device-specific baselines, and diff report handling.",
+      "reasoning": "Visual regression testing adds complexity due to baseline management, CI integration, and multi-device support."
     },
     {
       "taskId": 10,
-      "taskTitle": "Setup Apollo Client with GraphQL",
+      "taskTitle": "Setup Apollo Client with GraphQL as data layer foundation",
       "complexityScore": 7,
-      "recommendedSubtasks": 6,
-      "expansionPrompt": "Break down into subtasks for installing Apollo Client, creating GraphQL schema, setting up code generation, configuring cache, implementing error/loading states, and creating custom hooks.",
-      "reasoning": "Integrating Apollo Client with SSR, schema, type generation, and cache management involves several interconnected steps and careful testing."
+      "recommendedSubtasks": 7,
+      "expansionPrompt": "Decompose into subtasks for Apollo Client installation, SSR/SSG support, GraphQL schema setup, Apollo Provider integration, custom hooks, error/loading state handling, and caching strategy configuration.",
+      "reasoning": "Apollo Client setup for SSR/SSG and caching involves several moving parts and integration with the app's data model."
     },
     {
       "taskId": 11,
-      "taskTitle": "Install and configure shadcn/ui",
+      "taskTitle": "Install and configure shadcn/ui component library with Tailwind CSS",
       "complexityScore": 6,
-      "recommendedSubtasks": 5,
-      "expansionPrompt": "Expand into subtasks for installing shadcn/ui, configuring theme/colors, installing essential components, setting up dark mode, and creating a component wrapper.",
-      "reasoning": "While installation is straightforward, theme customization and accessibility checks add moderate complexity."
+      "recommendedSubtasks": 6,
+      "expansionPrompt": "Break down into subtasks for shadcn/ui CLI installation, TypeScript config, theme customization, essential component installation, Tailwind design token setup, and theme provider creation.",
+      "reasoning": "Component library setup is mostly guided but requires attention to theming, accessibility, and integration with Tailwind."
     },
     {
       "taskId": 12,
-      "taskTitle": "Create base layout components",
+      "taskTitle": "Create base layout components: Header, Footer, responsive layouts",
       "complexityScore": 7,
-      "recommendedSubtasks": 6,
-      "expansionPrompt": "List subtasks for building Header, Footer, layout wrapper, navigation menu, breadcrumb, and implementing accessibility features.",
-      "reasoning": "Building responsive, accessible, and reusable layout components with navigation and language switching involves both design and technical considerations."
+      "recommendedSubtasks": 7,
+      "expansionPrompt": "Expand into subtasks for Header creation, Footer creation, responsive navigation, Layout wrapper, skip navigation link, sticky header, and accessibility testing.",
+      "reasoning": "Building foundational layout components involves both design and accessibility considerations, with multiple interactive elements."
     },
     {
       "taskId": 13,
-      "taskTitle": "Implement internationalization",
+      "taskTitle": "Implement internationalization with next-i18next",
       "complexityScore": 7,
-      "recommendedSubtasks": 6,
-      "expansionPrompt": "Break down into subtasks for installing next-i18next, creating translation files, setting up language detection, implementing language switcher, configuring static generation, and adding pluralization/interpolation support.",
-      "reasoning": "Internationalization setup requires both technical configuration and content management, with attention to SEO and user experience."
+      "recommendedSubtasks": 7,
+      "expansionPrompt": "Decompose into subtasks for next-i18next installation, translation file structure, language detection, LanguageSwitcher component, namespace setup, SEO-friendly URLs, and RTL support preparation.",
+      "reasoning": "Internationalization requires both technical setup and UX considerations, including routing, translation, and SEO."
     },
     {
       "taskId": 14,
-      "taskTitle": "Create Product domain entities",
-      "complexityScore": 7,
-      "recommendedSubtasks": 6,
-      "expansionPrompt": "Expand into subtasks for implementing Product entity, value objects, ProductCategory, repository interface, business logic, and DTOs.",
-      "reasoning": "Designing domain entities with DDD principles and business logic encapsulation is a moderately complex backend modeling task."
+      "taskTitle": "Create Product domain entities with DDD principles",
+      "complexityScore": 8,
+      "recommendedSubtasks": 8,
+      "expansionPrompt": "Expand into subtasks for Product entity creation, value object implementation, repository interface, domain services, validation rules, invariants, ProductFactory, and domain event integration.",
+      "reasoning": "Modeling domain entities with DDD involves multiple patterns and careful design of business logic and validation."
     },
     {
       "taskId": 15,
-      "taskTitle": "Build product catalog page",
+      "taskTitle": "Build product catalog page with filtering and categories",
       "complexityScore": 8,
-      "recommendedSubtasks": 7,
-      "expansionPrompt": "List subtasks for creating the catalog page, implementing product grid, category sidebar, filters, search, pagination/infinite scroll, loading skeletons, and sort options.",
-      "reasoning": "A feature-rich catalog page with filtering, search, and responsive design requires significant frontend and state management work."
+      "recommendedSubtasks": 8,
+      "expansionPrompt": "Break down into subtasks for /products page setup, product grid, category navigation, filter components, pagination/infinite scroll, loading skeletons, ProductCard component, and performance optimization.",
+      "reasoning": "A feature-rich catalog page requires UI, state management, filtering logic, and performance considerations."
     },
     {
       "taskId": 16,
-      "taskTitle": "Create product detail page",
+      "taskTitle": "Create product detail page with specifications and gallery",
       "complexityScore": 8,
-      "recommendedSubtasks": 7,
-      "expansionPrompt": "Break down into subtasks for building the dynamic page, implementing image gallery, specifications tabs, breadcrumb, WhatsApp CTA, structured data, related products, and shareable URLs.",
-      "reasoning": "A detailed product page with dynamic content, SEO, and integrations is a complex UI and backend coordination task."
+      "recommendedSubtasks": 8,
+      "expansionPrompt": "Expand into subtasks for dynamic page setup, image gallery, specifications display, breadcrumb navigation, related products, structured data, WhatsApp integration, and print-friendly view.",
+      "reasoning": "Product detail pages combine dynamic routing, media handling, SEO, and third-party integration, making them complex."
     },
     {
       "taskId": 17,
-      "taskTitle": "Build static information pages",
+      "taskTitle": "Build static information pages: About, Contact, FAQ, guides",
       "complexityScore": 6,
-      "recommendedSubtasks": 5,
-      "expansionPrompt": "Expand into subtasks for creating About, Contact, FAQ, and guides pages, implementing bilingual content, MDX integration, table of contents, and print styles.",
-      "reasoning": "Static content pages are less complex but require attention to content structure, localization, and accessibility."
+      "recommendedSubtasks": 6,
+      "expansionPrompt": "Decompose into subtasks for About page, Contact page with form, FAQ with accordion, Guides section, MDX content management, and schema markup implementation.",
+      "reasoning": "Static pages are less complex but involve varied content types, forms, and SEO enhancements."
     },
     {
       "taskId": 18,
-      "taskTitle": "Implement WhatsApp Business integration",
+      "taskTitle": "Implement WhatsApp Business click-to-chat integration",
       "complexityScore": 6,
-      "recommendedSubtasks": 5,
-      "expansionPrompt": "List subtasks for creating WhatsApp service module, implementing floating button, message templates, analytics tracking, and desktop fallback.",
-      "reasoning": "Integration is mostly frontend with some service logic, moderately complex due to dynamic templates and analytics."
+      "recommendedSubtasks": 6,
+      "expansionPrompt": "Break down into subtasks for floating action button, click-to-chat logic, pre-filled message handling, WhatsApp number configuration, analytics tracking, and business hours indicator.",
+      "reasoning": "WhatsApp integration is straightforward but involves UI, context-aware logic, and analytics."
     },
     {
       "taskId": 19,
-      "taskTitle": "Create SEO optimization",
+      "taskTitle": "Create SEO optimization: meta tags, structured data, sitemap",
       "complexityScore": 8,
-      "recommendedSubtasks": 7,
-      "expansionPrompt": "Break down into subtasks for implementing meta tags, structured data, sitemap.xml, robots.txt, canonical URLs, Open Graph/Twitter tags, hreflang, and Google Search Console integration.",
-      "reasoning": "Comprehensive SEO involves multiple technical and content-related steps, each requiring validation and cross-page coordination."
+      "recommendedSubtasks": 8,
+      "expansionPrompt": "Expand into subtasks for dynamic meta tags, Open Graph/Twitter tags, JSON-LD structured data, sitemap generation, robots.txt, canonical URLs, hreflang tags, and SEO validation.",
+      "reasoning": "Comprehensive SEO involves multiple technical and content-related aspects, each requiring careful implementation and validation."
     },
     {
       "taskId": 20,
       "taskTitle": "Implement Progressive Web App features",
       "complexityScore": 7,
-      "recommendedSubtasks": 6,
-      "expansionPrompt": "Expand into subtasks for creating manifest.json, implementing service worker, caching strategies, install prompt, offline fallback, app icons, and splash screens.",
-      "reasoning": "PWA features require both frontend and service worker logic, with attention to cross-device compatibility and offline support."
+      "recommendedSubtasks": 7,
+      "expansionPrompt": "Decompose into subtasks for manifest creation, service worker setup, caching strategies, install prompt, offline fallback, push notification prep, and app shortcuts.",
+      "reasoning": "PWA features require coordination between frontend, service workers, and browser APIs, with several distinct features."
     },
     {
       "taskId": 21,
-      "taskTitle": "Setup error handling and monitoring",
-      "complexityScore": 7,
-      "recommendedSubtasks": 6,
-      "expansionPrompt": "List subtasks for installing Sentry, configuring error boundaries, global error handler, structured logging, custom error pages, and performance monitoring.",
-      "reasoning": "Comprehensive error handling and monitoring involves multiple integrations and custom UI/logic for reliability."
+      "taskTitle": "Setup error handling, logging, and Sentry monitoring",
+      "complexityScore": 8,
+      "recommendedSubtasks": 8,
+      "expansionPrompt": "Break down into subtasks for Sentry installation, global error boundary, custom error pages, structured logging, API error middleware, performance monitoring, user context, and error notification system.",
+      "reasoning": "Production-grade error handling and monitoring require integration across the stack, with both frontend and backend considerations."
     },
     {
       "taskId": 22,
-      "taskTitle": "Configure DigitalOcean deployment",
+      "taskTitle": "Configure DigitalOcean deployment with environment management",
       "complexityScore": 8,
-      "recommendedSubtasks": 7,
-      "expansionPrompt": "Break down into subtasks for configuring App Platform, environment variables, custom domain/SSL, blue-green deployment, database connection, CDN, health checks, monitoring, and auto-scaling.",
-      "reasoning": "Production deployment setup with CI/CD, environment management, and scaling is a complex, multi-step process."
+      "recommendedSubtasks": 8,
+      "expansionPrompt": "Expand into subtasks for DigitalOcean App Platform config, environment variable setup, custom domain/SSL, health check endpoint, staging environment, auto-scaling, zero-downtime deployment, and CDN configuration.",
+      "reasoning": "Cloud deployment involves infrastructure, environment management, scaling, and security, each needing careful setup."
     },
     {
       "taskId": 23,
-      "taskTitle": "Implement performance monitoring",
+      "taskTitle": "Implement performance monitoring with Lighthouse CI",
       "complexityScore": 7,
-      "recommendedSubtasks": 6,
-      "expansionPrompt": "Expand into subtasks for configuring Lighthouse CI, setting performance budgets, implementing RUM, setting up dashboard, configuring alerts, and bundle size monitoring.",
-      "reasoning": "Performance monitoring requires both tooling setup and ongoing metric tracking, with integration into CI/CD and alerting systems."
+      "recommendedSubtasks": 7,
+      "expansionPrompt": "Decompose into subtasks for Lighthouse CI installation, performance budget setup, PR integration, dashboard creation, alert configuration, bundle size monitoring, and RUM setup.",
+      "reasoning": "Automated performance monitoring requires tool setup, CI integration, and ongoing metric tracking."
     }
   ]
 }

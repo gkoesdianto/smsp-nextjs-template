@@ -1,0 +1,319 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Initialize Next.js 15 project with TypeScript, App Router, and essential configurations",
+      "description": "Create a new Next.js 15.1.0 project with TypeScript in strict mode, App Router, and configure essential project settings for a production-ready B2B e-commerce platform",
+      "details": "Run `npx create-next-app@latest sms-perkasa --typescript --app --tailwind --eslint` with the following selections: TypeScript: Yes, ESLint: Yes, Tailwind CSS: Yes, `src/` directory: Yes, App Router: Yes, import alias: @/*. Update tsconfig.json to enable strict mode: `\"strict\": true`. Configure next.config.js with i18n support for Bahasa Indonesia and English. Set up environment variables structure with .env.local.example file.",
+      "testStrategy": "Verify project builds successfully with `npm run build`. Check TypeScript strict mode compilation without errors. Ensure App Router pages render correctly. Test environment variable loading. Validate Next.js 15.1.0 version in package.json.",
+      "priority": "high",
+      "dependencies": [],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 2,
+      "title": "Configure Git repository with branch protection and GitHub Actions CI/CD pipeline",
+      "description": "Set up Git repository with proper branch protection rules and implement GitHub Actions for continuous integration and deployment workflows",
+      "details": "Initialize Git repository with .gitignore for Next.js. Create main and develop branches. Set up branch protection rules on main: require PR reviews, dismiss stale reviews, require status checks. Create .github/workflows/ci.yml with jobs for linting, type checking, unit tests, and build verification. Add .github/workflows/deploy.yml for DigitalOcean deployment (to be configured later). Include semantic versioning and conventional commits setup.",
+      "testStrategy": "Push code to trigger CI workflow and verify all checks pass. Test branch protection by attempting direct push to main (should fail). Verify PR process works with automated checks. Test workflow triggers on push and PR events.",
+      "priority": "high",
+      "dependencies": [
+        1
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 3,
+      "title": "Setup code quality tools: ESLint, Prettier, Husky, and lint-staged",
+      "description": "Configure comprehensive code quality tooling to maintain consistent code standards and catch issues before commits",
+      "details": "Install and configure ESLint with Next.js recommended rules and custom rules for TypeScript strict mode. Set up Prettier with .prettierrc for consistent formatting. Install Husky v8+ and lint-staged for pre-commit hooks. Configure .eslintrc.json with rules for React hooks, accessibility, and TypeScript. Create .prettierignore and .eslintignore files. Set up commit-msg hook for conventional commits validation.",
+      "testStrategy": "Run `npm run lint` and fix any initial linting errors. Test Prettier formatting with `npm run format`. Attempt to commit poorly formatted code to verify pre-commit hooks work. Test commit message validation with non-conventional commit messages.",
+      "priority": "high",
+      "dependencies": [
+        1
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 4,
+      "title": "Setup PostgreSQL database with Docker Compose for local development",
+      "description": "Configure PostgreSQL database using Docker Compose for consistent local development environment across the team",
+      "details": "Create docker-compose.yml with PostgreSQL 15+ service, pgAdmin for database management, and volume persistence. Configure database with initial schema for products, categories, and company information. Set up .env variables for database connection. Install Prisma ORM and configure schema.prisma with initial models. Create database seed script for development data. Add database health check and automatic migration on startup.",
+      "testStrategy": "Run `docker-compose up` and verify PostgreSQL starts successfully. Test database connection from Next.js app. Run Prisma migrations and verify schema creation. Test seed data insertion. Verify data persistence after container restart.",
+      "priority": "high",
+      "dependencies": [
+        1
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 5,
+      "title": "Implement security headers and Content Security Policy",
+      "description": "Configure comprehensive security headers and CSP to protect the application from common web vulnerabilities",
+      "details": "Create middleware.ts to set security headers: X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy. Implement strict Content Security Policy with nonces for inline scripts. Configure HSTS header for HTTPS enforcement. Add security headers for API routes. Set up rate limiting middleware for API endpoints. Configure CORS policy for expected domains only.",
+      "testStrategy": "Use security header testing tools to verify all headers are present. Test CSP by attempting to inject inline scripts (should be blocked). Verify nonce generation for allowed inline scripts. Test rate limiting by sending rapid requests. Check CORS behavior with different origins.",
+      "priority": "high",
+      "dependencies": [
+        1
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 6,
+      "title": "Implement Domain-Driven Design folder structure",
+      "description": "Set up a scalable DDD architecture with clear separation of concerns for the B2B e-commerce platform",
+      "details": "Create folder structure: src/domain (entities, value objects, repositories), src/application (use cases, DTOs), src/infrastructure (database, external services), src/presentation (UI components, pages). Implement base classes for Entity, ValueObject, and Repository patterns. Create domain events system. Set up dependency injection container. Configure module aliases in tsconfig.json for clean imports.",
+      "testStrategy": "Create example Product entity with value objects to verify structure. Test repository pattern with in-memory implementation. Verify dependency injection works correctly. Check that circular dependencies are prevented. Validate module imports work as expected.",
+      "priority": "high",
+      "dependencies": [
+        1
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 7,
+      "title": "Configure testing infrastructure: Jest, React Testing Library, Playwright",
+      "description": "Set up comprehensive testing framework supporting unit, integration, and end-to-end tests following TDD practices",
+      "details": "Configure Jest with TypeScript support and Next.js compatibility. Set up React Testing Library with custom render utilities. Install and configure Playwright for E2E tests. Create test utilities for mocking Apollo Client, next/router, and i18n. Set up coverage reporting with Istanbul. Configure separate test commands for unit, integration, and E2E tests. Add testing best practices documentation.",
+      "testStrategy": "Write and run a sample unit test for a utility function. Create component test with React Testing Library. Write E2E test for homepage. Verify coverage reports generate correctly. Test that all test types can run in CI pipeline.",
+      "priority": "high",
+      "dependencies": [
+        1,
+        3
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 8,
+      "title": "Setup Storybook for component documentation and development",
+      "description": "Configure Storybook 7+ for isolated component development and visual documentation of the UI component library",
+      "details": "Install Storybook 7+ with Next.js and TypeScript support. Configure Storybook to work with Tailwind CSS and shadcn/ui components. Set up addon-essentials for controls, actions, and docs. Create stories for base components. Configure MDX for documentation pages. Set up component categorization and naming conventions. Add accessibility addon for a11y testing.",
+      "testStrategy": "Run Storybook locally and verify it loads without errors. Create stories for at least 3 components. Test that Tailwind styles apply correctly in Storybook. Verify controls work for component props. Check accessibility panel shows no violations.",
+      "priority": "medium",
+      "dependencies": [
+        1
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 9,
+      "title": "Configure Playwright visual regression testing with baseline management",
+      "description": "Implement visual regression testing to catch unintended UI changes and maintain consistent design across updates",
+      "details": "Configure Playwright for screenshot testing with consistent viewport sizes. Set up visual regression tests for key pages and components. Implement baseline image storage and comparison strategy. Configure CI to run visual tests and upload diff reports. Create npm scripts for updating baselines. Set up device-specific baselines for mobile/tablet/desktop views.",
+      "testStrategy": "Create visual tests for homepage and product pages. Intentionally change UI and verify tests catch the difference. Test baseline update process. Verify CI properly reports visual differences. Test cross-browser visual consistency.",
+      "priority": "medium",
+      "dependencies": [
+        7,
+        8
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 10,
+      "title": "Setup Apollo Client with GraphQL as data layer foundation",
+      "description": "Implement Apollo Client with GraphQL for efficient data fetching and state management in the Next.js application",
+      "details": "Install and configure Apollo Client 3+ with Next.js SSR/SSG support. Set up GraphQL schema for products, categories, and company data. Implement Apollo Provider with proper hydration for SSR. Configure Apollo DevTools for development. Create custom hooks for common queries. Set up error handling and loading states. Implement caching strategies for optimal performance.",
+      "testStrategy": "Write GraphQL queries and verify they execute correctly. Test SSR data fetching and hydration. Verify cache updates work properly. Test error handling for failed queries. Check that Apollo DevTools show correct state.",
+      "priority": "high",
+      "dependencies": [
+        1,
+        4
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 11,
+      "title": "Install and configure shadcn/ui component library with Tailwind CSS",
+      "description": "Set up shadcn/ui as the primary component library with Tailwind CSS for consistent, accessible, and customizable UI components",
+      "details": "Install shadcn/ui CLI and initialize with TypeScript config. Configure components.json with custom theme colors matching brand guidelines. Set up CSS variables for light/dark mode support. Install essential components: Button, Card, Dialog, Form, Input, Select, Table. Configure Tailwind CSS with custom design tokens. Create theme provider for dynamic theming.",
+      "testStrategy": "Verify all installed components render without errors. Test theme switching between light and dark modes. Check that custom colors apply correctly. Test component accessibility with keyboard navigation. Validate responsive behavior on different screen sizes.",
+      "priority": "high",
+      "dependencies": [
+        1
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 12,
+      "title": "Create base layout components: Header, Footer, responsive layouts",
+      "description": "Build foundational layout components that provide consistent structure across all pages with mobile-first responsive design",
+      "details": "Create Header component with logo, navigation menu, language switcher, and WhatsApp contact button. Build Footer with company info, links, and social media. Implement responsive navigation with mobile hamburger menu. Create Layout wrapper component for consistent page structure. Add skip navigation link for accessibility. Implement sticky header with scroll behavior.",
+      "testStrategy": "Test responsive behavior at mobile (375px), tablet (768px), and desktop (1440px) breakpoints. Verify navigation menu works on touch devices. Test keyboard navigation through all interactive elements. Check layout consistency across different pages. Test sticky header performance on scroll.",
+      "priority": "high",
+      "dependencies": [
+        11
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 13,
+      "title": "Implement internationalization with next-i18next",
+      "description": "Set up bilingual support for Bahasa Indonesia and English with proper locale detection and switching functionality",
+      "details": "Install and configure next-i18next with App Router support. Create translation files structure: public/locales/id/*.json and public/locales/en/*.json. Implement language detection based on browser preferences. Create LanguageSwitcher component. Set up translation namespaces for different sections. Configure SEO-friendly URLs with locale prefixes. Add RTL support preparation for future expansion.",
+      "testStrategy": "Test language switching preserves current page context. Verify all UI text is translated in both languages. Test locale detection on first visit. Check that language preference persists in cookies. Validate SEO meta tags update with language changes.",
+      "priority": "high",
+      "dependencies": [
+        1,
+        12
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 14,
+      "title": "Create Product domain entities with DDD principles",
+      "description": "Implement Product domain model following Domain-Driven Design principles with proper entities, value objects, and business rules",
+      "details": "Create Product entity with properties: id, name, description, category, specifications, images, price (if applicable). Implement value objects: ProductId, ProductName, ProductCategory, Specification. Create ProductRepository interface with methods: findById, findByCategory, findAll. Implement domain services for product-related business logic. Add validation rules and invariants. Create ProductFactory for entity creation.",
+      "testStrategy": "Write unit tests for all entity methods and value objects. Test validation rules and business invariants. Verify repository interface contracts. Test entity creation through factory. Validate that domain events are raised correctly.",
+      "priority": "high",
+      "dependencies": [
+        6,
+        10
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 15,
+      "title": "Build product catalog page with filtering and categories",
+      "description": "Create a comprehensive product catalog page with category navigation, filtering capabilities, and responsive grid layout",
+      "details": "Create /products page with SSG for performance. Implement product grid with responsive columns. Add category sidebar navigation with nested categories support. Create filter components for specifications and attributes. Implement pagination or infinite scroll. Add loading skeletons for better UX. Create ProductCard component with image, name, category, and view details CTA.",
+      "testStrategy": "Test filtering logic with multiple filter combinations. Verify pagination/infinite scroll works correctly. Test responsive grid layout on different devices. Check that filters persist on navigation. Test performance with large product datasets.",
+      "priority": "high",
+      "dependencies": [
+        14,
+        11,
+        13
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 16,
+      "title": "Create product detail page with specifications and gallery",
+      "description": "Build detailed product pages showcasing full product information, image galleries, and comprehensive specifications",
+      "details": "Create dynamic /products/[slug] pages with SSG and ISR. Implement image gallery with zoom functionality and thumbnail navigation. Display detailed specifications in organized sections. Add breadcrumb navigation. Include related products section. Implement structured data for SEO. Add WhatsApp inquiry button with pre-filled product info. Create print-friendly view option.",
+      "testStrategy": "Test image gallery on touch and mouse devices. Verify all product data displays correctly. Test breadcrumb navigation accuracy. Check structured data validation. Test WhatsApp integration with product context. Verify print view formatting.",
+      "priority": "high",
+      "dependencies": [
+        14,
+        15
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 17,
+      "title": "Build static information pages: About, Contact, FAQ, guides",
+      "description": "Create static content pages providing company information, contact details, frequently asked questions, and user guides",
+      "details": "Create /about page with company history, mission, and values. Build /contact page with office locations, phone numbers, and contact form. Implement /faq page with accordion-style Q&A sections. Create /guides section for product usage and ordering guides. Use MDX for content management. Implement table of contents for long content. Add schema markup for organization and FAQ.",
+      "testStrategy": "Verify all content renders correctly in both languages. Test contact form validation and submission. Check accordion functionality in FAQ. Test internal navigation in guides. Validate schema markup for SEO. Test responsive layout for content pages.",
+      "priority": "medium",
+      "dependencies": [
+        12,
+        13
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 18,
+      "title": "Implement WhatsApp Business click-to-chat integration",
+      "description": "Integrate WhatsApp Business API for instant customer communication with context-aware messaging",
+      "details": "Create WhatsApp floating action button component. Implement click-to-chat with pre-filled messages based on context (product inquiry, general contact). Add WhatsApp links in product pages with product details. Configure proper WhatsApp Business number. Implement analytics tracking for WhatsApp clicks. Create utility functions for message formatting. Add business hours indicator.",
+      "testStrategy": "Test WhatsApp links open correctly on mobile and desktop. Verify pre-filled messages contain correct product information. Test analytics events fire on click. Check that phone number format works internationally. Test business hours display logic.",
+      "priority": "medium",
+      "dependencies": [
+        12,
+        16
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 19,
+      "title": "Create SEO optimization: meta tags, structured data, sitemap",
+      "description": "Implement comprehensive SEO strategy with dynamic meta tags, structured data markup, and XML sitemap generation",
+      "details": "Implement dynamic meta tags using Next.js Metadata API. Add Open Graph and Twitter Card tags. Create JSON-LD structured data for products, organization, and breadcrumbs. Generate dynamic XML sitemap with all pages and products. Implement robots.txt with proper crawl directives. Add canonical URLs for all pages. Configure alternate hreflang tags for language versions.",
+      "testStrategy": "Validate structured data with Google's Rich Results Test. Check meta tags with social media debuggers. Test sitemap generation and validity. Verify hreflang implementation. Test that canonical URLs are correct. Check robots.txt accessibility.",
+      "priority": "high",
+      "dependencies": [
+        15,
+        16,
+        17
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 20,
+      "title": "Implement Progressive Web App features",
+      "description": "Transform the website into a Progressive Web App with offline capabilities and app-like experience",
+      "details": "Create web app manifest with app icons and theme colors. Implement service worker with workbox for offline caching strategies. Cache static assets and API responses appropriately. Add install prompt for Add to Home Screen. Implement offline fallback pages. Configure push notification capability (for future use). Add app shortcuts for quick actions.",
+      "testStrategy": "Test offline functionality by disabling network. Verify install prompt appears on supported browsers. Test that cached pages load offline. Check manifest configuration in DevTools. Test app installation on mobile devices. Verify lighthouse PWA audit passes.",
+      "priority": "medium",
+      "dependencies": [
+        1,
+        15,
+        16
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 21,
+      "title": "Setup error handling, logging, and Sentry monitoring",
+      "description": "Implement comprehensive error handling and monitoring system for production reliability and debugging",
+      "details": "Install and configure Sentry for error tracking with source maps. Implement global error boundary for React errors. Create custom error pages (404, 500) with helpful messaging. Set up structured logging with winston or pino. Implement API error handling middleware. Configure performance monitoring in Sentry. Add user context to error reports. Create error notification system.",
+      "testStrategy": "Trigger various error types and verify Sentry captures them. Test custom error pages render correctly. Verify source maps work in Sentry. Test that sensitive data is not logged. Check performance metrics are tracked. Test error boundary catches React errors.",
+      "priority": "high",
+      "dependencies": [
+        1,
+        10
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 22,
+      "title": "Configure DigitalOcean deployment with environment management",
+      "description": "Set up production deployment on DigitalOcean App Platform with proper environment configuration and CI/CD integration",
+      "details": "Create DigitalOcean App Platform configuration. Set up environment variables for production. Configure custom domain and SSL certificates. Implement health check endpoint. Set up staging environment for testing. Configure auto-scaling rules. Implement zero-downtime deployments. Set up database connection to managed PostgreSQL. Configure CDN for static assets.",
+      "testStrategy": "Deploy to staging and verify all features work. Test environment variable loading in production. Verify SSL certificate is valid. Test health check endpoint responds correctly. Perform load testing to verify auto-scaling. Test rollback procedures.",
+      "priority": "high",
+      "dependencies": [
+        2,
+        19,
+        21
+      ],
+      "status": "pending",
+      "subtasks": []
+    },
+    {
+      "id": 23,
+      "title": "Implement performance monitoring with Lighthouse CI",
+      "description": "Set up automated performance monitoring to ensure the application maintains high performance standards",
+      "details": "Install and configure Lighthouse CI for automated performance testing. Set up performance budgets for key metrics (LCP, FID, CLS). Configure Lighthouse CI to run on pull requests. Create performance dashboard for tracking trends. Set up alerts for performance regressions. Implement bundle size monitoring. Configure real user monitoring (RUM) with web-vitals. Add performance optimization documentation.",
+      "testStrategy": "Run Lighthouse CI and verify reports generate. Test that performance budgets trigger failures when exceeded. Verify PR comments show performance impact. Test that RUM data is collected correctly. Check bundle size tracking works. Validate performance alerts trigger appropriately.",
+      "priority": "medium",
+      "dependencies": [
+        22,
+        2
+      ],
+      "status": "pending",
+      "subtasks": []
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Task ID: 3
+# Title: Setup code quality tools: ESLint, Prettier, Husky, and lint-staged
+# Status: pending
+# Dependencies: 1
+# Priority: high
+# Description: Configure comprehensive code quality tooling to maintain consistent code standards and catch issues before commits
+# Details:
+Install and configure ESLint with Next.js recommended rules and custom rules for TypeScript strict mode. Set up Prettier with .prettierrc for consistent formatting. Install Husky v8+ and lint-staged for pre-commit hooks. Configure .eslintrc.json with rules for React hooks, accessibility, and TypeScript. Create .prettierignore and .eslintignore files. Set up commit-msg hook for conventional commits validation.
+
+# Test Strategy:
+Run `npm run lint` and fix any initial linting errors. Test Prettier formatting with `npm run format`. Attempt to commit poorly formatted code to verify pre-commit hooks work. Test commit message validation with non-conventional commit messages.

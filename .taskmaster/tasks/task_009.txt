@@ -1,0 +1,11 @@
+# Task ID: 9
+# Title: Configure Playwright visual regression testing with baseline management
+# Status: pending
+# Dependencies: 7, 8
+# Priority: medium
+# Description: Implement visual regression testing to catch unintended UI changes and maintain consistent design across updates
+# Details:
+Configure Playwright for screenshot testing with consistent viewport sizes. Set up visual regression tests for key pages and components. Implement baseline image storage and comparison strategy. Configure CI to run visual tests and upload diff reports. Create npm scripts for updating baselines. Set up device-specific baselines for mobile/tablet/desktop views.
+
+# Test Strategy:
+Create visual tests for homepage and product pages. Intentionally change UI and verify tests catch the difference. Test baseline update process. Verify CI properly reports visual differences. Test cross-browser visual consistency.

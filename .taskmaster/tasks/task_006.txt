@@ -1,0 +1,11 @@
+# Task ID: 6
+# Title: Implement Domain-Driven Design folder structure
+# Status: pending
+# Dependencies: 1
+# Priority: high
+# Description: Set up a scalable DDD architecture with clear separation of concerns for the B2B e-commerce platform
+# Details:
+Create folder structure: src/domain (entities, value objects, repositories), src/application (use cases, DTOs), src/infrastructure (database, external services), src/presentation (UI components, pages). Implement base classes for Entity, ValueObject, and Repository patterns. Create domain events system. Set up dependency injection container. Configure module aliases in tsconfig.json for clean imports.
+
+# Test Strategy:
+Create example Product entity with value objects to verify structure. Test repository pattern with in-memory implementation. Verify dependency injection works correctly. Check that circular dependencies are prevented. Validate module imports work as expected.

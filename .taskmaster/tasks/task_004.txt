@@ -1,0 +1,11 @@
+# Task ID: 4
+# Title: Setup PostgreSQL database with Docker Compose for local development
+# Status: pending
+# Dependencies: 1
+# Priority: high
+# Description: Configure PostgreSQL database using Docker Compose for consistent local development environment across the team
+# Details:
+Create docker-compose.yml with PostgreSQL 15+ service, pgAdmin for database management, and volume persistence. Configure database with initial schema for products, categories, and company information. Set up .env variables for database connection. Install Prisma ORM and configure schema.prisma with initial models. Create database seed script for development data. Add database health check and automatic migration on startup.
+
+# Test Strategy:
+Run `docker-compose up` and verify PostgreSQL starts successfully. Test database connection from Next.js app. Run Prisma migrations and verify schema creation. Test seed data insertion. Verify data persistence after container restart.

@@ -1,0 +1,11 @@
+# Task ID: 18
+# Title: Implement WhatsApp Business click-to-chat integration
+# Status: pending
+# Dependencies: 12, 16
+# Priority: medium
+# Description: Integrate WhatsApp Business API for instant customer communication with context-aware messaging
+# Details:
+Create WhatsApp floating action button component. Implement click-to-chat with pre-filled messages based on context (product inquiry, general contact). Add WhatsApp links in product pages with product details. Configure proper WhatsApp Business number. Implement analytics tracking for WhatsApp clicks. Create utility functions for message formatting. Add business hours indicator.
+
+# Test Strategy:
+Test WhatsApp links open correctly on mobile and desktop. Verify pre-filled messages contain correct product information. Test analytics events fire on click. Check that phone number format works internationally. Test business hours display logic.

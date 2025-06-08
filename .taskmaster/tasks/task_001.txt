@@ -1,0 +1,11 @@
+# Task ID: 1
+# Title: Initialize Next.js 15 project with TypeScript, App Router, and essential configurations
+# Status: pending
+# Dependencies: None
+# Priority: high
+# Description: Create a new Next.js 15.1.0 project with TypeScript in strict mode, App Router, and configure essential project settings for a production-ready B2B e-commerce platform
+# Details:
+Run `npx create-next-app@latest sms-perkasa --typescript --app --tailwind --eslint` with the following selections: TypeScript: Yes, ESLint: Yes, Tailwind CSS: Yes, `src/` directory: Yes, App Router: Yes, import alias: @/*. Update tsconfig.json to enable strict mode: `"strict": true`. Configure next.config.js with i18n support for Bahasa Indonesia and English. Set up environment variables structure with .env.local.example file.
+
+# Test Strategy:
+Verify project builds successfully with `npm run build`. Check TypeScript strict mode compilation without errors. Ensure App Router pages render correctly. Test environment variable loading. Validate Next.js 15.1.0 version in package.json.

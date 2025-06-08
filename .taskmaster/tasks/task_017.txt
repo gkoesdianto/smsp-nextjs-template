@@ -1,0 +1,11 @@
+# Task ID: 17
+# Title: Build static information pages: About, Contact, FAQ, guides
+# Status: pending
+# Dependencies: 12, 13
+# Priority: medium
+# Description: Create static content pages providing company information, contact details, frequently asked questions, and user guides
+# Details:
+Create /about page with company history, mission, and values. Build /contact page with office locations, phone numbers, and contact form. Implement /faq page with accordion-style Q&A sections. Create /guides section for product usage and ordering guides. Use MDX for content management. Implement table of contents for long content. Add schema markup for organization and FAQ.
+
+# Test Strategy:
+Verify all content renders correctly in both languages. Test contact form validation and submission. Check accordion functionality in FAQ. Test internal navigation in guides. Validate schema markup for SEO. Test responsive layout for content pages.

@@ -1,0 +1,11 @@
+# Task ID: 8
+# Title: Setup Storybook for component documentation and development
+# Status: pending
+# Dependencies: 1
+# Priority: medium
+# Description: Configure Storybook 7+ for isolated component development and visual documentation of the UI component library
+# Details:
+Install Storybook 7+ with Next.js and TypeScript support. Configure Storybook to work with Tailwind CSS and shadcn/ui components. Set up addon-essentials for controls, actions, and docs. Create stories for base components. Configure MDX for documentation pages. Set up component categorization and naming conventions. Add accessibility addon for a11y testing.
+
+# Test Strategy:
+Run Storybook locally and verify it loads without errors. Create stories for at least 3 components. Test that Tailwind styles apply correctly in Storybook. Verify controls work for component props. Check accessibility panel shows no violations.

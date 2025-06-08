@@ -1,0 +1,11 @@
+# Task ID: 13
+# Title: Implement internationalization with next-i18next
+# Status: pending
+# Dependencies: 1, 12
+# Priority: high
+# Description: Set up bilingual support for Bahasa Indonesia and English with proper locale detection and switching functionality
+# Details:
+Install and configure next-i18next with App Router support. Create translation files structure: public/locales/id/*.json and public/locales/en/*.json. Implement language detection based on browser preferences. Create LanguageSwitcher component. Set up translation namespaces for different sections. Configure SEO-friendly URLs with locale prefixes. Add RTL support preparation for future expansion.
+
+# Test Strategy:
+Test language switching preserves current page context. Verify all UI text is translated in both languages. Test locale detection on first visit. Check that language preference persists in cookies. Validate SEO meta tags update with language changes.

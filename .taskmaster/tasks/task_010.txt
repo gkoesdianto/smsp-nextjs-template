@@ -1,0 +1,11 @@
+# Task ID: 10
+# Title: Setup Apollo Client with GraphQL as data layer foundation
+# Status: pending
+# Dependencies: 1, 4
+# Priority: high
+# Description: Implement Apollo Client with GraphQL for efficient data fetching and state management in the Next.js application
+# Details:
+Install and configure Apollo Client 3+ with Next.js SSR/SSG support. Set up GraphQL schema for products, categories, and company data. Implement Apollo Provider with proper hydration for SSR. Configure Apollo DevTools for development. Create custom hooks for common queries. Set up error handling and loading states. Implement caching strategies for optimal performance.
+
+# Test Strategy:
+Write GraphQL queries and verify they execute correctly. Test SSR data fetching and hydration. Verify cache updates work properly. Test error handling for failed queries. Check that Apollo DevTools show correct state.

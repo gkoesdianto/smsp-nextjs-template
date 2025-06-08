@@ -1,0 +1,11 @@
+# Task ID: 5
+# Title: Implement security headers and Content Security Policy
+# Status: pending
+# Dependencies: 1
+# Priority: high
+# Description: Configure comprehensive security headers and CSP to protect the application from common web vulnerabilities
+# Details:
+Create middleware.ts to set security headers: X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy. Implement strict Content Security Policy with nonces for inline scripts. Configure HSTS header for HTTPS enforcement. Add security headers for API routes. Set up rate limiting middleware for API endpoints. Configure CORS policy for expected domains only.
+
+# Test Strategy:
+Use security header testing tools to verify all headers are present. Test CSP by attempting to inject inline scripts (should be blocked). Verify nonce generation for allowed inline scripts. Test rate limiting by sending rapid requests. Check CORS behavior with different origins.

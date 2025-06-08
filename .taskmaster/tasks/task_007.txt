@@ -1,0 +1,11 @@
+# Task ID: 7
+# Title: Configure testing infrastructure: Jest, React Testing Library, Playwright
+# Status: pending
+# Dependencies: 1, 3
+# Priority: high
+# Description: Set up comprehensive testing framework supporting unit, integration, and end-to-end tests following TDD practices
+# Details:
+Configure Jest with TypeScript support and Next.js compatibility. Set up React Testing Library with custom render utilities. Install and configure Playwright for E2E tests. Create test utilities for mocking Apollo Client, next/router, and i18n. Set up coverage reporting with Istanbul. Configure separate test commands for unit, integration, and E2E tests. Add testing best practices documentation.
+
+# Test Strategy:
+Write and run a sample unit test for a utility function. Create component test with React Testing Library. Write E2E test for homepage. Verify coverage reports generate correctly. Test that all test types can run in CI pipeline.

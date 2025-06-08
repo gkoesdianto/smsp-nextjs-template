@@ -1,0 +1,11 @@
+# Task ID: 20
+# Title: Implement Progressive Web App features
+# Status: pending
+# Dependencies: 1, 15, 16
+# Priority: medium
+# Description: Transform the website into a Progressive Web App with offline capabilities and app-like experience
+# Details:
+Create web app manifest with app icons and theme colors. Implement service worker with workbox for offline caching strategies. Cache static assets and API responses appropriately. Add install prompt for Add to Home Screen. Implement offline fallback pages. Configure push notification capability (for future use). Add app shortcuts for quick actions.
+
+# Test Strategy:
+Test offline functionality by disabling network. Verify install prompt appears on supported browsers. Test that cached pages load offline. Check manifest configuration in DevTools. Test app installation on mobile devices. Verify lighthouse PWA audit passes.

@@ -1,0 +1,11 @@
+# Task ID: 23
+# Title: Implement performance monitoring with Lighthouse CI
+# Status: pending
+# Dependencies: 22, 2
+# Priority: medium
+# Description: Set up automated performance monitoring to ensure the application maintains high performance standards
+# Details:
+Install and configure Lighthouse CI for automated performance testing. Set up performance budgets for key metrics (LCP, FID, CLS). Configure Lighthouse CI to run on pull requests. Create performance dashboard for tracking trends. Set up alerts for performance regressions. Implement bundle size monitoring. Configure real user monitoring (RUM) with web-vitals. Add performance optimization documentation.
+
+# Test Strategy:
+Run Lighthouse CI and verify reports generate. Test that performance budgets trigger failures when exceeded. Verify PR comments show performance impact. Test that RUM data is collected correctly. Check bundle size tracking works. Validate performance alerts trigger appropriately.
