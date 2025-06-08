@@ -6,11 +6,16 @@
 [![Architecture](https://img.shields.io/badge/architecture-stateless-brightgreen)](docs/architecture/project-structure.md)
 [![License](https://img.shields.io/badge/license-Private-red)](LICENSE)
 
-Modern B2B storefront for steel and building materials in Indonesia. A **stateless, API-first application** that delivers exceptional user experience without managing business data.
+Modern B2B storefront for steel and building materials in Indonesia.
+A **stateless, API-first application** that delivers exceptional user
+experience without managing business data.
 
 ## 🎯 Overview
 
-PT. Sumber Makmur Surya Perkasa Storefront is the customer-facing interface for Indonesia's leading steel and building materials B2B platform. Built as a stateless Next.js application, it consumes data from backend microservices to provide:
+PT. Sumber Makmur Surya Perkasa Storefront is the customer-facing interface
+for Indonesia's leading steel and building materials B2B platform. Built as a
+stateless Next.js application, it consumes data from backend microservices to
+provide:
 
 - **🚀 Lightning-Fast Performance** - Optimized for Indonesian network conditions
 - **📱 Mobile-First Experience** - Designed for field workers and on-site usage
