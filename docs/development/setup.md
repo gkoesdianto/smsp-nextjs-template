@@ -1,515 +1,309 @@
-# Development Setup Guide - SMS Perkasa B2B Platform v2.2
+# 🚀 SMS Perkasa Storefront - Development Setup Guide
 
-Comprehensive setup and configuration guide for the SMS Perkasa B2B e-commerce platform development environment.
+This guide will help you set up the SMS Perkasa storefront development environment. The storefront is a **stateless Next.js application** that consumes data from backend microservices.
 
-**Last Updated**: January 2025  
-**Version**: 2.2.0  
-**Audience**: Development Team
+## 📋 Prerequisites
 
-## 📑 Table of Contents
+### Required Software
+- **Node.js**: v18.0.0 or higher
+- **npm**: v9.0.0 or higher
+- **Git**: Latest version
+- **Docker**: For Redis (caching/sessions)
+- **VS Code**: Recommended editor
 
-1. [Overview](#overview)
-2. [Prerequisites](#prerequisites)
-3. [Installation](#installation)
-4. [Configuration](#configuration)
-5. [Development](#development)
-6. [Testing](#testing)
-7. [Production](#production)
-8. [Troubleshooting](#troubleshooting)
-9. [Best Practices](#best-practices)
-10. [Resources](#resources)
-11. [Changelog](#-changelog)
-
-## Overview
-
-This guide covers the complete setup process for the SMS Perkasa B2B e-commerce platform v2.2, a production-ready Next.js 15 application following Domain-Driven Design (DDD) principles with Test-Driven Development (TDD) practices.
-
-### Key Features in v2.2
-
-- Enhanced presentation layer with layouts and pages
-- Standardized `.spec.ts` testing convention
-- Production infrastructure with health checks and monitoring
-- Visual regression testing with Playwright
-- Performance benchmarking framework
-
-## Prerequisites
-
-### System Requirements
-
-- **Node.js**: >= 18.x (LTS recommended)
-- **npm**: >= 9.x
-- **Git**: >= 2.x
-- **PostgreSQL**: >= 14.x (for local development)
-- **Redis**: >= 7.x (optional, for caching)
-- **Docker**: >= 24.x (optional, for containerized development)
-
-### Recommended Tools
-
-- **VS Code**: Latest version with recommended extensions
-- **Chrome/Edge**: For debugging and testing
+### Optional but Recommended
+- **Redis Desktop Manager**: For cache inspection
 - **Postman/Insomnia**: For API testing
-- **TablePlus/pgAdmin**: For database management
+- **React Developer Tools**: Browser extension
 
-## Installation
+## 🛠️ Initial Setup
 
-### 1. Clone Repository
-
+### 1. Clone the Repository
 ```bash
-git clone [repository-url]
+git clone https://github.com/your-org/smsp-storefront.git
 cd smsp-storefront
 ```
 
 ### 2. Install Dependencies
-
 ```bash
-# Install all dependencies
 npm install
-
-# Install husky git hooks
-npm run prepare
 ```
 
-### 3. Environment Setup
+### 3. Environment Configuration
+
+Create a `.env.local` file in the project root:
 
 ```bash
-# Copy environment template
-cp .env.example .env.local
-
-# Edit .env.local with your configuration
-code .env.local
-```
-
-### 4. Database Setup
-
-```bash
-# Create database
-createdb smsp_development
-
-# Run migrations
-npm run migration:up
-
-# Seed development data (optional)
-npm run db:seed
-```
-
-## Configuration
-
-### Environment Variables
-
-The project uses Zod for type-safe environment validation. Key configuration categories:
-
-#### Application Config
-
-```env
-# Basic Settings
+# Application
 NODE_ENV=development
-APP_URL=http://localhost:3000
-PORT=3000
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+NEXT_PUBLIC_APP_NAME=SMS Perkasa
+APP_SECRET=your-secret-key-min-32-chars-for-development
 
-# Security
-SESSION_SECRET=your-secret-key
-ENCRYPTION_KEY=your-encryption-key
-```
+# Backend API
+NEXT_PUBLIC_API_URL=http://localhost:4000/graphql
+NEXT_PUBLIC_REST_API_URL=http://localhost:4000/api
 
-#### Database Configuration
-
-```env
-# PostgreSQL
-DATABASE_URL=postgresql://user:password@localhost:5432/smsp_development
-DATABASE_POOL_MIN=2
-DATABASE_POOL_MAX=10
-```
-
-#### External Services
-
-```env
-# Redis (optional)
+# Redis (for sessions and caching)
 REDIS_URL=redis://localhost:6379
 
-# Email Service
-SMTP_HOST=smtp.example.com
-SMTP_PORT=587
-SMTP_USER=your-email
-SMTP_PASS=your-password
+# Email Service (for contact forms)
+SENDGRID_API_KEY=your-sendgrid-api-key
+EMAIL_FROM=noreply@smsperkasa.com
+EMAIL_REPLY_TO=support@smsperkasa.com
 
-# Storage (DigitalOcean Spaces)
-DO_SPACES_KEY=your-spaces-key
-DO_SPACES_SECRET=your-spaces-secret
-DO_SPACES_ENDPOINT=sgp1.digitaloceanspaces.com
-DO_SPACES_BUCKET=smsp-assets
-DO_SPACES_REGION=sgp1
+# Feature Flags (optional overrides)
+NEXT_PUBLIC_FF_COMMERCE_SHOPPING_CART=false
+NEXT_PUBLIC_FF_COMMERCE_CHECKOUT=false
+
+# Development Tools
+LOG_LEVEL=debug
 ```
 
-#### Indonesian Market Integration
+### 4. Start Redis (Docker)
 
-```env
-# Payment Gateways
-MIDTRANS_SERVER_KEY=your-key
-MIDTRANS_CLIENT_KEY=your-key
-XENDIT_API_KEY=your-key
+Create a `docker-compose.dev.yml` file:
 
-# Shipping Providers
-JNE_API_KEY=your-key
-TIKI_API_KEY=your-key
+```yaml
+version: '3.8'
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
 
-# Tax Integration
-DJP_API_KEY=your-key
-DJP_ENDPOINT=https://api.pajak.go.id
+volumes:
+  redis_data:
 ```
 
-### Feature Flags
-
-Configure feature toggles in `config/features/`:
-
-```typescript
-// config/features/commerce.ts
-export const COMMERCE_FEATURES = {
-  productCatalog: true,    // Phase 1
-  shoppingCart: false,     // Phase 2
-  bulkOrdering: false,     // Phase 4
-};
-```
-
-## Development
-
-### Available Scripts
-
-#### Development & Build
-
+Start Redis:
 ```bash
-npm run dev          # Start development server (port 3000)
-npm run build        # Build for production
-npm start           # Run production build
-npm run analyze     # Analyze bundle size
+docker-compose -f docker-compose.dev.yml up -d
 ```
 
-#### Code Quality
-
+### 5. Verify Setup
 ```bash
-npm run lint        # Run ESLint
-npm run lint:fix    # Fix ESLint issues
-npm run typecheck   # TypeScript type checking
-npm run format      # Format with Prettier
+# Check Node version
+node --version
+
+# Check npm version
+npm --version
+
+# Test Redis connection
+docker exec -it $(docker ps -qf "name=redis") redis-cli ping
+# Should return: PONG
 ```
 
-#### Testing Commands
+## 🚀 Running the Application
 
+### Development Mode
 ```bash
-npm test                  # Run all tests
-npm run test:watch       # Watch mode
-npm run test:coverage    # Coverage report
-npm run test:e2e         # E2E tests
-npm run test:visual      # Visual regression
-npm run test:unit        # Unit tests only
+npm run dev
 ```
+The application will be available at http://localhost:3000
 
-#### Storybook
-
+### Production Build (Local Testing)
 ```bash
-npm run storybook        # Start Storybook (port 6006)
-npm run build-storybook  # Build static Storybook
-```
-
-#### Database & Migrations
-
-```bash
-npm run migration:create -- name    # Create migration
-npm run migration:up               # Run migrations
-npm run migration:down             # Rollback
-npm run migration:status           # Check status
-```
-
-#### Performance
-
-```bash
-npm run benchmark              # Run all benchmarks
-npm run benchmark:api         # API benchmarks
-npm run benchmark:render      # Rendering benchmarks
-```
-
-### Project Structure
-
-The project follows Domain-Driven Design with clear separation:
-
-```txt
-src/
-├── app/              # Next.js App Router
-├── domains/          # Business logic
-├── application/      # Use cases
-├── infrastructure/   # External services
-└── presentation/     # UI components
-```
-
-For detailed structure, see [Project Structure Documentation](../architecture/project-structure.md).
-
-### Development Workflow
-
-1. **Create Feature Branch**
-
-   ```bash
-   git checkout -b feature/your-feature
-   ```
-
-2. **Write Tests First (TDD)**
-
-   ```bash
-   npm run test:watch
-   ```
-
-3. **Implement Feature**
-
-   - Follow DDD principles
-   - Use TypeScript strictly
-   - Maintain test coverage
-
-4. **Run Quality Checks**
-
-   ```bash
-   npm run lint
-   npm run typecheck
-   npm test
-   ```
-
-5. **Create Pull Request**
-
-   - Include tests
-   - Update documentation
-   - Pass CI checks
-
-## Testing
-
-### Test Structure
-
-```txt
-src/
-├── __tests__/           # Integration tests
-├── domains/
-│   └── commerce/
-│       └── entities/
-│           ├── product.ts
-│           └── product.spec.ts  # Unit test
-└── e2e/                 # E2E tests
-    ├── specs/
-    └── visual/         # Visual regression
-```
-
-### Running Tests
-
-```bash
-# Unit tests
-npm test
-
-# Integration tests
-npm run test:integration
-
-# E2E tests
-npm run test:e2e
-
-# Visual regression
-npm run test:visual
-npm run test:visual:update  # Update baselines
-
-# Coverage
-npm run test:coverage
-```
-
-### Testing Best Practices
-
-1. Follow AAA pattern (Arrange, Act, Assert)
-2. Write descriptive test names
-3. Mock external dependencies
-4. Maintain > 80% coverage
-5. Use factories for test data
-
-## Production
-
-### Build Process
-
-```bash
-# Production build
 npm run build
-
-# Analyze bundle
-npm run analyze
-
-# Run production locally
 npm start
 ```
 
-### Health Checks
+## 🧪 Testing Setup
 
-The application includes comprehensive health monitoring:
+### Run All Tests
+```bash
+npm test
+```
 
-- `/health` - Overall system health
-- `/health/ready` - Readiness probe
-- `/health/live` - Liveness probe
+### Test-Driven Development (TDD) Mode
+```bash
+npm run test:watch
+```
 
-### Performance Features
+### E2E Testing Setup
+```bash
+# Install Playwright browsers
+npm run playwright:install
 
-- **Caching**: Redis integration with multiple strategies
-- **Rate Limiting**: API protection with configurable limits
-- **CDN**: Static asset optimization
-- **Database**: Connection pooling and query optimization
+# Run E2E tests
+npm run test:e2e
 
-### Deployment
+# Run with UI mode
+npm run test:e2e:ui
+```
 
-For deployment instructions, see [DigitalOcean Deployment Guide](../deployment/digitalocean-guide.md).
+### Visual Regression Testing
+```bash
+# Run visual tests
+npm run test:visual
 
-## Troubleshooting
+# Update baselines
+npm run test:visual:update
+```
+
+## 📚 Storybook Setup
+
+### Start Storybook
+```bash
+npm run storybook
+```
+Storybook will be available at http://localhost:6006
+
+### Build Storybook
+```bash
+npm run build-storybook
+```
+
+## 🔌 Backend API Connection
+
+The storefront expects backend services to be running. For local development, you have several options:
+
+### Option 1: Mock API (Recommended for Frontend Development)
+The project includes MSW (Mock Service Worker) for API mocking:
+
+```typescript
+// Start with mocked APIs
+npm run dev:mock
+```
+
+### Option 2: Local Backend Services
+If you have access to the backend services:
+
+1. Start the backend services locally
+2. Update `.env.local` with correct API endpoints
+3. Ensure CORS is configured for http://localhost:3000
+
+### Option 3: Staging API
+Connect to staging backend (requires VPN/access):
+
+```bash
+NEXT_PUBLIC_API_URL=https://api.staging.smsperkasa.com/graphql
+```
+
+## 🛠️ VS Code Setup
+
+### Recommended Extensions
+Create `.vscode/extensions.json`:
+
+```json
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "bradlc.vscode-tailwindcss",
+    "dsznajder.es7-react-js-snippets",
+    "apollographql.vscode-apollo",
+    "Prisma.prisma",
+    "mikestead.dotenv",
+    "ms-playwright.playwright"
+  ]
+}
+```
+
+### VS Code Settings
+Create `.vscode/settings.json`:
+
+```json
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": true
+  },
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true
+}
+```
+
+## 🔧 Troubleshooting
 
 ### Common Issues
 
-#### Installation Problems
-
-**Issue**: npm install fails
-
+#### Port 3000 Already in Use
 ```bash
-# Clear npm cache
-npm cache clean --force
+# Find process using port 3000
+lsof -i :3000
 
-# Delete node_modules and reinstall
-rm -rf node_modules package-lock.json
-npm install
+# Kill the process
+kill -9 <PID>
 ```
 
-#### Database Connection
-
-**Issue**: Cannot connect to PostgreSQL
-
+#### Redis Connection Failed
 ```bash
-# Check PostgreSQL status
-pg_ctl status
+# Check if Redis is running
+docker ps
 
-# Verify connection string
-psql $DATABASE_URL
+# Restart Redis
+docker-compose -f docker-compose.dev.yml restart redis
 ```
 
 #### TypeScript Errors
-
-**Issue**: Type errors after pulling changes
-
 ```bash
-# Regenerate types
-npm run typecheck -- --force
-
 # Clear TypeScript cache
-rm -rf node_modules/.cache/typescript
+rm -rf node_modules/.cache
+npm run typecheck
 ```
 
 #### Test Failures
-
-**Issue**: Tests fail on fresh clone
-
 ```bash
-# Ensure test database exists
-createdb smsp_test
+# Clear Jest cache
+npm test -- --clearCache
 
-# Run migrations on test DB
-NODE_ENV=test npm run migration:up
+# Run tests with verbose output
+npm test -- --verbose
 ```
 
-### Getting Help
+## 📦 Package Scripts Reference
 
-1. Check existing issues on GitHub
-2. Review documentation thoroughly
-3. Ask in team Slack channel
-4. Create detailed bug report
+```json
+{
+  "dev": "Start development server",
+  "build": "Build for production",
+  "start": "Start production server",
+  "test": "Run all tests",
+  "test:watch": "Run tests in watch mode (TDD)",
+  "test:coverage": "Generate test coverage report",
+  "test:e2e": "Run Playwright E2E tests",
+  "test:visual": "Run visual regression tests",
+  "lint": "Run ESLint",
+  "typecheck": "Run TypeScript compiler checks",
+  "storybook": "Start Storybook server"
+}
+```
 
-## Best Practices
+## 🎯 Next Steps
 
-### Development Guidelines
+1. **Explore the Codebase**
+   - Review `docs/architecture/project-structure-revised.md`
+   - Check example components in `src/presentation/components`
 
-1. **Always Use TypeScript**
-   - No `any` types
-   - Strict mode enabled
-   - Define interfaces for all data
+2. **Start with TDD**
+   - Pick a simple component
+   - Write tests first
+   - Implement to make tests pass
 
-2. **Follow TDD Workflow**
-   - Write test first
-   - Implement minimum code
-   - Refactor with confidence
+3. **Review Storybook**
+   - See existing component documentation
+   - Add stories for new components
 
-3. **Domain-Driven Design**
-   - Keep domains isolated
-   - Use value objects
-   - Implement repositories
+4. **Check Feature Flags**
+   - Review `config/features/` for available features
+   - Enable/disable features for testing
 
-4. **Code Quality**
-   - Run linter before commit
-   - Maintain test coverage
-   - Document complex logic
-
-### Security Considerations
-
-- Never commit secrets
-- Use environment variables
-- Validate all inputs
-- Implement rate limiting
-- Regular dependency updates
-
-### Performance Guidelines
-
-- Optimize images before commit
-- Use React.memo wisely
-- Implement lazy loading
-- Monitor bundle size
-- Cache expensive operations
-
-## Resources
-
-### Internal Documentation
-
-- [Testing Guide](./testing-guide.md) - Comprehensive testing practices
-- [Visual Testing](./visual-testing.md) - Storybook and regression testing
-- [Project Structure](../architecture/project-structure.md) - Architecture details
-- [Phase Planning](../architecture/phase-planning.md) - Development roadmap
-
-### External Resources
+## 📚 Additional Resources
 
 - [Next.js Documentation](https://nextjs.org/docs)
-- [TypeScript Handbook](https://www.typescriptlang.org/docs/)
-- [Jest Documentation](https://jestjs.io/docs/getting-started)
-- [Playwright Docs](https://playwright.dev/docs/intro)
+- [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/)
+- [Playwright Documentation](https://playwright.dev/)
+- [Storybook Documentation](https://storybook.js.org/)
+- [Apollo Client Docs](https://www.apollographql.com/docs/react/)
 
-### Technical Stack
+## 🤝 Getting Help
 
-| Category | Technology | Version | Purpose |
-|----------|------------|---------|---------|
-| Framework | Next.js | 15.1.0 | React framework |
-| Language | TypeScript | 5.x | Type safety |
-| Styling | Tailwind CSS | 3.x | Utility CSS |
-| State | Zustand | 4.x | State management |
-| Testing | Jest | 29.x | Unit testing |
-| E2E | Playwright | 1.x | E2E testing |
-| Database | PostgreSQL | 14.x | Data persistence |
-| Cache | Redis | 7.x | Performance |
-
-## 📝 Changelog
-
-### v2.2.0 (January 2025)
-
-- Added visual regression testing with Playwright
-- Implemented Storybook for component documentation
-- Enhanced production infrastructure with health checks
-- Added performance benchmarking framework
-- Standardized test file naming to `.spec.ts`
-
-### v2.1.0 (December 2024)
-
-- Introduced database migration system
-- Added rate limiting middleware
-- Implemented caching infrastructure
-- Enhanced environment validation with Zod
-
-### v2.0.0 (November 2024)
-
-- Complete refactor to Domain-Driven Design
-- Migrated to Next.js 15 App Router
-- Implemented Test-Driven Development practices
-- Added comprehensive TypeScript support
-
-### v1.0.0 (October 2024)
-
-- Initial release with basic e-commerce features
-- Multi-language support
-- Indonesian payment gateway integration
+- Check `docs/` folder for detailed guides
+- Review existing tests for patterns
+- Consult `CLAUDE.md` for AI assistance guidelines
+- Ask the team in Slack #frontend channel
