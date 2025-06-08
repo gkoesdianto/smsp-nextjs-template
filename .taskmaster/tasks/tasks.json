@@ -9,7 +9,62 @@
       "priority": "high",
       "dependencies": [],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Initialize Next.js 15 project with create-next-app",
+          "description": "Set up a new Next.js 15.1.0 project using create-next-app with TypeScript, App Router, Tailwind CSS, and ESLint configurations",
+          "dependencies": [],
+          "details": "Run `npx create-next-app@latest sms-perkasa --typescript --app --tailwind --eslint` and select Yes for TypeScript, ESLint, Tailwind CSS, src/ directory, and App Router options. Set import alias to @/*",
+          "status": "pending",
+          "testStrategy": "Verify project structure contains app directory, tsconfig.json, tailwind.config.js, and .eslintrc.json files"
+        },
+        {
+          "id": 2,
+          "title": "Configure TypeScript with strict mode",
+          "description": "Update the TypeScript configuration to enable strict mode for better type safety in the B2B e-commerce platform",
+          "dependencies": [
+            1
+          ],
+          "details": "Modify tsconfig.json to set `\"strict\": true` in the compilerOptions section to enforce stricter type checking throughout the application",
+          "status": "pending",
+          "testStrategy": "Run `tsc --noEmit` to verify TypeScript compilation with strict mode enabled"
+        },
+        {
+          "id": 3,
+          "title": "Set up Next.js configuration file",
+          "description": "Create and configure next.config.ts with TypeScript support and i18n settings for multilingual support",
+          "dependencies": [
+            1,
+            2
+          ],
+          "details": "Create next.config.ts file with NextConfig type for type-safe options. Configure i18n support for Bahasa Indonesia and English languages with appropriate locale settings",
+          "status": "pending",
+          "testStrategy": "Verify next.config.ts compiles without errors and i18n configuration is properly defined"
+        },
+        {
+          "id": 4,
+          "title": "Implement basic App Router structure",
+          "description": "Set up the foundational routing structure using Next.js 15 App Router for the e-commerce platform",
+          "dependencies": [
+            1
+          ],
+          "details": "Create basic page components in the app directory including home page (app/page.tsx) and implement folder structure for dynamic routes like products with [id] pattern",
+          "status": "pending",
+          "testStrategy": "Test navigation between routes and verify dynamic routes work correctly"
+        },
+        {
+          "id": 5,
+          "title": "Configure environment variables structure",
+          "description": "Set up environment variables structure with template files for local development and production environments",
+          "dependencies": [
+            1
+          ],
+          "details": "Create .env.local.example file with placeholder values for required environment variables. Document the environment variables needed for development and production. Add .env.local to .gitignore file",
+          "status": "pending",
+          "testStrategy": "Verify environment variables are accessible in the application using process.env"
+        }
+      ]
     },
     {
       "id": 2,
@@ -22,7 +77,61 @@
         1
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Initialize Git Repository and Branch Structure",
+          "description": "Set up a new Git repository with a .gitignore tailored for Next.js, and create both main and develop branches.",
+          "dependencies": [],
+          "details": "Initialize the repository, add a .gitignore file suitable for Next.js projects, and create the main and develop branches to establish the branching model.",
+          "status": "pending",
+          "testStrategy": "Verify the repository contains the correct .gitignore, and both main and develop branches exist and are accessible."
+        },
+        {
+          "id": 2,
+          "title": "Configure Branch Protection Rules",
+          "description": "Set up branch protection rules on the main branch to enforce code quality and review standards.",
+          "dependencies": [
+            1
+          ],
+          "details": "Apply rules such as requiring pull request reviews, dismissing stale reviews, and mandating status checks before merging to the main branch.",
+          "status": "pending",
+          "testStrategy": "Attempt to push directly to main and merge PRs without reviews or passing checks to confirm protections are enforced."
+        },
+        {
+          "id": 3,
+          "title": "Implement GitHub Actions CI Workflow",
+          "description": "Create a GitHub Actions workflow for continuous integration, including linting, type checking, unit tests, and build verification.",
+          "dependencies": [
+            1
+          ],
+          "details": "Add a .github/workflows/ci.yml file that defines jobs for linting, type checking, running unit tests, and verifying builds on each push and pull request.",
+          "status": "pending",
+          "testStrategy": "Push changes and open pull requests to ensure all CI jobs run and report status correctly."
+        },
+        {
+          "id": 4,
+          "title": "Set Up GitHub Actions Deployment Workflow",
+          "description": "Add a GitHub Actions workflow for deployment to DigitalOcean, to be configured with deployment steps later.",
+          "dependencies": [
+            3
+          ],
+          "details": "Create a .github/workflows/deploy.yml file as a placeholder for deployment logic, ensuring it can be extended for DigitalOcean deployment.",
+          "status": "pending",
+          "testStrategy": "Check that the deploy workflow is triggered appropriately and can be updated with deployment steps."
+        },
+        {
+          "id": 5,
+          "title": "Integrate Semantic Versioning and Conventional Commits",
+          "description": "Configure tools and workflows to enforce Conventional Commits and automate semantic versioning.",
+          "dependencies": [
+            1
+          ],
+          "details": "Set up commitlint or similar tools to enforce Conventional Commits, and integrate semantic-release or equivalent to automate versioning and changelog generation based on commit history.",
+          "status": "pending",
+          "testStrategy": "Commit changes using various Conventional Commit types and verify that version bumps and changelogs are generated as expected."
+        }
+      ]
     },
     {
       "id": 3,
