@@ -1,58 +1,431 @@
 <context>
 # Overview
-SMS Perkasa Phase 1 MVP focuses on establishing a production-ready B2B e-commerce platform for steel and building materials with a read-only product catalog, company information, and foundational infrastructure.
+SMS Perkasa Storefront Phase 1 focuses on delivering a minimum viable product (MVP) that establishes the foundation for a modern B2B e-commerce platform serving Indonesian steel and building materials buyers. This phase prioritizes core browsing and discovery features without transactional capabilities, allowing early market validation and user feedback.
 
-# Core Requirements
-- Next.js 15.1.0 with TypeScript in strict mode
-- Domain-Driven Design architecture
-- Test-Driven Development practices
-- Production deployment on DigitalOcean
-- Mobile-first responsive design
-- Bilingual support (Bahasa Indonesia/English)
+## Problem Statement
+Indonesian contractors and procurement teams need a reliable digital platform to discover and inquire about steel and building materials products, as current methods rely on fragmented supplier networks and inefficient manual processes.
+
+## Phase 1 Objectives
+- Launch a functional storefront with product browsing capabilities
+- Establish technical foundation for future phases
+- Enable product discovery and WhatsApp-based inquiries
+- Achieve mobile-first design for field workers
+- Implement SEO foundation for organic growth
+
+# Core Features
+
+## Homepage Display (FEAT-01)
+- **What it does**: Provides an engaging landing page that showcases company value and key product categories
+- **Why it's important**: First impression that establishes trust and guides users to products
+- **How it works**: Static hero section with dynamic product carousel pulling from API, responsive category grid
+- **Acceptance Criteria**:
+  - Hero section with company tagline loads in < 2 seconds
+  - Featured product carousel displays 6-8 top products
+  - Product category grid shows all main categories with images
+  - Company credibility indicators visible (years, certifications)
+  - WhatsApp click-to-chat button fixed on screen
+  - Fully responsive for mobile and desktop
+- **Dependencies**: None (static content initially)
+
+## Product Catalog Display (FEAT-02)
+- **What it does**: Enables browsing products with filtering and pagination
+- **Why it's important**: Core functionality for users to find relevant products
+- **How it works**: Server-side rendered listing pages with client-side filtering
+- **Acceptance Criteria**:
+  - Product listing page displays 20 products per page with pagination
+  - Each product card shows: image, name, SKU, price tiers, stock status
+  - Grid/list view toggle functional
+  - Category filtering works with multi-select
+  - Products load from Product Service API with caching
+- **Dependencies**: Product Service API, Redis cache setup
+
+## Product Detail Page (FEAT-03)
+- **What it does**: Shows comprehensive product information with specifications
+- **Why it's important**: Users need detailed information before making inquiries
+- **How it works**: Dynamic pages with image galleries and real-time inventory status
+- **Acceptance Criteria**:
+  - Product images display in gallery with zoom capability
+  - Specifications table shows all technical details
+  - Bulk pricing tiers clearly displayed
+  - Real-time stock status from Inventory Service
+  - WhatsApp inquiry button with pre-filled message
+  - Related products section at bottom
+- **Dependencies**: Product Service API, Inventory Service API
+
+## Product Search (FEAT-04)
+- **What it does**: Allows users to quickly find products by name, SKU, or description
+- **Why it's important**: Essential for users who know what they're looking for
+- **How it works**: Instant search with debouncing and localStorage history
+- **Acceptance Criteria**:
+  - Search bar in header accepts text input
+  - Search results display within 500ms
+  - Results show products matching name, SKU, or description
+  - "No results" state for empty searches
+  - Search history stored in localStorage
+- **Dependencies**: Product Service API search endpoint
+
+## Company Information Pages (FEAT-05)
+- **What it does**: Provides static pages for company information and contact
+- **Why it's important**: Builds trust and provides communication channels
+- **How it works**: Static pages with bilingual content and contact form
+- **Acceptance Criteria**:
+  - About Us page displays company history and values
+  - Contact page shows all communication channels
+  - Contact form validates and submits to backend
+  - FAQ page has collapsible question sections
+  - All pages support bilingual content (ID/EN)
+- **Dependencies**: Contact form backend endpoint
+
+## Mobile Optimization (FEAT-06)
+- **What it does**: Ensures excellent experience on mobile devices and poor networks
+- **Why it's important**: Field workers primarily use mobile devices in areas with limited connectivity
+- **How it works**: PWA implementation with service worker and aggressive optimization
+- **Acceptance Criteria**:
+  - Touch targets minimum 44x44 pixels
+  - Bottom navigation bar for key actions
+  - Offline mode shows cached products
+  - Images lazy load with placeholder
+  - Page weight < 1MB on initial load
+- **Dependencies**: Service worker setup, image optimization
+
+## SEO Foundation (FEAT-07)
+- **What it does**: Implements technical SEO for search engine visibility
+- **Why it's important**: Organic traffic is crucial for business growth
+- **How it works**: Dynamic meta tags, structured data, and sitemap generation
+- **Acceptance Criteria**:
+  - Dynamic meta tags for all pages
+  - Structured data for products (Schema.org)
+  - XML sitemap auto-generated
+  - Robots.txt configured
+  - Open Graph tags for social sharing
+- **Dependencies**: None
+
+# User Experience
+
+## Primary User Journey - Product Discovery
+1. User lands on homepage via search or direct traffic
+2. Browses featured categories or uses search functionality
+3. Applies filters on product listing page to narrow results
+4. Views detailed product information including specifications
+5. Initiates inquiry via WhatsApp with pre-filled product details
+
+## UI/UX Requirements
+- **Mobile-first responsive design**: All features optimized for smartphones first
+- **High contrast for outdoor use**: Ensures readability in bright sunlight
+- **Large touch targets**: Minimum 44x44 pixels for all interactive elements
+- **Loading states**: Skeleton screens for all async operations
+- **Bilingual support**: Interface and content in Bahasa Indonesia and English
+
+## Performance Requirements
+- First Contentful Paint < 1.5s
+- Time to Interactive < 3.5s
+- Cumulative Layout Shift < 0.1
+- Lighthouse score > 90
+
+## Accessibility Requirements
+- WCAG 2.1 Level AA compliance
+- Keyboard navigation support
+- Screen reader compatibility
+- Alt text for all images
+- ARIA labels where needed
 </context>
 <PRD>
-# Development Tasks in Logical Order
+# Technical Architecture
 
-## Foundation Setup (Tasks 1-5)
-1. Initialize Next.js 15 project with TypeScript, App Router, and essential configurations
-2. Configure Git repository with branch protection and GitHub Actions CI/CD pipeline
-3. Setup code quality tools: ESLint, Prettier, Husky, and lint-staged
-4. Setup PostgreSQL database with Docker Compose for local development
-5. Implement security headers and Content Security Policy
+## Frontend Stack (REQ-01)
+Core technology choices for the storefront application:
+- Next.js 15.1.0 with App Router for server-side rendering and optimal performance
+- TypeScript 5.x with strict mode for type safety
+- React 18 with Suspense for concurrent features
+- Tailwind CSS with custom design system for consistent styling
+- Zustand for lightweight state management
+- Node.js 18+ runtime environment
 
-## Architecture & Testing (Tasks 6-10)
-6. Implement Domain-Driven Design folder structure
-7. Configure testing infrastructure: Jest, React Testing Library, Playwright
-8. Setup Storybook for component documentation and development
-9. Configure Playwright visual regression testing with baseline management
-10. Setup Apollo Client with GraphQL as data layer foundation
+## Component Library (REQ-02)
+Reusable UI component system:
+- shadcn/ui for accessible base components
+- Storybook for component documentation and testing
+- Design tokens in CSS variables for theming
+- Component testing with React Testing Library
 
-## UI Foundation (Tasks 11-13)
-11. Install and configure shadcn/ui component library with Tailwind CSS
-12. Create base layout components: Header, Footer, responsive layouts
-13. Implement internationalization with next-i18next
+## Data Layer (REQ-03)
+API integration and data management:
+- Apollo Client for GraphQL queries and caching
+- REST fallback with native fetch API
+- Type-safe API client generation from GraphQL schema
+- React Query for additional caching layers
+- Request/response interceptors for auth and error handling
 
-## Product Domain (Tasks 14-16)
-14. Create Product domain entities with DDD principles
-15. Build product catalog page with filtering and categories
-16. Create product detail page with specifications and gallery
+## Caching Strategy (REQ-04)
+Multi-layer caching for performance:
+- Redis for session storage and API response caching
+- Service Worker for offline support and asset caching
+- React Query in-memory cache for client-side state
+- CDN for static assets and images
+- Cache invalidation strategies per data type
 
-## Content & Features (Tasks 17-20)
-17. Build static information pages: About, Contact, FAQ, guides
-18. Implement WhatsApp Business click-to-chat integration
-19. Create SEO optimization: meta tags, structured data, sitemap
-20. Implement Progressive Web App features
+## Testing Infrastructure (REQ-05)
+Comprehensive testing setup:
+- Jest for unit tests with 80% coverage requirement
+- React Testing Library for component testing
+- Playwright for E2E tests on critical paths
+- MSW for API mocking during development
+- Visual regression testing for key pages
 
-## Production Ready (Tasks 21-23)
-21. Setup error handling, logging, and Sentry monitoring
-22. Configure DigitalOcean deployment with environment management
-23. Implement performance monitoring with Lighthouse CI
+## Internationalization (REQ-06)
+Multi-language support system:
+- next-i18next for translation management
+- Locale files for Indonesian and English
+- Number and date formatting per locale
+- Dynamic language switching without page reload
+- RTL support preparation for future languages
 
-# Task Dependencies
-- Database and security must be set up early (after initial project)
-- GraphQL/Apollo before domain entities (entities use GraphQL)
-- Testing infrastructure before any feature development
-- Visual regression after Storybook setup
-- Deployment configuration depends on SEO completion
-- All tasks follow TDD approach with tests written first
+## Infrastructure Requirements (REQ-07)
+Hosting and deployment setup:
+- DigitalOcean App Platform for managed hosting
+- Environment variables for configuration
+- Health check endpoints for monitoring
+- SSL certificate auto-renewal
+- Auto-scaling based on traffic
+
+## Domain Structure (REQ-08)
+Domain-Driven Design implementation:
+- Clear separation of domains (commerce, content, etc.)
+- Repository pattern for data access
+- Service layer for business logic
+- Value objects for data integrity
+- Aggregate roots for consistency boundaries
+
+# Development Roadmap
+
+## Foundation Phase (Weeks 1-2)
+
+### Project Initialization
+- Initialize Git repository with comprehensive .gitignore
+- Set up Next.js 15 with TypeScript configuration
+- Configure ESLint and Prettier for code consistency
+- Set up Husky pre-commit hooks for quality gates
+- Create DDD folder structure (domains/, application/, infrastructure/, presentation/)
+
+### CI/CD Pipeline
+- Configure GitHub Actions for automated testing
+- Set up deployment pipeline to DigitalOcean
+- Add code coverage reporting with thresholds
+- Configure branch protection rules
+- Set up automated dependency updates
+
+### Development Environment
+- Create docker-compose for local development
+- Set up environment variables structure
+- Configure VS Code workspace settings
+- Create npm scripts for common tasks
+- Document setup process in README
+
+### Testing Framework
+- Install and configure Jest with TypeScript
+- Set up React Testing Library
+- Configure Playwright for E2E tests
+- Create test utilities and helpers
+- Add example tests for each test type
+
+### Component System
+- Install and configure shadcn/ui
+- Set up Storybook with addons
+- Create base component structure
+- Configure design tokens
+- Build initial component examples
+
+## MVP Development (Weeks 3-8)
+
+### Layout Components
+- Create responsive Header with navigation
+- Build Footer with company information
+- Implement Layout wrapper for consistent structure
+- Add mobile navigation menu
+- Create loading and error states
+
+### Homepage Implementation
+- Build hero section with CTA
+- Create product carousel component
+- Implement category grid with images
+- Add trust indicators section
+- Ensure full responsiveness
+
+### Product Catalog
+- Create reusable product card component
+- Build listing page with server-side rendering
+- Implement pagination component
+- Add filter sidebar with categories
+- Create grid/list view toggle
+
+### Product Details
+- Build image gallery with zoom
+- Create specification table component
+- Implement pricing tier display
+- Add breadcrumb navigation
+- Build related products section
+
+### Search Implementation
+- Add search bar to header
+- Create search results page
+- Implement instant search with debouncing
+- Add search history management
+- Create empty state designs
+
+### Static Pages
+- Build About Us page with company story
+- Create Contact page with form
+- Implement FAQ with collapsible sections
+- Add form validation and submission
+- Implement i18n for all content
+
+### Mobile Optimization
+- Implement service worker for offline
+- Add PWA manifest file
+- Create mobile-specific navigation
+- Optimize images with next/image
+- Implement lazy loading strategies
+
+### SEO Implementation
+- Configure dynamic meta tags
+- Add product structured data
+- Create XML sitemap generation
+- Configure robots.txt
+- Implement Open Graph tags
+
+# Logical Dependency Chain
+
+## Foundation Dependencies
+1. **Git Repository** → Enables version control for all development
+2. **Next.js Setup** → Required for all feature development
+3. **Testing Framework** → Enables TDD workflow throughout
+4. **Component Library** → Provides building blocks for UI features
+5. **CI/CD Pipeline** → Enables continuous deployment
+
+## Feature Dependencies
+1. **Layout Components** → Required for all page implementations
+2. **API Integration Setup** → Enables dynamic product features
+3. **Caching Strategy** → Improves performance for all API calls
+4. **i18n Setup** → Required for bilingual content
+5. **Mobile Optimization** → Must be considered throughout development
+
+## Development Flow
+1. Complete foundation setup before any feature work
+2. Build layout components as first UI deliverable
+3. Implement static pages to establish design system
+4. Add dynamic features (catalog, search) with API integration
+5. Optimize for mobile and SEO throughout development
+
+# Risks and Mitigations
+
+## Technical Risks
+
+### API Availability Risk
+- **Risk**: Backend services not ready when frontend needs them
+- **Impact**: Cannot display dynamic product data
+- **Mitigation**: Use MSW to mock all APIs during development
+- **Contingency**: Build with static data initially, integrate APIs later
+
+### Performance Risk
+- **Risk**: Slow loading on Indonesian mobile networks
+- **Impact**: High bounce rates and poor user experience
+- **Mitigation**: Aggressive optimization, CDN usage, service workers
+- **Contingency**: Progressive enhancement with basic HTML fallback
+
+### Browser Compatibility Risk
+- **Risk**: Features not working on older mobile browsers
+- **Impact**: Excluding users with older devices
+- **Mitigation**: Progressive enhancement, polyfills where needed
+- **Contingency**: Basic functional experience for unsupported browsers
+
+## Integration Risks
+
+### WhatsApp Integration Risk
+- **Risk**: WhatsApp Business API limitations or changes
+- **Impact**: Primary communication channel unavailable
+- **Mitigation**: Use standard WhatsApp links as fallback
+- **Contingency**: Implement alternative contact methods
+
+### Third-party Service Risk
+- **Risk**: CDN, monitoring, or hosting service issues
+- **Impact**: Degraded performance or visibility
+- **Mitigation**: Use multiple providers where possible
+- **Contingency**: Fallback to direct hosting if needed
+
+## Resource Risks
+
+### Timeline Risk
+- **Risk**: Features taking longer than 8-week estimate
+- **Impact**: Delayed launch and market entry
+- **Mitigation**: Focus on true MVP features, defer nice-to-haves
+- **Contingency**: Launch with reduced feature set
+
+### Skill Gap Risk
+- **Risk**: Team unfamiliar with Next.js 15 App Router
+- **Impact**: Slower development and potential mistakes
+- **Mitigation**: Allocate time for learning, use documentation
+- **Contingency**: Bring in Next.js consultant if needed
+
+# Appendix
+
+## Technical Specifications
+
+### Performance Targets
+- First Contentful Paint: < 1.5s
+- Time to Interactive: < 3.5s  
+- Cumulative Layout Shift: < 0.1
+- JavaScript bundle: < 200KB initial
+- Lighthouse score: > 90 all categories
+
+### Browser Support
+- Chrome/Edge: Last 2 versions
+- Firefox: Last 2 versions
+- Safari: Last 2 versions
+- Mobile Safari: iOS 12+
+- Chrome Mobile: Android 8+
+
+### API Specifications
+- GraphQL endpoint: /graphql
+- REST fallback: /api/v1
+- Request timeout: 30 seconds
+- Retry strategy: 3 attempts with exponential backoff
+- Rate limiting: Respect backend limits
+
+### Environment Variables
+```
+# Required for Phase 1
+NODE_ENV=production
+NEXT_PUBLIC_APP_URL=https://smsperkasa.com
+NEXT_PUBLIC_API_URL=https://api.smsperkasa.com
+NEXT_PUBLIC_WHATSAPP_NUMBER=628123456789
+REDIS_URL=redis://...
+
+# Optional but recommended
+NEXT_PUBLIC_GTM_ID=GTM-...
+SENTRY_DSN=https://...
+NEXT_PUBLIC_CDN_URL=https://cdn.smsperkasa.com
+```
+
+## Development Guidelines
+
+### Code Standards
+- TypeScript strict mode enabled
+- No `any` types allowed
+- ESLint rules enforced via pre-commit
+- Conventional commits required
+- Pull request reviews mandatory
+
+### Testing Requirements
+- Unit test coverage: 80% minimum
+- Integration tests for all API calls
+- E2E tests for critical user journeys
+- Visual regression tests for key pages
+- Performance tests for initial load
+
+### Git Workflow
+- main: Production branch (protected)
+- develop: Integration branch
+- feature/*: Feature development
+- Squash merge to develop
+- Release tags for deployments
 </PRD>

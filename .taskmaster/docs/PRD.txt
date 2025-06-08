@@ -1,857 +1,981 @@
 <context>
-# Overview
-SMS Perkasa is revolutionizing the Indonesian steel and building materials market by creating a comprehensive B2B e-commerce platform that addresses critical industry challenges. The platform serves contractors, construction companies, and industrial manufacturers who currently struggle with unreliable supply chains, price inconsistency, and fragmented supplier networks.
+# 1. Product Overview
 
-The solution provides a centralized marketplace with real-time inventory visibility, transparent pricing, multi-island logistics coordination, and complete regulatory compliance. By digitalizing the procurement process, SMS Perkasa reduces order processing time by 70% while ensuring product authenticity and competitive pricing.
+## 1.1 Executive Summary
+SMS Perkasa Storefront is a modern B2B e-commerce web application serving as the customer-facing interface for Indonesian steel and building materials buyers. This storefront consumes data from backend microservices without managing business data directly.
 
-Target users include individual contractors needing small quantities, SME construction companies requiring regular supplies, and large enterprises with complex procurement workflows. The platform supports both Bahasa Indonesia and English, accommodating local and international business needs.
+## 1.2 Problem Statement
+- Indonesian contractors struggle with unreliable supply chains and price inconsistency
+- Fragmented supplier networks make procurement inefficient
+- Lack of digital solutions for steel/building materials procurement
+- Poor mobile connectivity in field locations
 
-# Core Features
+## 1.3 Solution
+A fast, mobile-first storefront application that:
+- Provides real-time product catalog and inventory visibility
+- Works offline in areas with poor connectivity
+- Integrates with WhatsApp for familiar communication
+- Supports both Bahasa Indonesia and English
 
-## Phase 1: MVP - Product Catalog & Information (Foundation)
-### Product Catalog System
-- Read-only product browsing with categories for steel structures, plates, coils, and construction materials
-- Detailed product specifications including dimensions, grades, certifications (SNI standards)
-- Real-time stock availability across multiple warehouses
-- High-quality product images and technical drawings
-- Bulk pricing tiers visible for different quantity thresholds
+## 1.4 Target Users
+- **User Persona 1**: Individual contractors needing small quantities
+- **User Persona 2**: SME procurement managers requiring bulk orders
+- **User Persona 3**: Enterprise procurement teams with approval workflows
+- **User Persona 4**: Finance departments needing tax compliance
 
-### Company Information Hub
-- About Us page establishing credibility and company history
-- Contact information with multiple communication channels
-- Comprehensive FAQ section addressing common buyer concerns
-- Ordering guides explaining the B2B purchase process
-- How-to content for steel selection and project planning
+# 2. Core Features
 
-### Mobile-First Responsive Design
-- Touch-optimized interfaces for field workers using mobile devices
-- Fast-loading pages optimized for Indonesian network conditions
-- Offline-capable product catalog for areas with poor connectivity
-- Progressive Web App capabilities for app-like experience
+## 2.1 MVP Features (Phase 1)
 
-### Basic SEO & Performance
-- Search engine optimization for Indonesian and English keywords
-- Structured data for products using Schema.org
-- XML sitemap generation for all products and pages
-- Core Web Vitals optimization for fast loading
-- CDN integration for static assets
+### 2.1.1 Homepage Display (FEAT-01)
+- **Description**: Landing page showcasing company value proposition and key product categories
+- **Acceptance Criteria**:
+  - Hero section with company tagline loads in < 2 seconds
+  - Featured product carousel displays 6-8 top products
+  - Product category grid shows all main categories with images
+  - Company credibility indicators visible (years, certifications)
+  - WhatsApp click-to-chat button fixed on screen
+  - Fully responsive for mobile and desktop
+- **Dependencies**: None (static content initially)
+- **Task Prompt**: Implement responsive homepage with hero, product carousel, and category grid
 
-## Phase 2: Content Management & Advanced Search
-### Blog CMS System
-- Industry news and steel market updates
-- Technical guides and best practices
-- Project showcases and case studies
-- Author management with expert profiles
-- Draft/publish workflow with approval process
+### 2.1.2 Product Catalog Display (FEAT-02)
+- **Description**: Read-only product browsing with categories and specifications
+- **Acceptance Criteria**:
+  - Product listing page displays 20 products per page with pagination
+  - Each product card shows: image, name, SKU, price tiers, stock status
+  - Grid/list view toggle functional
+  - Category filtering works with multi-select
+  - Products load from Product Service API with caching
+- **Dependencies**: Product Service API, Redis cache setup
+- **Task Prompt**: Build product listing page with filtering and view options
 
-### Advanced Search with Elasticsearch
-- Full-text search across products with Indonesian language support
-- Faceted filtering by specifications, certifications, availability
-- Search suggestions and typo tolerance
-- Saved searches and alerts for specific products
-- Voice search capability for hands-free operation
+### 2.1.3 Product Detail Page (FEAT-03)
+- **Description**: Detailed product information with specifications and pricing
+- **Acceptance Criteria**:
+  - Product images display in gallery with zoom capability
+  - Specifications table shows all technical details
+  - Bulk pricing tiers clearly displayed
+  - Real-time stock status from Inventory Service
+  - WhatsApp inquiry button with pre-filled message
+  - Related products section at bottom
+- **Dependencies**: Product Service API, Inventory Service API
+- **Task Prompt**: Create product detail page with image gallery and specifications
 
-### Career Portal
-- Job listings with department categorization
-- Online application system with resume upload
-- Company culture content to attract talent
-- Employee testimonials and growth stories
-- Integration with recruitment workflow
+### 2.1.4 Product Search (FEAT-04)
+- **Description**: Basic search functionality for finding products
+- **Acceptance Criteria**:
+  - Search bar in header accepts text input
+  - Search results display within 500ms
+  - Results show products matching name, SKU, or description
+  - "No results" state for empty searches
+  - Search history stored in localStorage
+- **Dependencies**: Product Service API search endpoint
+- **Task Prompt**: Implement product search with instant results
 
-### Email Marketing Foundation
-- Newsletter subscription management
-- Automated welcome series for new subscribers
-- Product update notifications
-- Industry news digests
-- Transactional email templates
+### 2.1.5 Company Information Pages (FEAT-05)
+- **Description**: Static pages for About Us, Contact, and FAQ
+- **Acceptance Criteria**:
+  - About Us page displays company history and values
+  - Contact page shows all communication channels
+  - Contact form validates and submits to backend
+  - FAQ page has collapsible question sections
+  - All pages support bilingual content (ID/EN)
+- **Dependencies**: Contact form backend endpoint
+- **Task Prompt**: Build static company information pages with i18n support
 
-## Phase 3: Customer Support & Engagement
-### Live Chat Integration (Chatwoot)
-- Real-time customer support during business hours
-- Automated responses for common questions
-- Chat history and context preservation
-- Multi-department routing (sales, technical, logistics)
-- Offline message handling with email notifications
+### 2.1.6 Mobile Optimization (FEAT-06)
+- **Description**: Ensure excellent mobile experience for field workers
+- **Acceptance Criteria**:
+  - Touch targets minimum 44x44 pixels
+  - Bottom navigation bar for key actions
+  - Offline mode shows cached products
+  - Images lazy load with placeholder
+  - Page weight < 1MB on initial load
+- **Dependencies**: Service worker setup, image optimization
+- **Task Prompt**: Optimize entire site for mobile with offline support
 
-### WhatsApp Business Integration
-- Click-to-chat functionality throughout the site
-- Automated product inquiry responses
-- Order status updates via WhatsApp
-- Document sharing for quotations and invoices
-- Multi-agent support for high volume
+### 2.1.7 SEO Foundation (FEAT-07)
+- **Description**: Basic SEO setup for search engine visibility
+- **Acceptance Criteria**:
+  - Dynamic meta tags for all pages
+  - Structured data for products (Schema.org)
+  - XML sitemap auto-generated
+  - Robots.txt configured
+  - Open Graph tags for social sharing
+- **Dependencies**: None
+- **Task Prompt**: Implement SEO meta tags and structured data
 
-### Support Ticket System
-- Issue tracking with priority levels
-- SLA management and escalation rules
-- Customer portal for ticket status tracking
-- Knowledge base integration
-- Performance metrics and reporting
+## 2.2 Content & Search Features (Phase 2)
 
-### FAQ Management System
-- Categorized questions by topic
-- Search functionality within FAQs
-- Helpful/not helpful voting
-- Related article suggestions
-- Admin interface for content management
+### 2.2.1 Blog System (FEAT-08)
+- **Description**: Display blog posts and industry news from CMS
+- **Acceptance Criteria**:
+  - Blog listing page with pagination
+  - Individual blog post pages with rich content
+  - Author profiles with bio and posts
+  - Category and tag filtering
+  - Social sharing buttons
+- **Dependencies**: Content Service API
+- **Task Prompt**: Create blog system consuming content from CMS API
 
-## Phase 4: E-commerce & User Accounts
-### Authentication System
-- Separate flows for individual and company accounts
-- Email/password and Google OAuth options
-- Phone number verification with OTP
-- Two-factor authentication for security
-- Password recovery and account management
+### 2.2.2 Advanced Search with Meilisearch (FEAT-09)
+- **Description**: Full-text search with typo tolerance and facets
+- **Acceptance Criteria**:
+  - Instant search with < 100ms response time
+  - Typo tolerance for Indonesian and English
+  - Faceted filtering by specs, price, availability
+  - Search suggestions dropdown
+  - Voice search capability on mobile
+- **Dependencies**: Meilisearch instance, Search Service API
+- **Task Prompt**: Integrate Meilisearch for advanced product search
 
-### Shopping Cart Functionality
-- Persistent cart for logged-in users
-- Guest checkout option
-- Bulk vs retail pricing calculation
-- Quantity-based discounts
-- Cart sharing for approval workflows
+### 2.2.3 Career Portal (FEAT-10)
+- **Description**: Job listings and application system
+- **Acceptance Criteria**:
+  - Job listing page with department filters
+  - Individual job detail pages
+  - Application form with file upload
+  - Success confirmation after submission
+  - Application tracking for candidates
+- **Dependencies**: Career Service API, file upload endpoint
+- **Task Prompt**: Build career portal with job listings and applications
 
-### Checkout Process
-- Multi-step checkout with progress indicator
-- Shipping address management
-- Delivery date selection based on location
-- Order summary with tax calculations
-- Terms acceptance and PO upload option
+### 2.2.4 Newsletter Subscription (FEAT-11)
+- **Description**: Email newsletter signup and management
+- **Acceptance Criteria**:
+  - Newsletter signup form in footer
+  - Double opt-in confirmation flow
+  - Preference center for topics
+  - Unsubscribe link handling
+  - Success/error state feedback
+- **Dependencies**: Email Service API
+- **Task Prompt**: Implement newsletter subscription with preferences
 
-### Payment Integration
-- Virtual Account generation (BCA, Mandiri, BNI)
-- E-wallet integration (GoPay, OVO, DANA)
-- NET 30/60/90 terms for verified businesses
-- Payment status tracking and reconciliation
-- Automated payment reminders
+## 2.3 Support & Engagement Features (Phase 3)
 
-### Order Management
-- Order history with filtering and search
-- Order status tracking with timeline
-- Invoice and receipt downloads
-- Reorder functionality
-- Order cancellation within time limits
+### 2.3.1 Live Chat Integration (FEAT-12)
+- **Description**: Chatwoot widget for real-time support
+- **Acceptance Criteria**:
+  - Chat widget loads asynchronously
+  - Custom styling matches brand
+  - Offline message collection works
+  - Chat history persists across pages
+  - Agent availability indicator
+- **Dependencies**: Chatwoot configuration
+- **Task Prompt**: Integrate and customize Chatwoot live chat
 
-## Phase 5: B2B Advanced Features
-### Multi-User Company Accounts
-- Role-based access control (Admin, Buyer, Finance, Approver)
-- User invitation and onboarding workflow
-- Activity logging and audit trails
-- Department-based permissions
-- Centralized billing management
+### 2.3.2 WhatsApp Business Integration (FEAT-13)
+- **Description**: Deep WhatsApp integration throughout site
+- **Acceptance Criteria**:
+  - Click-to-chat buttons on all product pages
+  - Pre-filled messages with product info
+  - Order inquiry templates
+  - Sharing product links via WhatsApp
+  - Tracking of WhatsApp clicks
+- **Dependencies**: WhatsApp Business API
+- **Task Prompt**: Implement WhatsApp Business deep linking
 
-### RFQ System with Negotiation
-- Multi-product quote requests
-- File attachment support for specifications
-- Quote versioning and comparison
-- Negotiation tracking with history
-- Quote-to-order conversion workflow
+### 2.3.3 Support Ticket Display (FEAT-14)
+- **Description**: Customer portal for viewing support tickets
+- **Acceptance Criteria**:
+  - Ticket list with status filters
+  - Individual ticket detail view
+  - Add comments to tickets
+  - File attachment display
+  - Email notifications for updates
+- **Dependencies**: Support Service API, authentication
+- **Task Prompt**: Create support ticket customer portal
 
-### Approval Workflows
-- Configurable approval chains by amount/department
-- Multi-level escalation rules
-- Delegation during absence
-- Mobile approval capabilities
-- Integration with email/SMS notifications
+### 2.3.4 FAQ Search System (FEAT-15)
+- **Description**: Searchable FAQ with categories
+- **Acceptance Criteria**:
+  - FAQ categories with icons
+  - Full-text search within FAQs
+  - Helpful/not helpful voting
+  - Related articles suggestions
+  - Most viewed questions section
+- **Dependencies**: Content Service API
+- **Task Prompt**: Build searchable FAQ system with voting
 
-### Budget & Department Management
-- Department budget allocation and tracking
-- Real-time spending visibility
-- Configurable budget alerts
-- Cost center assignment
-- Detailed reporting by department
+## 2.4 E-commerce Core Features (Phase 4)
 
-### Tax Compliance Integration
-- Automatic VAT/PPN calculation
-- DJP e-Faktur API integration
-- Tax invoice generation and validation
-- Monthly tax reporting
-- Compliance dashboard
+### 2.4.1 User Authentication (FEAT-16)
+- **Description**: Registration and login system
+- **Acceptance Criteria**:
+  - Registration form with email/password
+  - Company vs individual account types
+  - Email verification flow
+  - Password reset functionality
+  - OAuth login (Google)
+  - Session management with JWT
+- **Dependencies**: Auth Service API
+- **Task Prompt**: Implement complete authentication system
 
-# User Experience
+### 2.4.2 Shopping Cart (FEAT-17)
+- **Description**: Persistent shopping cart functionality
+- **Acceptance Criteria**:
+  - Add to cart with quantity selection
+  - Cart persists across sessions
+  - Guest cart migrates on login
+  - Bulk pricing calculations display
+  - Cart sharing via link
+  - Mini cart in header
+- **Dependencies**: Cart Service API, Redis for sessions
+- **Task Prompt**: Build shopping cart with persistence and sharing
 
-## User Personas
+### 2.4.3 Checkout Process (FEAT-18)
+- **Description**: Multi-step checkout flow
+- **Acceptance Criteria**:
+  - Step 1: Shipping address form
+  - Step 2: Delivery options selection
+  - Step 3: Payment method choice
+  - Step 4: Review and submit
+  - Progress indicator shows current step
+  - Order confirmation page
+- **Dependencies**: Order Service API, Payment Service API
+- **Task Prompt**: Create multi-step checkout with validation
 
-### 1. Budi - Individual Contractor
-- Needs: Small quantities, quick delivery, transparent pricing
-- Pain points: Minimum order quantities, cash flow constraints
-- Uses: Mobile phone primarily, WhatsApp communication preferred
+### 2.4.4 Payment Integration (FEAT-19)
+- **Description**: Multiple payment method support
+- **Acceptance Criteria**:
+  - Virtual account generation display
+  - E-wallet QR codes and deep links
+  - Payment status real-time updates
+  - Payment confirmation page
+  - Invoice PDF download
+- **Dependencies**: Payment Service API, Midtrans integration
+- **Task Prompt**: Integrate payment methods with status tracking
 
-### 2. Siti - SME Procurement Manager
-- Needs: Regular supplies, reliable delivery, bulk discounts
-- Pain points: Managing multiple suppliers, price comparisons
-- Uses: Desktop during work hours, needs approval from boss
+### 2.4.5 Order Management (FEAT-20)
+- **Description**: Order history and tracking
+- **Acceptance Criteria**:
+  - Order list with filters (status, date)
+  - Order detail with timeline
+  - Tracking information display
+  - Reorder functionality
+  - Order cancellation (within limits)
+  - Download invoices/receipts
+- **Dependencies**: Order Service API
+- **Task Prompt**: Build order management dashboard
 
-### 3. Ahmad - Enterprise Procurement Team Lead
-- Needs: Multi-user access, approval workflows, tax compliance
-- Pain points: Complex approval chains, audit requirements
-- Uses: Integrated with company ERP, strict security requirements
+## 2.5 B2B Advanced Features (Phase 5)
 
-### 4. Linda - Finance Department Head
-- Needs: Budget control, tax documentation, payment terms
-- Pain points: Manual invoice processing, compliance reporting
-- Uses: Reporting dashboards, export capabilities
+### 2.5.1 Multi-User Accounts (FEAT-21)
+- **Description**: Company accounts with multiple users
+- **Acceptance Criteria**:
+  - User roles: Admin, Buyer, Finance, Approver
+  - User invitation via email
+  - Activity log per user
+  - Department assignment
+  - Centralized company billing
+- **Dependencies**: Company Service API, enhanced auth
+- **Task Prompt**: Implement multi-user company accounts with roles
 
-## Key User Flows
+### 2.5.2 RFQ System (FEAT-22)
+- **Description**: Request for quote functionality
+- **Acceptance Criteria**:
+  - Multi-product quote builder
+  - File attachment for specs
+  - Quote version history
+  - Negotiation messages
+  - Quote-to-order conversion
+  - Quote comparison table
+- **Dependencies**: RFQ Service API
+- **Task Prompt**: Build complete RFQ system with negotiations
 
-### Product Discovery Flow
-1. User lands on homepage seeing featured categories
-2. Browses category or uses search for specific products
-3. Applies filters for specifications and availability
-4. Views detailed product information and certifications
-5. Initiates inquiry via WhatsApp or contact form
+### 2.5.3 Approval Workflows (FEAT-23)
+- **Description**: Configurable approval chains
+- **Acceptance Criteria**:
+  - Approval rules by amount/department
+  - Multi-level approval chains
+  - Email/SMS notifications
+  - Delegation during absence
+  - Mobile approval interface
+  - Audit trail display
+- **Dependencies**: Workflow Service API
+- **Task Prompt**: Create approval workflow engine with rules
 
-### B2B Purchase Flow
-1. Company user logs in with appropriate role
-2. Adds products to cart with quantity selection
-3. System calculates bulk pricing and delivery options
-4. Submits order for approval if required
-5. Approver reviews and approves via email link
-6. Finance processes payment via virtual account
-7. Receives order confirmation and tracking information
+### 2.5.4 Budget Management (FEAT-24)
+- **Description**: Department budget tracking
+- **Acceptance Criteria**:
+  - Budget allocation by department
+  - Real-time spending display
+  - Budget alerts at thresholds
+  - Cost center assignment
+  - Export reports to Excel/PDF
+  - Variance analysis charts
+- **Dependencies**: Finance Service API
+- **Task Prompt**: Implement budget management with reporting
 
-### RFQ Flow
-1. Buyer creates RFQ with multiple products
-2. Attaches specifications and requirements
-3. Sales team receives and prepares quotation
-4. Negotiation happens through platform messages
-5. Final quote approved and converted to order
+### 2.5.5 Tax Compliance (FEAT-25)
+- **Description**: Indonesian tax integration
+- **Acceptance Criteria**:
+  - Automatic PPN calculation
+  - e-Faktur display and validation
+  - Tax invoice generation
+  - Compliance dashboard
+  - Monthly tax reports
+  - NPWP validation
+- **Dependencies**: Tax Service API, DJP integration
+- **Task Prompt**: Build tax compliance features with e-Faktur
 
-## UI/UX Considerations
-- Bilingual interface with easy language switching
-- High contrast design for outdoor visibility
-- Large touch targets for mobile users
-- Offline capability for poor connectivity areas
-- Accessibility compliance for diverse users
-- Loading states and error handling in Indonesian
-- Progressive disclosure for complex forms
+# 3. User Experience
+
+## 3.1 User Journeys
+
+### 3.1.1 Product Discovery Journey
+1. User lands on homepage
+2. Browses featured categories or searches
+3. Applies filters on listing page
+4. Views product details
+5. Initiates inquiry via WhatsApp
+
+### 3.1.2 B2B Purchase Journey
+1. Company user logs in
+2. Adds products to cart
+3. System shows bulk pricing
+4. Submits for approval (if required)
+5. Completes checkout
+6. Receives confirmation
+
+### 3.1.3 Support Journey
+1. User has question about product
+2. Checks FAQ first
+3. Opens live chat if needed
+4. Creates ticket for complex issues
+5. Receives resolution
+
+## 3.2 UI/UX Requirements
+
+### 3.2.1 Design Principles
+- Mobile-first responsive design
+- High contrast for outdoor use
+- Large touch targets (44x44px minimum)
+- Loading states for all async operations
+- Error messages in Bahasa Indonesia/English
+
+### 3.2.2 Performance Requirements
+- First Contentful Paint < 1.5s
+- Time to Interactive < 3.5s
+- Cumulative Layout Shift < 0.1
+- Lighthouse score > 90
+
+### 3.2.3 Accessibility Requirements
+- WCAG 2.1 Level AA compliance
+- Keyboard navigation support
+- Screen reader compatibility
+- Alt text for all images
+- ARIA labels where needed
 </context>
 <PRD>
-# Technical Architecture
-
-## System Components
-
-### Frontend Architecture
-- **Framework**: Next.js 15.1.0 with App Router for optimal performance and SEO
-- **Language**: TypeScript 5.x with strict mode for type safety
-- **UI Library**: React 18 with concurrent features
-- **Component Library**: shadcn/ui for consistent, accessible components
-- **Styling**: Tailwind CSS 3.x with custom design system
-- **State Management**: Zustand 4.x for lightweight, performant state handling
-- **Data Fetching**: Apollo Client 3.x with GraphQL for efficient data loading
-- **Forms**: React Hook Form with Zod validation
-- **Internationalization**: next-i18next for Bahasa Indonesia and English
-
-### Backend Architecture (Future Phases)
-- **API**: GraphQL with Apollo Server
-- **Database**: PostgreSQL 14+ with read replicas
-- **Caching**: Redis for session and data caching
-- **Search**: Elasticsearch with Indonesian language analyzer
-- **Queue**: Bull for background job processing
-- **File Storage**: DigitalOcean Spaces for images and documents
-
-### Testing Infrastructure
-- **Unit Testing**: Jest with React Testing Library
-- **Integration Testing**: Jest with test database
-- **E2E Testing**: Playwright for critical user paths
-- **Visual Testing**: Storybook with Chromatic/Percy
-- **Performance Testing**: Lighthouse CI
-- **Accessibility Testing**: axe-core integration
-
-### Domain-Driven Design Structure
-```
-src/
-├── domains/           # Business logic layer
-│   ├── account/      # User and company accounts
-│   ├── commerce/     # Products, cart, orders
-│   ├── logistics/    # Shipping and delivery
-│   ├── marketing/    # Campaigns and content
-│   ├── support/      # Customer service
-│   └── compliance/   # Tax and regulations
-├── application/      # Use cases and orchestration
-├── infrastructure/   # External services and integrations
-└── presentation/     # UI components and pages
-```
-
-## Data Models
-
-### Core Entities
-1. **Product**: SKU, name, specifications, category, pricing tiers, stock levels, certifications
-2. **User**: Individual vs company type, contact info, verification status, preferences
-3. **Company**: Business details, NPWP, credit terms, multi-user support
-4. **Order**: Items, shipping, payment, status, approval chain
-5. **Cart**: Persistent storage, guest support, price calculations
-6. **Category**: Hierarchical structure, attributes, filters
-7. **Warehouse**: Location, stock levels, coverage area
-8. **RFQ**: Products, specifications, quotes, negotiation history
-
-### Value Objects
-- Money (IDR handling with proper rounding)
-- PhoneNumber (Indonesian format validation)
-- TaxNumber (NPWP/NIK validation)
-- Address (Indonesian postal codes)
-- DateRange (for delivery windows)
-
-## APIs and Integrations
-
-### Payment Integrations
-- **Midtrans**: Virtual accounts, e-wallets, payment notifications
-- **Bank APIs**: BCA, Mandiri, BNI for VA generation
-- **E-Wallet APIs**: GoPay, OVO, DANA with deep linking
-
-### Logistics Integrations
-- **JNE API**: Rate calculation, tracking, label generation
-- **TIKI API**: Service options, delivery estimation
-- **AnterAja API**: Same-day delivery in major cities
-- **Internal**: Multi-island routing algorithm
-
-### Government Integrations
-- **DJP e-Faktur**: Tax invoice generation and validation
-- **Dukcapil API**: Business verification (future)
-
-### Communication Integrations
-- **SendGrid**: Transactional emails
-- **Twilio**: SMS notifications and OTP
-- **WhatsApp Business API**: Customer communication
-- **Chatwoot**: Live chat platform
-
-### Analytics and Monitoring
-- **Google Analytics 4**: User behavior tracking
-- **Sentry**: Error tracking and monitoring
-- **Posthog**: Product analytics
-- **FullStory**: Session replay (future)
-
-## Infrastructure Requirements
-
-### Hosting and Deployment
-- **Platform**: DigitalOcean App Platform
-- **Region**: Singapore (SGP1) for Indonesia proximity
-- **Database**: Managed PostgreSQL with automated backups
-- **Cache**: Managed Redis instance
-- **CDN**: DigitalOcean Spaces with CDN
-- **Domain**: Custom domain with SSL
-
-### Performance Requirements
-- Page load time: < 3 seconds on 3G
-- Core Web Vitals: All green metrics
-- Uptime: 99.9% availability
-- Concurrent users: Support 1000+ simultaneous users
-- API response time: < 200ms average
-
-### Security Requirements
-- HTTPS everywhere with HSTS
-- Content Security Policy headers
-- Rate limiting on all endpoints
-- SQL injection protection
-- XSS prevention
-- OWASP Top 10 compliance
-- PCI compliance ready (future)
-
-### Scalability Architecture
-- Horizontal scaling with load balancer
-- Database read replicas
-- Redis cache cluster
-- CDN for static assets
-- Microservices ready architecture
-- Event-driven communication
-
-# Development Roadmap
-
-## Foundation Phase (Pre-MVP)
-### 1. Project Initialization
-- Initialize Next.js 15 project with TypeScript and App Router
-- Configure Git repository with branch protection rules
-- Setup code quality tools (ESLint, Prettier, Husky, lint-staged)
-
-### 2. Infrastructure Setup
-- Implement GitHub Actions CI/CD pipeline with automated testing
-- Setup PostgreSQL database with Docker Compose for local development
-- Configure security headers and Content Security Policy
-- Implement Domain-Driven Design folder structure
-
-### 3. Testing & Development Framework
-- Configure Jest and React Testing Library for unit tests
-- Setup Storybook for component documentation and development
-- Configure Playwright for E2E and visual regression testing
-- Create test utilities and mock data factories
-- Implement code coverage reporting with thresholds
-
-### 4. Data Layer Foundation
-- Setup Apollo Client with GraphQL as primary data layer
-- Configure GraphQL code generation for type safety
-- Implement caching strategies and optimistic updates
-- Create base GraphQL queries and fragments
-
-### 5. UI Foundation
-- Install and configure shadcn/ui component library
-- Create design tokens and Tailwind configuration
-- Build base layout components (Header, Footer, Layout)
-- Configure internationalization (i18n) for Bahasa Indonesia/English
-- Implement loading, error, and empty states
-- Setup accessibility utilities and ARIA patterns
-
-## Phase 1: MVP - Product Catalog (Months 1-2)
-### 1. Product Display Implementation
-- Create Product domain entities following DDD principles
-- Build product listing page with grid/list view toggles
-- Implement advanced filtering by specifications and categories
-- Create product detail pages with image galleries
-- Add category navigation with breadcrumbs
-- Display real-time stock availability indicators
-- Implement bulk pricing display logic with tier calculations
-
-### 2. Company Information Pages
-- Build static pages (About, Contact, FAQ) with i18n support
-- Create contact form with email integration via SendGrid
-- Implement WhatsApp Business click-to-chat integration
-- Display business hours and location with timezone support
-- Showcase certifications and credentials
-- Create ordering guide and how-to content with search capability
-
-### 3. SEO and Performance Optimization
-- Implement meta tag management system with dynamic generation
-- Add structured data using Schema.org for products
-- Configure XML sitemap generation with priority settings
-- Setup image optimization pipeline with Next.js Image
-- Implement lazy loading for images and components
-- Configure performance monitoring with Lighthouse CI
-
-### 4. Mobile Optimization Features
-- Design touch-friendly interface with larger tap targets
-- Implement offline browsing capability with service workers
-- Configure Progressive Web App manifest and icons
-- Create mobile-specific navigation with bottom bar
-- Optimize images for mobile with responsive sizes
-- Implement code splitting to reduce JavaScript bundles
-
-## Phase 2: Content & Search (Months 3-4)
-### 1. Content Management System
-- Build blog post CRUD operations with DDD entities
-- Integrate rich text editor (TipTap or Lexical)
-- Create media management system with DO Spaces integration
-- Implement author profiles with role-based permissions
-- Add category and tag management with hierarchical support
-- Configure SEO optimization for content with meta previews
-
-### 2. Search Infrastructure Implementation
-- Setup Elasticsearch cluster with Indonesian language analyzer
-- Build product indexing pipeline with real-time updates
-- Create search UI with autocomplete and typo tolerance
-- Implement faceted filtering with dynamic aggregations
-- Add search analytics tracking for insights
-- Configure search relevance tuning and synonyms
-
-### 3. Career Portal Development
-- Create job listing management with approval workflow
-- Build application form with file upload handling
-- Implement resume storage with virus scanning
-- Setup automated email notifications for applicants
-- Add department categorization with org structure
-- Create admin review interface with bulk actions
-
-### 4. Marketing Foundation Setup
-- Design email template system with MJML
-- Implement newsletter subscription with double opt-in
-- Configure campaign tracking with UTM parameters
-- Build lead capture forms with validation
-- Setup conversion tracking and analytics
-- Create marketing dashboard with key metrics
-
-## Phase 3: Customer Support (Months 5-6)
-### 1. Live Chat Integration
-- Integrate Chatwoot platform with custom configuration
-- Apply custom styling and branding to match design system
-- Configure department routing rules based on inquiry type
-- Implement offline message handling with email fallback
-- Setup chat transcript storage with search capability
-- Create agent performance metrics dashboard
-
-### 2. WhatsApp Business Integration
-- Configure WhatsApp Business API with verified account
-- Create message templates for common scenarios
-- Build automated response flows for FAQs
-- Enable media sharing for product images and documents
-- Implement conversation tracking with context preservation
-- Integrate with customer data for personalized support
-
-### 3. Support Ticket System
-- Build ticket creation with automatic routing logic
-- Implement priority and SLA management with escalation
-- Configure email integration for ticket creation/updates
-- Create customer portal for ticket tracking
-- Add internal notes and team collaboration features
-- Setup reporting dashboard with SLA metrics
-
-### 4. Knowledge Base Development
-- Create FAQ content management with version control
-- Implement full-text search with relevance scoring
-- Build hierarchical category organization
-- Add article rating and feedback system
-- Configure related content suggestions algorithm
-- Create analytics dashboard for content performance
-
-## Phase 4: E-commerce Core (Months 7-9)
-### 1. Authentication System
-- Build user registration with individual/company flows
-- Implement company account verification with NPWP validation
-- Configure OAuth integration (Google, Microsoft)
-- Add OTP implementation via SMS/WhatsApp
-- Setup secure session management with refresh tokens
-- Create comprehensive account settings interface
-
-### 2. Shopping Cart Implementation
-- Build add to cart with inventory validation
-- Implement persistent cart storage with Redis
-- Add guest cart support with session migration
-- Configure bulk pricing calculations with tier logic
-- Create cart sharing feature for approval workflows
-- Add quick reorder from order history
-
-### 3. Checkout Process Development
-- Design multi-step checkout with progress indicators
-- Build address management with validation
-- Implement shipping calculation with multiple providers
-- Add tax computation with Indonesian VAT rules
-- Create order summary with cost breakdown
-- Configure confirmation emails with templates
-
-### 4. Payment Processing Integration
-- Integrate Midtrans for virtual account generation
-- Implement e-wallet payments (GoPay, OVO, DANA)
-- Configure payment status webhooks with retry logic
-- Build reconciliation system for payment matching
-- Generate invoices with Indonesian format requirements
-- Setup automated payment reminders schedule
-
-### 5. Order Management System
-- Implement order placement with inventory reservation
-- Build status tracking with timeline visualization
-- Create order history with filtering and search
-- Enable invoice and receipt downloads
-- Add cancellation handling with refund logic
-- Configure multi-channel customer notifications
-
-## Phase 5: B2B Advanced (Months 10-12)
-### 1. Enterprise Company Accounts
-- Design multi-user architecture with tenant isolation
-- Implement role-based permissions (Admin, Buyer, Finance, Approver)
-- Build user invitation flow with onboarding wizard
-- Add comprehensive activity logging with audit trails
-- Create centralized billing with consolidated invoicing
-- Implement account hierarchy for subsidiaries/departments
-
-### 2. RFQ (Request for Quote) System
-- Build quote request interface with product selection
-- Enable multi-product quotes with bundle pricing
-- Add file attachment support for specifications
-- Create negotiation platform with version tracking
-- Implement quote version control with comparison
-- Build quote-to-order conversion workflow
-
-### 3. Approval Workflow Engine
-- Create configurable workflow designer interface
-- Implement approval routing based on amount/category
-- Add escalation rules with timeout handling
-- Build mobile-first approval interface
-- Configure multi-channel notification system
-- Maintain detailed audit trails for compliance
-
-### 4. Financial Management Features
-- Implement budget management by department/project
-- Create department allocation with spending limits
-- Build spending analytics with visualization
-- Add cost center tracking for accounting
-- Generate financial reports (P&L, budget variance)
-- Enable data export in multiple formats (Excel, PDF)
-
-### 5. Tax & Compliance Integration
-- Build Indonesian tax calculation engine (PPN/PPh)
-- Integrate DJP e-Faktur API for tax invoices
-- Create compliance reporting dashboard
-- Implement document management with retention
-- Add audit support with trail generation
-- Configure regulatory update notifications
-
-# Logical Dependency Chain
-
-## 1. Foundation First (Week 1-2)
-**Must be completed before any feature development:**
-- Git repository with proper branch structure
-- Next.js 15 project initialization
-- TypeScript configuration with strict mode
-- CI/CD pipeline with GitHub Actions
-- Automated testing on every commit
-- Code quality tools (ESLint, Prettier)
-- Basic deployment pipeline to DigitalOcean
-
-**Rationale**: Without proper infrastructure, development becomes chaotic and quality suffers. CI/CD enables continuous deployment and testing from day one.
-
-## 2. Testing Infrastructure (Week 2-3)
-**Required for Test-Driven Development:**
-- Jest configuration for unit tests
-- React Testing Library setup
-- Playwright for E2E tests
-- Storybook for component development
-- Test utilities and factories
-- Coverage reporting
-
-**Rationale**: TDD requires testing infrastructure before writing any feature code. This ensures quality from the start.
-
-## 3. Core Architecture (Week 3-4)
-**Foundation for all features:**
-- Domain-Driven Design structure
-- Base entities and value objects
-- Error handling patterns
-- Logging infrastructure
-- Performance monitoring
-- Security headers
-
-**Rationale**: Establishes patterns that all developers will follow, preventing technical debt accumulation.
-
-## 4. UI Component Library (Week 4-5)
-**Enables rapid feature development:**
-- shadcn/ui integration
-- Design system tokens
-- Base layouts
-- Common components
-- Loading/error states
-- Accessibility utilities
-
-**Rationale**: Consistent UI components accelerate development and ensure uniform user experience.
-
-## 5. MVP Features (Week 5-8)
-**Delivers immediate value:**
-- Homepage with key sections
-- Product catalog (read-only)
-- Product search and filtering
-- Company information pages
-- Contact functionality
-- Mobile responsiveness
-
-**Rationale**: Gets working software in front of users quickly for feedback while maintaining quality through TDD.
-
-## 6. Deployment & Monitoring (Week 8-9)
-**Ensures production readiness:**
-- DigitalOcean configuration
-- Environment management
-- Monitoring setup
-- Error tracking
-- Performance optimization
-- Security hardening
-
-**Rationale**: Production infrastructure must be solid before launch to ensure reliability and performance.
-
-## 7. Iterative Enhancement (Ongoing)
-**Each phase builds on previous:**
-- Phase 2: Adds content and search to existing catalog
-- Phase 3: Enhances with support features
-- Phase 4: Adds transactional capabilities
-- Phase 5: Implements advanced B2B features
-
-**Rationale**: Each phase delivers complete, working features that provide immediate value while building toward the full vision.
-
-# Phase Dependencies and Transitions
-
-## Phase 1 → Phase 2 Prerequisites
-Before starting Phase 2, ensure:
-- Product catalog is fully functional with filtering
-- Basic SEO and performance monitoring are in place
-- GraphQL data layer is stable for content queries
-- i18n system works for multi-language content
-
-## Phase 2 → Phase 3 Prerequisites
-Before starting Phase 3, ensure:
-- Content management system is operational
-- Search functionality covers products and content
-- User engagement metrics are being tracked
-- Email system is configured and tested
-
-## Phase 3 → Phase 4 Prerequisites
-Before starting Phase 4, ensure:
-- Support channels are integrated and tested
-- Knowledge base has essential content
-- Customer data structure supports authentication
-- Communication templates are approved
-
-## Phase 4 → Phase 5 Prerequisites
-Before starting Phase 5, ensure:
-- Authentication system supports multiple users
-- Order management handles complex workflows
-- Payment processing is reliable and reconciled
-- Basic reporting infrastructure exists
-
-## Critical Path Considerations
-1. **Database Schema Evolution**: Plan migrations carefully between phases
-2. **API Versioning**: Implement versioning before Phase 2 to support app clients
-3. **Performance Baseline**: Establish metrics before adding complex features
-4. **Security Hardening**: Complete security audit after Phase 4 before B2B features
-5. **Data Migration**: Plan for data structure changes between phases
-
-# Risks and Mitigations
-
-## Technical Risks
-
-### 1. Performance at Scale
-**Risk**: System may slow down with thousands of products and concurrent users
-**Mitigation**:
-- Implement caching strategy from the start
-- Use pagination and lazy loading
-- Set up performance monitoring early
-- Plan for horizontal scaling
-- Optimize database queries with indexes
-
-### 2. Multi-Island Logistics Complexity
-**Risk**: Calculating accurate shipping costs across Indonesian archipelago
-**Mitigation**:
-- Start with major routes only
-- Partner with established logistics providers
-- Build flexible routing algorithm
-- Implement fallback options
-- Continuous testing with real scenarios
-
-### 3. Payment Integration Challenges
-**Risk**: Indonesian payment gateways may have reliability issues
-**Mitigation**:
-- Implement multiple payment options
-- Build robust webhook handling
-- Create manual reconciliation tools
-- Implement retry mechanisms
-- Monitor transaction success rates
-
-## Business Risks
-
-### 1. User Adoption
-**Risk**: B2B buyers may resist moving from traditional purchasing methods
-**Mitigation**:
-- Provide WhatsApp support for comfort
-- Offer training and onboarding
-- Start with tech-savvy early adopters
-- Maintain offline support options
-- Show clear ROI benefits
-
-### 2. Inventory Accuracy
-**Risk**: Real-time stock levels may not match physical inventory
-**Mitigation**:
-- Implement buffer stock logic
-- Regular synchronization checks
-- Manual override capabilities
-- Clear communication about availability
-- Partner accountability measures
-
-### 3. Regulatory Compliance
-**Risk**: Indonesian regulations may change affecting operations
-**Mitigation**:
-- Build flexible tax calculation
-- Stay updated on regulations
-- Maintain compliance documentation
-- Build adaptable architecture
-- Engage legal counsel
-
-## Resource Risks
-
-### 1. Development Timeline
-**Risk**: Features may take longer than estimated
-**Mitigation**:
-- Focus on true MVP features
-- Use iterative development
-- Prioritize based on user value
-- Build reusable components
-- Regular progress reviews
-
-### 2. Technical Expertise
-**Risk**: Team may lack specific domain knowledge
-**Mitigation**:
-- Invest in team training
-- Hire domain experts as advisors
-- Use proven libraries and patterns
-- Document all decisions
-- Build knowledge base
-
-### 3. Third-Party Dependencies
-**Risk**: External services may have downtime or API changes
-**Mitigation**:
-- Implement circuit breakers
-- Build fallback mechanisms
-- Monitor service health
-- Maintain API version compatibility
-- Abstract external dependencies
-
-# Appendix
-
-## Market Research Findings
-
-### Indonesian B2B E-commerce Growth
-- Market size: $13.4 billion by 2023
-- Annual growth rate: 25-30%
-- Key drivers: Digital transformation, COVID-19 acceleration
-- Main challenges: Logistics, payment trust, digital literacy
-
-### Steel Industry Specifics
-- Market size: 16 million tons annually
-- Major consumers: Construction (70%), Manufacturing (20%), Infrastructure (10%)
-- Price volatility: 15-20% monthly fluctuations
-- Key pain points: Supply chain visibility, quality assurance
-
-### Competitor Analysis
-1. **Local Marketplaces**: Tokopedia, Bukalapak (general, not specialized)
-2. **Industry Platforms**: Limited specialized platforms
-3. **Traditional**: Phone/WhatsApp orders still dominant
-4. **Opportunity**: First-mover advantage in specialized B2B steel platform
-
-## Technical Specifications
-
-### API Rate Limits
-- Public endpoints: 100 requests/minute
-- Authenticated: 1000 requests/minute
-- Search: 30 requests/minute
-- Checkout: 10 requests/minute
-
-### Performance Budgets
+# 4. Technical Architecture
+
+## 4.1 System Architecture
+
+### 4.1.1 Frontend Stack (REQ-01)
+- **Description**: Core frontend technology stack
+- **Implementation Details**:
+  - Next.js 15.1.0 with App Router
+  - TypeScript 5.x with strict mode
+  - React 18 with Suspense/concurrent features
+  - Tailwind CSS with custom design system
+  - Zustand for state management
+- **Dependencies**: Node.js 18+
+- **Task Prompt**: Set up Next.js 15 project with TypeScript and core dependencies
+
+### 4.1.2 Component Library (REQ-02)
+- **Description**: UI component system setup
+- **Implementation Details**:
+  - shadcn/ui for base components
+  - Storybook for component documentation
+  - Design tokens in CSS variables
+  - Component testing with React Testing Library
+- **Dependencies**: REQ-01
+- **Task Prompt**: Install and configure shadcn/ui with Storybook
+
+### 4.1.3 Data Layer (REQ-03)
+- **Description**: API integration and data fetching
+- **Implementation Details**:
+  - Apollo Client for GraphQL
+  - REST fallback with fetch API
+  - Request/response interceptors
+  - Type-safe API client generation
+  - React Query for caching
+- **Dependencies**: Backend GraphQL endpoint
+- **Task Prompt**: Set up Apollo Client with type generation
+
+### 4.1.4 Caching Strategy (REQ-04)
+- **Description**: Multi-layer caching implementation
+- **Implementation Details**:
+  - Redis for session storage
+  - API response caching with TTL
+  - Service Worker for offline support
+  - React Query in-memory cache
+  - CDN for static assets
+- **Dependencies**: Redis instance
+- **Task Prompt**: Implement Redis caching with service worker
+
+### 4.1.5 Testing Infrastructure (REQ-05)
+- **Description**: Comprehensive testing setup
+- **Implementation Details**:
+  - Jest for unit tests
+  - React Testing Library for components
+  - Playwright for E2E tests
+  - Playwright visual regression testing (already configured)
+  - Storybook for component documentation
+  - MSW for API mocking
+  - Coverage thresholds: 80% overall
+  - Visual testing for desktop/tablet/mobile viewports
+- **Dependencies**: REQ-01
+- **Task Prompt**: Configure testing framework with coverage requirements
+
+### 4.1.6 Internationalization (REQ-06)
+- **Description**: Multi-language support system
+- **Implementation Details**:
+  - next-i18next configuration
+  - Locale files for ID/EN
+  - RTL support preparation
+  - Number/date formatting
+  - Dynamic language switching
+- **Dependencies**: REQ-01
+- **Task Prompt**: Set up i18n with Indonesian and English locales
+
+## 4.2 Infrastructure Requirements
+
+### 4.2.1 Hosting Setup (REQ-07)
+- **Description**: DigitalOcean deployment configuration
+- **Implementation Details**:
+  - App Platform configuration
+  - Environment variables management
+  - Auto-scaling rules
+  - Health check endpoints
+  - SSL certificate setup
+- **Dependencies**: DigitalOcean account
+- **Task Prompt**: Configure DigitalOcean App Platform deployment
+
+### 4.2.2 CDN Configuration (REQ-08)
+- **Description**: Content delivery network setup
+- **Implementation Details**:
+  - DigitalOcean Spaces with CDN
+  - Image optimization pipeline
+  - Cache headers configuration
+  - Compression settings
+  - CORS configuration
+- **Dependencies**: DO Spaces bucket
+- **Task Prompt**: Set up CDN with image optimization
+
+### 4.2.3 Monitoring Setup (REQ-09)
+- **Description**: Application monitoring and logging
+- **Implementation Details**:
+  - Sentry error tracking
+  - Performance monitoring
+  - Custom metrics collection
+  - Log aggregation
+  - Alerting rules
+- **Dependencies**: Sentry account
+- **Task Prompt**: Integrate Sentry with performance monitoring
+
+### 4.2.4 Security Implementation (REQ-10)
+- **Description**: Security headers and practices
+- **Implementation Details**:
+  - Content Security Policy
+  - HTTPS enforcement
+  - Rate limiting
+  - Input sanitization
+  - OWASP compliance
+- **Dependencies**: REQ-07
+- **Task Prompt**: Implement security headers and rate limiting
+
+## 4.3 Domain Structure
+
+### 4.3.1 Domain-Driven Design Setup (REQ-11)
+- **Description**: DDD folder structure implementation
+- **Implementation Details**:
+  - domains/ folder with subdomains
+  - Entities and value objects
+  - Repository interfaces
+  - Service layer patterns
+  - Clear boundaries between domains
+- **Dependencies**: REQ-01
+- **Task Prompt**: Create DDD folder structure with example domain
+
+### 4.3.2 API Integration Patterns (REQ-12)
+- **Description**: Standardized API integration
+- **Implementation Details**:
+  - API client per service
+  - Error handling utilities
+  - Retry mechanisms
+  - Circuit breakers
+  - Response transformers
+- **Dependencies**: REQ-03
+- **Task Prompt**: Build reusable API integration utilities
+
+# 5. Development Roadmap
+
+## 5.1 Foundation Phase (Week 1-2)
+
+### 5.1.1 Project Initialization
+- Initialize Git repository with .gitignore
+- Set up Next.js 15 with TypeScript
+- Configure ESLint and Prettier
+- Set up Husky pre-commit hooks
+- Create initial folder structure
+- **Dependencies**: None
+- **Task Prompt**: Initialize project with development tooling
+
+### 5.1.2 CI/CD Pipeline
+- Configure GitHub Actions workflows
+- Set up automated testing on PR
+- Configure deployment pipeline
+- Add code coverage reporting
+- Set up branch protection rules
+- **Dependencies**: GitHub repository
+- **Task Prompt**: Implement CI/CD with GitHub Actions
+
+### 5.1.3 Development Environment
+- Create docker-compose for local dev
+- Set up environment variables
+- Configure VS Code settings
+- Create development scripts
+- Document setup process
+- **Dependencies**: Docker
+- **Task Prompt**: Set up local development environment
+
+### 5.1.4 Testing Framework
+- Install and configure Jest
+- Set up React Testing Library
+- Configure Playwright
+- Create test utilities
+- Add example tests
+- **Dependencies**: Project initialization
+- **Task Prompt**: Configure complete testing framework
+
+### 5.1.5 Component System
+- Install shadcn/ui
+- Set up Storybook
+- Create base components
+- Configure design tokens
+- Add component examples
+- **Dependencies**: Testing framework
+- **Task Prompt**: Set up component library with Storybook
+
+## 5.2 MVP Development (Week 3-8)
+
+### 5.2.1 Layout Components
+- Create Header component
+- Build Footer component
+- Implement Layout wrapper
+- Add navigation menu
+- Create loading states
+- **Dependencies**: Component system
+- **Task Prompt**: Build core layout components
+
+### 5.2.2 Homepage Implementation
+- Build hero section
+- Create product carousel
+- Add category grid
+- Implement CTA sections
+- Add responsive design
+- **Dependencies**: Layout components
+- **Task Prompt**: Implement complete homepage
+
+### 5.2.3 Product Catalog
+- Create product card component
+- Build listing page layout
+- Implement pagination
+- Add filter sidebar
+- Create view toggles
+- **Dependencies**: API integration
+- **Task Prompt**: Build product catalog with filtering
+
+### 5.2.4 Product Details
+- Build image gallery
+- Create specification table
+- Add pricing display
+- Implement breadcrumbs
+- Add related products
+- **Dependencies**: Product catalog
+- **Task Prompt**: Create product detail pages
+
+### 5.2.5 Search Implementation
+- Add search bar to header
+- Create search results page
+- Implement instant search
+- Add search history
+- Create empty states
+- **Dependencies**: API search endpoint
+- **Task Prompt**: Implement product search functionality
+
+### 5.2.6 Static Pages
+- Build About Us page
+- Create Contact page
+- Implement FAQ page
+- Add contact form
+- Set up form validation
+- **Dependencies**: Layout components
+- **Task Prompt**: Create company information pages
+
+### 5.2.7 Mobile Optimization
+- Implement service worker
+- Add offline support
+- Create mobile navigation
+- Optimize images
+- Add PWA manifest
+- **Dependencies**: All MVP features
+- **Task Prompt**: Optimize for mobile and offline use
+
+### 5.2.8 SEO Implementation
+- Add meta tag management
+- Implement structured data
+- Create XML sitemap
+- Add robots.txt
+- Configure Open Graph
+- **Dependencies**: All pages complete
+- **Task Prompt**: Implement comprehensive SEO
+
+## 5.3 Phase 2: Content & Search (Week 9-12)
+
+### 5.3.1 Blog System
+- Create blog listing page
+- Build article template
+- Add author profiles
+- Implement categories
+- Add pagination
+- **Dependencies**: Content API
+- **Task Prompt**: Build blog with CMS integration
+
+### 5.3.2 Meilisearch Integration
+- Configure Meilisearch client
+- Build search UI
+- Add faceted filters
+- Implement autocomplete
+- Add typo tolerance
+- **Dependencies**: Meilisearch instance
+- **Task Prompt**: Integrate advanced search with Meilisearch
+
+### 5.3.3 Career Portal
+- Create job listing page
+- Build job detail template
+- Add application form
+- Implement file upload
+- Add confirmation flow
+- **Dependencies**: Career API
+- **Task Prompt**: Build career portal with applications
+
+### 5.3.4 Newsletter System
+- Create subscription form
+- Build preference center
+- Add confirmation emails
+- Implement unsubscribe
+- Add success states
+- **Dependencies**: Email service
+- **Task Prompt**: Implement newsletter subscriptions
+
+## 5.4 Phase 3: Support Features (Week 13-16)
+
+### 5.4.1 Live Chat
+- Install Chatwoot widget
+- Apply custom styling
+- Configure routing
+- Add offline handling
+- Test chat flow
+- **Dependencies**: Chatwoot account
+- **Task Prompt**: Integrate Chatwoot live chat
+
+### 5.4.2 WhatsApp Integration
+- Add click-to-chat buttons
+- Create message templates
+- Implement deep linking
+- Add tracking
+- Test on mobile
+- **Dependencies**: WhatsApp Business
+- **Task Prompt**: Implement WhatsApp Business integration
+
+### 5.4.3 Support Portal
+- Build ticket list view
+- Create ticket details
+- Add comment system
+- Implement filters
+- Add notifications
+- **Dependencies**: Support API, Auth
+- **Task Prompt**: Create customer support portal
+
+### 5.4.4 FAQ System
+- Build FAQ layout
+- Add search functionality
+- Implement voting
+- Create categories
+- Add analytics
+- **Dependencies**: Content API
+- **Task Prompt**: Build searchable FAQ with voting
+
+## 5.5 Phase 4: E-commerce Core (Week 17-24)
+
+### 5.5.1 Authentication
+- Build login/register forms
+- Add email verification
+- Implement password reset
+- Add OAuth providers
+- Create account pages
+- **Dependencies**: Auth API
+- **Task Prompt**: Implement complete authentication
+
+### 5.5.2 Shopping Cart
+- Create cart context
+- Build cart UI
+- Add persistence
+- Implement calculations
+- Add cart sharing
+- **Dependencies**: Cart API, Auth
+- **Task Prompt**: Build persistent shopping cart
+
+### 5.5.3 Checkout Flow
+- Create checkout steps
+- Build address forms
+- Add payment selection
+- Implement validation
+- Create confirmation
+- **Dependencies**: Cart, Payment API
+- **Task Prompt**: Implement multi-step checkout
+
+### 5.5.4 Payment Processing
+- Integrate payment gateway
+- Add virtual accounts
+- Implement e-wallets
+- Add status tracking
+- Create receipts
+- **Dependencies**: Payment provider
+- **Task Prompt**: Integrate payment methods
+
+### 5.5.5 Order Management
+- Build order history
+- Create order details
+- Add tracking info
+- Implement reorder
+- Add downloads
+- **Dependencies**: Order API
+- **Task Prompt**: Build order management dashboard
+
+## 5.6 Phase 5: B2B Features (Week 25-32)
+
+### 5.6.1 Multi-User System
+- Add user roles
+- Build invitation flow
+- Create permissions
+- Add activity logs
+- Implement departments
+- **Dependencies**: Enhanced auth
+- **Task Prompt**: Implement company multi-user accounts
+
+### 5.6.2 RFQ System
+- Build quote builder
+- Add file uploads
+- Create negotiation UI
+- Add version history
+- Implement conversion
+- **Dependencies**: RFQ API
+- **Task Prompt**: Build complete RFQ system
+
+### 5.6.3 Approval Workflows
+- Create workflow UI
+- Add rule builder
+- Implement routing
+- Add notifications
+- Build audit trail
+- **Dependencies**: Workflow API
+- **Task Prompt**: Implement approval workflows
+
+### 5.6.4 Budget Management
+- Build budget dashboard
+- Add allocation UI
+- Create reports
+- Implement alerts
+- Add exports
+- **Dependencies**: Finance API
+- **Task Prompt**: Create budget management system
+
+### 5.6.5 Tax Compliance
+- Add tax calculations
+- Integrate e-Faktur
+- Build compliance UI
+- Create reports
+- Add validation
+- **Dependencies**: Tax API
+- **Task Prompt**: Implement tax compliance features
+
+# 6. Logical Dependency Chain
+
+## 6.1 Foundation Dependencies
+1. **Git Repository** → All development
+2. **Next.js Setup** → All features
+3. **Testing Framework** → TDD workflow
+4. **Component Library** → UI development
+5. **CI/CD Pipeline** → Deployment
+
+## 6.2 Feature Dependencies
+1. **Layout Components** → All pages
+2. **API Integration** → Dynamic features
+3. **Authentication** → User features
+4. **Cart System** → Checkout flow
+5. **Payment Integration** → Order completion
+
+## 6.3 Development Flow
+1. **Foundation** (Weeks 1-2): Infrastructure and tooling
+2. **MVP** (Weeks 3-8): Core storefront features
+3. **Enhancement** (Weeks 9-16): Content and support
+4. **Transaction** (Weeks 17-24): E-commerce capabilities
+5. **Enterprise** (Weeks 25-32): B2B features
+
+## 6.4 Critical Path
+- Foundation must be complete before any feature work
+- MVP delivers working storefront for early feedback
+- Each phase builds on previous capabilities
+- Authentication unlocks Phases 4-5
+- API integrations can be mocked initially
+
+# 7. Risks and Mitigations
+
+## 7.1 Technical Risks
+
+### 7.1.1 API Availability Risk
+- **Risk**: Backend services not ready when needed
+- **Impact**: Blocked feature development
+- **Mitigation**: Use MSW for mocking, build UI first
+- **Contingency**: Static data fallbacks
+
+### 7.1.2 Performance Risk
+- **Risk**: Slow loading on Indonesian networks
+- **Impact**: Poor user experience
+- **Mitigation**: Aggressive optimization, CDN usage
+- **Contingency**: Progressive enhancement
+
+### 7.1.3 Browser Compatibility Risk
+- **Risk**: Features not working on older browsers
+- **Impact**: Lost users on older devices
+- **Mitigation**: Polyfills, progressive enhancement
+- **Contingency**: Fallback experiences
+
+## 7.2 Integration Risks
+
+### 7.2.1 Payment Gateway Risk
+- **Risk**: Payment integration delays
+- **Impact**: Cannot complete transactions
+- **Mitigation**: Early integration testing
+- **Contingency**: Manual payment processing
+
+### 7.2.2 WhatsApp API Risk
+- **Risk**: API changes or restrictions
+- **Impact**: Lost communication channel
+- **Mitigation**: Fallback to standard links
+- **Contingency**: Alternative chat solutions
+
+## 7.3 Resource Risks
+
+### 7.3.1 Timeline Risk
+- **Risk**: Features taking longer than estimated
+- **Impact**: Delayed launch
+- **Mitigation**: MVP focus, feature flags
+- **Contingency**: Phased rollout
+
+### 7.3.2 Expertise Risk
+- **Risk**: Team lacks specific skills
+- **Impact**: Quality issues
+- **Mitigation**: Training, documentation
+- **Contingency**: External consultants
+
+# 8. Appendix
+
+## 8.1 Technical Specifications
+
+### 8.1.1 Performance Targets
 - First Contentful Paint: < 1.5s
 - Time to Interactive: < 3.5s
 - Cumulative Layout Shift: < 0.1
 - JavaScript bundle: < 200KB initial
+- Lighthouse score: > 90
 
-### Browser Support
+### 8.1.2 Browser Support
 - Chrome/Edge: Last 2 versions
 - Firefox: Last 2 versions
 - Safari: Last 2 versions
-- Mobile: iOS 12+, Android 8+
+- Mobile Safari: iOS 12+
+- Chrome Mobile: Android 8+
 
-### Accessibility Standards
-- WCAG 2.1 Level AA compliance
-- Screen reader compatibility
-- Keyboard navigation support
-- Color contrast ratios met
-- Alt text for all images
+### 8.1.3 API Specifications
+- GraphQL endpoint: /graphql
+- REST fallback: /api/v1
+- Rate limits: 1000 req/min authenticated
+- Timeout: 30 seconds
+- Retry: 3 attempts with backoff
 
-## Integration Details
+## 8.2 Infrastructure Details
 
-### Payment Gateway Specifications
-- Midtrans: Server-to-server integration
-- Virtual Account: Auto-generation and reconciliation
-- E-Wallets: QR code and deep linking support
-- Settlement: T+1 for most methods
+### 8.2.1 DigitalOcean Configuration
+- Region: Singapore (SGP1)
+- Instance: Basic ($24/mo initially)
+- Database: Managed Redis
+- Storage: Spaces with CDN
+- Monitoring: Built-in metrics
 
-### Shipping Provider APIs
-- JNE: RESTful API v2.0
-- TIKI: SOAP-based integration
-- AnterAja: RESTful with webhook support
-- All require: Origin, destination, weight, dimensions
+### 8.2.2 Environment Variables
+```
+# Required for MVP
+NODE_ENV=production
+NEXT_PUBLIC_APP_URL=https://smsperkasa.com
+NEXT_PUBLIC_API_URL=https://api.smsperkasa.com
+APP_SECRET=[32+ char secret]
+REDIS_URL=redis://...
+SENDGRID_API_KEY=...
+EMAIL_FROM=noreply@smsperkasa.com
+EMAIL_REPLY_TO=support@smsperkasa.com
 
-### Tax System Requirements
-- e-Faktur: SOAP API with certificate
-- Format: XML with digital signature
-- Validation: Real-time with DJP
-- Storage: 10-year retention requirement
+# Optional but recommended
+GOOGLE_ANALYTICS_ID=...
+SENTRY_DSN=...
+NEXT_PUBLIC_CDN_URL=...
+```
 
-## Glossary
-- **NPWP**: Nomor Pokok Wajib Pajak (Tax ID Number)
-- **NIK**: Nomor Induk Kependudukan (National ID Number)
-- **PPN**: Pajak Pertambahan Nilai (Value Added Tax)
-- **SNI**: Standar Nasional Indonesia (Indonesian National Standard)
-- **RFQ**: Request for Quotation
-- **VA**: Virtual Account
-- **B2B**: Business to Business
-- **SME**: Small and Medium Enterprise
-- **SLA**: Service Level Agreement
-- **DJP**: Direktorat Jenderal Pajak (Directorate General of Taxes)
+## 8.3 Development Guidelines
+
+### 8.3.1 Code Standards
+- TypeScript strict mode
+- No any types
+- 80% test coverage minimum
+- Conventional commits
+- PR reviews required
+
+### 8.3.2 Git Workflow
+- main: Production branch
+- develop: Integration branch
+- feature/*: Feature branches
+- hotfix/*: Emergency fixes
+- release/*: Release candidates
+
+### 8.3.3 Testing Strategy
+- Unit tests for utilities (Jest)
+- Integration tests for API calls (MSW)
+- Component tests for UI (React Testing Library)
+- E2E tests for critical paths (Playwright)
+- Visual regression for key pages (Playwright - already configured)
+  - Desktop (1920x1080), Tablet (768x1024), Mobile (375x667)
+  - Captures loading states, error states, hover effects
+  - Homepage visual tests already implemented
+- Component documentation (Storybook)
+
+## 8.4 Monitoring and Analytics
+
+### 8.4.1 Application Monitoring
+- Sentry: Error tracking
+- Performance: Core Web Vitals
+- Uptime: Health checks
+- Logs: Structured JSON
+- Alerts: Email/SMS
+
+### 8.4.2 Business Analytics
+- Google Analytics 4: User behavior
+- Custom events: Conversion tracking
+- Heatmaps: User interaction
+- A/B testing: Feature experiments
+- Reports: Weekly dashboards
 </PRD>
