@@ -90,6 +90,7 @@ node_modules/
 .env.local
 
 # Added by Task Master AI
-# Task files
-tasks.json
-tasks/ 
+# Task files (excluding .taskmaster directory)
+/tasks.json
+/tasks/
+!.taskmaster/ 

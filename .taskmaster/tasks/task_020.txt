@@ -1,11 +1,55 @@
 # Task ID: 20
 # Title: Implement Progressive Web App features
 # Status: pending
-# Dependencies: 1, 15, 16
+# Dependencies: 1, 11
 # Priority: medium
-# Description: Transform the website into a Progressive Web App with offline capabilities and app-like experience
+# Description: Add PWA capabilities with service worker, offline support, and app manifest
 # Details:
-Create web app manifest with app icons and theme colors. Implement service worker with workbox for offline caching strategies. Cache static assets and API responses appropriately. Add install prompt for Add to Home Screen. Implement offline fallback pages. Configure push notification capability (for future use). Add app shortcuts for quick actions.
+Install next-pwa@5.6.0 and configure service worker for caching strategies. Create web app manifest with proper icons, theme colors, and display modes. Implement offline page and basic offline functionality for product catalog. Add install prompt for mobile users. Configure push notification infrastructure preparation.
 
 # Test Strategy:
-Test offline functionality by disabling network. Verify install prompt appears on supported browsers. Test that cached pages load offline. Check manifest configuration in DevTools. Test app installation on mobile devices. Verify lighthouse PWA audit passes.
+Test PWA installation on mobile devices, verify offline functionality, validate manifest file, and check service worker caching behavior.
+
+# Subtasks:
+## 1. Install next-pwa and Required Dependencies [pending]
+### Dependencies: None
+### Description: Install the next-pwa package in your Next.js project to enable PWA capabilities.
+### Details:
+Run 'npm install next-pwa' or 'yarn add next-pwa' in your project directory to add the necessary package for PWA support.[5]
+
+## 2. Configure next.config.js for next-pwa [pending]
+### Dependencies: 20.1
+### Description: Update the Next.js configuration to integrate next-pwa and specify PWA settings.
+### Details:
+Modify next.config.js to use the next-pwa plugin, setting options such as the destination for service worker and manifest files. Example: use 'const withPWA = require('next-pwa')({ dest: 'public', disable: process.env.NODE_ENV === 'development' });'.[5]
+
+## 3. Create and Add manifest.json [pending]
+### Dependencies: 20.2
+### Description: Create a web app manifest file to define the app's name, icons, theme color, and other metadata.
+### Details:
+Add a manifest.json file in the public directory with required fields such as name, short_name, icons, start_url, display, background_color, and theme_color.[1][5]
+
+## 4. Configure and Customize the Service Worker [pending]
+### Dependencies: 20.2
+### Description: Set up and customize the service worker for caching and offline support.
+### Details:
+Ensure the service worker is generated and configured by next-pwa. Customize caching strategies and offline behavior as needed in the next-pwa configuration.[1][5]
+
+## 5. Implement a Custom Offline Page [pending]
+### Dependencies: 20.4
+### Description: Create a fallback offline page to display when the user is offline.
+### Details:
+Add an offline.html page in the public directory and configure next-pwa to serve this page when the app is offline.[1][5]
+
+## 6. Add Install Prompt Functionality [pending]
+### Dependencies: 20.3
+### Description: Implement an install prompt to allow users to add the PWA to their home screen.
+### Details:
+Create an InstallButton component that listens for the 'beforeinstallprompt' event and triggers the install prompt when appropriate.[3]
+
+## 7. Prepare for Push Notification Integration [pending]
+### Dependencies: 20.4
+### Description: Set up the groundwork for adding push notifications in the future.
+### Details:
+Review Next.js and next-pwa documentation for push notification support, and ensure the service worker is ready for future push notification code.[1]
+

@@ -1,11 +1,55 @@
 # Task ID: 12
-# Title: Create base layout components: Header, Footer, responsive layouts
+# Title: Create base layout components and responsive design
 # Status: pending
-# Dependencies: 11
+# Dependencies: 11, 6
 # Priority: high
-# Description: Build foundational layout components that provide consistent structure across all pages with mobile-first responsive design
+# Description: Build Header, Footer, and responsive layout components with mobile-first approach
 # Details:
-Create Header component with logo, navigation menu, language switcher, and WhatsApp contact button. Build Footer with company info, links, and social media. Implement responsive navigation with mobile hamburger menu. Create Layout wrapper component for consistent page structure. Add skip navigation link for accessibility. Implement sticky header with scroll behavior.
+Create Header component with navigation menu, mobile hamburger menu, language switcher, and company logo. Build Footer with company information, quick links, and contact details. Implement responsive layout wrapper with proper breakpoints (mobile: 320px+, tablet: 768px+, desktop: 1024px+). Use Tailwind CSS mobile-first approach with responsive utilities.
 
 # Test Strategy:
-Test responsive behavior at mobile (375px), tablet (768px), and desktop (1440px) breakpoints. Verify navigation menu works on touch devices. Test keyboard navigation through all interactive elements. Check layout consistency across different pages. Test sticky header performance on scroll.
+Test responsive behavior across all device sizes, navigation functionality, mobile menu interactions, and accessibility compliance using screen readers.
+
+# Subtasks:
+## 1. Design and Implement Header Component [pending]
+### Dependencies: None
+### Description: Create a reusable header component that includes branding, navigation, and space for a language switcher.
+### Details:
+Use semantic HTML5 elements for accessibility. Ensure the header is visually distinct and can accommodate navigation and language switcher elements.
+
+## 2. Design and Implement Footer Component [pending]
+### Dependencies: None
+### Description: Develop a footer component that provides site-wide information, links, and accessibility features.
+### Details:
+Use semantic HTML5 <footer> element. Include relevant links, copyright, and ensure keyboard accessibility.
+
+## 3. Create Layout Wrapper Component [pending]
+### Dependencies: 12.1, 12.2
+### Description: Build a layout wrapper that consistently applies the header, footer, and main content area across all pages.
+### Details:
+Ensure the wrapper uses a fluid grid or flexbox for responsive structure. The main content area should be easily replaceable for different pages.
+
+## 4. Implement Responsive Breakpoints and Fluid Layout [pending]
+### Dependencies: 12.3
+### Description: Apply CSS media queries and fluid grid techniques to ensure the layout adapts to various screen sizes.
+### Details:
+Define breakpoints for common device widths (e.g., 320px, 768px, 1024px). Use relative units (%, em, rem) and test with Chrome DevTools and real devices.
+
+## 5. Add Navigation Menu [pending]
+### Dependencies: 12.1, 12.4
+### Description: Integrate a responsive navigation menu into the header, supporting both desktop and mobile interactions.
+### Details:
+Ensure navigation is accessible via keyboard and screen readers. Implement a hamburger menu or similar pattern for mobile screens.
+
+## 6. Integrate Language Switcher [pending]
+### Dependencies: 12.1, 12.4
+### Description: Add a language switcher to the header, allowing users to toggle between supported languages.
+### Details:
+Ensure the switcher is accessible and clearly labeled for screen readers. Update content dynamically based on language selection.
+
+## 7. Verify Accessibility and Responsive Behavior [pending]
+### Dependencies: 12.5, 12.6
+### Description: Test all components for accessibility compliance and responsive behavior across devices and browsers.
+### Details:
+Use tools like Chrome DevTools, Lighthouse, and screen readers. Check for keyboard navigation, ARIA roles, color contrast, and proper scaling at all breakpoints.
+

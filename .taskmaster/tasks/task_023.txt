@@ -1,11 +1,49 @@
 # Task ID: 23
 # Title: Implement performance monitoring with Lighthouse CI
 # Status: pending
-# Dependencies: 22, 2
+# Dependencies: 2, 22
 # Priority: medium
-# Description: Set up automated performance monitoring to ensure the application maintains high performance standards
+# Description: Setup automated performance monitoring and optimization with Lighthouse CI
 # Details:
-Install and configure Lighthouse CI for automated performance testing. Set up performance budgets for key metrics (LCP, FID, CLS). Configure Lighthouse CI to run on pull requests. Create performance dashboard for tracking trends. Set up alerts for performance regressions. Implement bundle size monitoring. Configure real user monitoring (RUM) with web-vitals. Add performance optimization documentation.
+Install @lhci/cli@0.12.0 and configure Lighthouse CI in GitHub Actions. Setup performance budgets for Core Web Vitals, accessibility, and SEO scores. Implement performance monitoring dashboard. Configure alerts for performance regressions. Add bundle analyzer for JavaScript optimization.
 
 # Test Strategy:
-Run Lighthouse CI and verify reports generate. Test that performance budgets trigger failures when exceeded. Verify PR comments show performance impact. Test that RUM data is collected correctly. Check bundle size tracking works. Validate performance alerts trigger appropriately.
+Verify Lighthouse CI runs in pipeline, performance budgets are enforced, and reports generate correctly with actionable insights.
+
+# Subtasks:
+## 1. Install Lighthouse CI CLI and Server [pending]
+### Dependencies: None
+### Description: Install the Lighthouse CI CLI globally and the server package locally to enable running Lighthouse audits and storing results.
+### Details:
+Use npm or yarn to install @lhci/cli globally and @lhci/server locally. Verify installations by running the respective commands.
+
+## 2. Configure Lighthouse CI Project [pending]
+### Dependencies: 23.1
+### Description: Set up the Lighthouse CI configuration file (lighthouserc.js) at the root of the repository to define URLs, server commands, and upload targets.
+### Details:
+Create and edit lighthouserc.js to specify the URLs to test, how to start the server, and where to upload results. Use the wizard or manual configuration as needed.
+
+## 3. Set Up GitHub Actions Workflow [pending]
+### Dependencies: 23.2
+### Description: Create a GitHub Actions workflow file to automate running Lighthouse CI on pushes and pull requests.
+### Details:
+Add a .github/workflows/ci.yml file that checks out code, sets up Node.js, installs dependencies, and runs lhci autorun as part of the CI process.
+
+## 4. Configure Performance Budgets [pending]
+### Dependencies: 23.2
+### Description: Define performance budgets in the Lighthouse CI configuration to enforce limits on metrics such as script size, image size, and performance scores.
+### Details:
+Update the lighthouserc.js file to include assert settings with budget thresholds for key metrics, using the recommended or custom presets.
+
+## 5. Implement Lighthouse CI Dashboard [pending]
+### Dependencies: 23.1, 23.2
+### Description: Set up the Lighthouse CI server dashboard to visualize and track Lighthouse reports over time.
+### Details:
+Deploy and configure the LHCI server, connect it to your project, and ensure reports are uploaded and accessible via the dashboard interface.
+
+## 6. Configure Alerts and Add Bundle Analyzer [pending]
+### Dependencies: 23.3, 23.4, 23.5
+### Description: Set up alerting for performance regressions and integrate a bundle analyzer to monitor JavaScript bundle sizes.
+### Details:
+Configure GitHub Actions or external services to notify on budget failures, and add a bundle analyzer step in the workflow to generate and report bundle size metrics.
+

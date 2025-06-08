@@ -2,76 +2,80 @@
   "tasks": [
     {
       "id": 1,
-      "title": "Initialize Next.js 15 project with TypeScript, App Router, and essential configurations",
-      "description": "Create a new Next.js 15.1.0 project with TypeScript in strict mode, App Router, and configure essential project settings for a production-ready B2B e-commerce platform",
-      "details": "Run `npx create-next-app@latest sms-perkasa --typescript --app --tailwind --eslint` with the following selections: TypeScript: Yes, ESLint: Yes, Tailwind CSS: Yes, `src/` directory: Yes, App Router: Yes, import alias: @/*. Update tsconfig.json to enable strict mode: `\"strict\": true`. Configure next.config.js with i18n support for Bahasa Indonesia and English. Set up environment variables structure with .env.local.example file.",
-      "testStrategy": "Verify project builds successfully with `npm run build`. Check TypeScript strict mode compilation without errors. Ensure App Router pages render correctly. Test environment variable loading. Validate Next.js 15.1.0 version in package.json.",
+      "title": "Initialize Next.js 15 project with TypeScript and App Router",
+      "description": "Create new Next.js 15.1.0 project with TypeScript in strict mode, App Router, and essential configurations",
+      "details": "Use `npx create-next-app@15.1.0 --typescript --tailwind --eslint --app --src-dir --import-alias '@/*'`. Configure tsconfig.json with strict mode, enable experimental features for App Router. Setup next.config.js with i18n support preparation and security headers. Install @types/node, @types/react, @types/react-dom. Configure package.json scripts for dev, build, start, lint, and test.",
+      "testStrategy": "Verify project builds successfully, TypeScript compilation passes, and development server starts without errors. Test App Router functionality with basic page routing.",
       "priority": "high",
       "dependencies": [],
       "status": "pending",
       "subtasks": [
         {
           "id": 1,
-          "title": "Initialize Next.js 15 project with create-next-app",
-          "description": "Set up a new Next.js 15.1.0 project using create-next-app with TypeScript, App Router, Tailwind CSS, and ESLint configurations",
+          "title": "Create a New Next.js 15 Project with TypeScript and App Router",
+          "description": "Initialize a new Next.js 15 project using the create-next-app CLI with TypeScript and the App Router enabled.",
           "dependencies": [],
-          "details": "Run `npx create-next-app@latest sms-perkasa --typescript --app --tailwind --eslint` and select Yes for TypeScript, ESLint, Tailwind CSS, src/ directory, and App Router options. Set import alias to @/*",
-          "status": "pending",
-          "testStrategy": "Verify project structure contains app directory, tsconfig.json, tailwind.config.js, and .eslintrc.json files"
+          "details": "Run the command: npx create-next-app@latest my-app -ts. Ensure the /app directory is present for App Router support.",
+          "status": "pending"
         },
         {
           "id": 2,
-          "title": "Configure TypeScript with strict mode",
-          "description": "Update the TypeScript configuration to enable strict mode for better type safety in the B2B e-commerce platform",
+          "title": "Enable TypeScript Strict Mode",
+          "description": "Configure TypeScript to use strict mode for better type safety.",
           "dependencies": [
             1
           ],
-          "details": "Modify tsconfig.json to set `\"strict\": true` in the compilerOptions section to enforce stricter type checking throughout the application",
-          "status": "pending",
-          "testStrategy": "Run `tsc --noEmit` to verify TypeScript compilation with strict mode enabled"
+          "details": "Open tsconfig.json and set 'strict': true along with other recommended strict flags (e.g., noImplicitAny, strictNullChecks).",
+          "status": "pending"
         },
         {
           "id": 3,
-          "title": "Set up Next.js configuration file",
-          "description": "Create and configure next.config.ts with TypeScript support and i18n settings for multilingual support",
+          "title": "Configure Essential Project Files",
+          "description": "Set up and review essential configuration files including tsconfig.json and next.config.js.",
           "dependencies": [
-            1,
             2
           ],
-          "details": "Create next.config.ts file with NextConfig type for type-safe options. Configure i18n support for Bahasa Indonesia and English languages with appropriate locale settings",
-          "status": "pending",
-          "testStrategy": "Verify next.config.ts compiles without errors and i18n configuration is properly defined"
+          "details": "Verify tsconfig.json for correct paths and strict settings. Edit next.config.js to include any required settings such as i18n, security headers, or custom configurations.",
+          "status": "pending"
         },
         {
           "id": 4,
-          "title": "Implement basic App Router structure",
-          "description": "Set up the foundational routing structure using Next.js 15 App Router for the e-commerce platform",
+          "title": "Install Essential Packages and Type Definitions",
+          "description": "Install any additional packages and type definitions required for development.",
           "dependencies": [
-            1
+            3
           ],
-          "details": "Create basic page components in the app directory including home page (app/page.tsx) and implement folder structure for dynamic routes like products with [id] pattern",
-          "status": "pending",
-          "testStrategy": "Test navigation between routes and verify dynamic routes work correctly"
+          "details": "Run npm install for any needed dependencies (e.g., @types/node, @types/react, eslint, etc.). Ensure all type packages are up to date.",
+          "status": "pending"
         },
         {
           "id": 5,
-          "title": "Configure environment variables structure",
-          "description": "Set up environment variables structure with template files for local development and production environments",
+          "title": "Set Up and Verify NPM Scripts",
+          "description": "Ensure package.json scripts are correctly set up for development, build, and linting.",
           "dependencies": [
-            1
+            4
           ],
-          "details": "Create .env.local.example file with placeholder values for required environment variables. Document the environment variables needed for development and production. Add .env.local to .gitignore file",
-          "status": "pending",
-          "testStrategy": "Verify environment variables are accessible in the application using process.env"
+          "details": "Check that scripts like 'dev', 'build', 'start', and 'lint' are present and correctly configured in package.json.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Run and Verify the Project Setup",
+          "description": "Start the development server and verify that the project runs correctly with TypeScript and App Router.",
+          "dependencies": [
+            5
+          ],
+          "details": "Run npm run dev and visit the local server. Confirm that the home page renders and TypeScript/App Router features are working.",
+          "status": "pending"
         }
       ]
     },
     {
       "id": 2,
-      "title": "Configure Git repository with branch protection and GitHub Actions CI/CD pipeline",
-      "description": "Set up Git repository with proper branch protection rules and implement GitHub Actions for continuous integration and deployment workflows",
-      "details": "Initialize Git repository with .gitignore for Next.js. Create main and develop branches. Set up branch protection rules on main: require PR reviews, dismiss stale reviews, require status checks. Create .github/workflows/ci.yml with jobs for linting, type checking, unit tests, and build verification. Add .github/workflows/deploy.yml for DigitalOcean deployment (to be configured later). Include semantic versioning and conventional commits setup.",
-      "testStrategy": "Push code to trigger CI workflow and verify all checks pass. Test branch protection by attempting direct push to main (should fail). Verify PR process works with automated checks. Test workflow triggers on push and PR events.",
+      "title": "Configure Git repository with branch protection and CI/CD",
+      "description": "Setup Git repository with proper branching strategy, protection rules, and GitHub Actions workflow",
+      "details": "Initialize git repository, create .gitignore for Next.js. Setup GitHub repository with branch protection rules for main branch requiring PR reviews. Create GitHub Actions workflow (.github/workflows/ci.yml) with Node.js 18+ matrix, install dependencies, run linting, type checking, tests, and build verification. Configure secrets for deployment keys.",
+      "testStrategy": "Verify GitHub Actions workflow triggers on PR creation, all checks pass, and branch protection prevents direct pushes to main.",
       "priority": "high",
       "dependencies": [
         1
@@ -80,283 +84,1408 @@
       "subtasks": [
         {
           "id": 1,
-          "title": "Initialize Git Repository and Branch Structure",
-          "description": "Set up a new Git repository with a .gitignore tailored for Next.js, and create both main and develop branches.",
+          "title": "Initialize Local Git Repository",
+          "description": "Set up a new local Git repository in the project directory using the appropriate git commands.",
           "dependencies": [],
-          "details": "Initialize the repository, add a .gitignore file suitable for Next.js projects, and create the main and develop branches to establish the branching model.",
-          "status": "pending",
-          "testStrategy": "Verify the repository contains the correct .gitignore, and both main and develop branches exist and are accessible."
+          "details": "Run 'git init' in the project root to initialize version control.",
+          "status": "pending"
         },
         {
           "id": 2,
-          "title": "Configure Branch Protection Rules",
-          "description": "Set up branch protection rules on the main branch to enforce code quality and review standards.",
+          "title": "Create .gitignore File",
+          "description": "Create a .gitignore file to specify files and directories that should be excluded from version control.",
           "dependencies": [
             1
           ],
-          "details": "Apply rules such as requiring pull request reviews, dismissing stale reviews, and mandating status checks before merging to the main branch.",
-          "status": "pending",
-          "testStrategy": "Attempt to push directly to main and merge PRs without reviews or passing checks to confirm protections are enforced."
+          "details": "Add common patterns for your technology stack (e.g., node_modules, .env) to the .gitignore file.",
+          "status": "pending"
         },
         {
           "id": 3,
-          "title": "Implement GitHub Actions CI Workflow",
-          "description": "Create a GitHub Actions workflow for continuous integration, including linting, type checking, unit tests, and build verification.",
+          "title": "Set Up Remote Repository",
+          "description": "Create a remote repository on GitHub and link it to the local repository.",
           "dependencies": [
-            1
+            1,
+            2
           ],
-          "details": "Add a .github/workflows/ci.yml file that defines jobs for linting, type checking, running unit tests, and verifying builds on each push and pull request.",
-          "status": "pending",
-          "testStrategy": "Push changes and open pull requests to ensure all CI jobs run and report status correctly."
+          "details": "Create the repository on GitHub, then use 'git remote add origin <repo_url>' to connect.",
+          "status": "pending"
         },
         {
           "id": 4,
-          "title": "Set Up GitHub Actions Deployment Workflow",
-          "description": "Add a GitHub Actions workflow for deployment to DigitalOcean, to be configured with deployment steps later.",
+          "title": "Configure Branch Protection Rules",
+          "description": "Set up branch protection rules on the main branch to enforce code review and status checks.",
           "dependencies": [
             3
           ],
-          "details": "Create a .github/workflows/deploy.yml file as a placeholder for deployment logic, ensuring it can be extended for DigitalOcean deployment.",
-          "status": "pending",
-          "testStrategy": "Check that the deploy workflow is triggered appropriately and can be updated with deployment steps."
+          "details": "Navigate to GitHub repository settings, access the Branches section, and add protection rules such as requiring pull request reviews and passing status checks[3][5].",
+          "status": "pending"
         },
         {
           "id": 5,
-          "title": "Integrate Semantic Versioning and Conventional Commits",
-          "description": "Configure tools and workflows to enforce Conventional Commits and automate semantic versioning.",
+          "title": "Create GitHub Actions Workflow",
+          "description": "Set up a GitHub Actions workflow file to automate CI/CD tasks such as testing and building the project.",
           "dependencies": [
-            1
+            3
           ],
-          "details": "Set up commitlint or similar tools to enforce Conventional Commits, and integrate semantic-release or equivalent to automate versioning and changelog generation based on commit history.",
-          "status": "pending",
-          "testStrategy": "Commit changes using various Conventional Commit types and verify that version bumps and changelogs are generated as expected."
+          "details": "Add a YAML workflow file (e.g., .github/workflows/ci.yml) that defines the steps for continuous integration and deployment.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Add Deployment Secrets",
+          "description": "Configure deployment secrets in the GitHub repository for secure access to external services during CI/CD.",
+          "dependencies": [
+            5
+          ],
+          "details": "Add secrets (e.g., API keys, deployment tokens) in the repository's Settings > Secrets and variables > Actions section.",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "Verify CI/CD Integration",
+          "description": "Test the GitHub Actions workflow to ensure that CI/CD processes run successfully and deployment secrets are accessed correctly.",
+          "dependencies": [
+            5,
+            6
+          ],
+          "details": "Push a commit or open a pull request to trigger the workflow and confirm that all steps complete without errors.",
+          "status": "pending"
         }
       ]
     },
     {
       "id": 3,
-      "title": "Setup code quality tools: ESLint, Prettier, Husky, and lint-staged",
-      "description": "Configure comprehensive code quality tooling to maintain consistent code standards and catch issues before commits",
-      "details": "Install and configure ESLint with Next.js recommended rules and custom rules for TypeScript strict mode. Set up Prettier with .prettierrc for consistent formatting. Install Husky v8+ and lint-staged for pre-commit hooks. Configure .eslintrc.json with rules for React hooks, accessibility, and TypeScript. Create .prettierignore and .eslintignore files. Set up commit-msg hook for conventional commits validation.",
-      "testStrategy": "Run `npm run lint` and fix any initial linting errors. Test Prettier formatting with `npm run format`. Attempt to commit poorly formatted code to verify pre-commit hooks work. Test commit message validation with non-conventional commit messages.",
+      "title": "Setup code quality tools and pre-commit hooks",
+      "description": "Configure ESLint, Prettier, Husky, and lint-staged for code quality enforcement",
+      "details": "Install eslint-config-next, @typescript-eslint/parser, @typescript-eslint/eslint-plugin, prettier, husky@8.0.3, lint-staged. Configure .eslintrc.json with Next.js, TypeScript, and accessibility rules. Setup .prettierrc with consistent formatting rules. Initialize husky with pre-commit hook running lint-staged. Configure lint-staged to run ESLint and Prettier on staged files.",
+      "testStrategy": "Test pre-commit hooks prevent commits with linting errors, Prettier formats code consistently, and ESLint catches TypeScript and accessibility issues.",
       "priority": "high",
       "dependencies": [
         1
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Install ESLint and Prettier",
+          "description": "Install ESLint and Prettier as development dependencies in your project",
+          "dependencies": [],
+          "details": "Run 'npm install --save-dev eslint prettier' or 'yarn add --dev eslint prettier' to install both packages. Make sure to use '--save-exact' flag for Prettier to pin its version.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Configure ESLint",
+          "description": "Create and configure ESLint configuration file",
+          "dependencies": [
+            1
+          ],
+          "details": "Run 'npm init @eslint/config' to generate an .eslintrc.js file with interactive prompts, or manually create .eslintrc.js/.json/.yml in your project root with your preferred rules and settings.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Configure Prettier",
+          "description": "Create Prettier configuration and integrate with ESLint",
+          "dependencies": [
+            1,
+            2
+          ],
+          "details": "Create a .prettierrc file in project root with your formatting preferences. Install 'eslint-config-prettier' and 'eslint-plugin-prettier' packages, then update your ESLint config to extend 'prettier' and add 'prettier/prettier' rule.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Install and configure Husky",
+          "description": "Set up Husky for Git hooks management",
+          "dependencies": [
+            1
+          ],
+          "details": "Install Husky with 'npm install --save-dev husky' and initialize it with 'npx husky install'. Add a prepare script to package.json: 'prepare: \"husky install\"' to ensure hooks are installed when others clone the repo.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Install and configure lint-staged",
+          "description": "Set up lint-staged to run linters on staged files only",
+          "dependencies": [
+            3,
+            4
+          ],
+          "details": "Install lint-staged with 'npm install --save-dev lint-staged'. Create a .lintstagedrc file or add configuration to package.json to specify which commands to run on which file types (e.g., run Prettier then ESLint on JS files).",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Create pre-commit hook and verify enforcement",
+          "description": "Create a pre-commit hook that uses lint-staged and verify it works",
+          "dependencies": [
+            5
+          ],
+          "details": "Create a pre-commit hook with 'npx husky add .husky/pre-commit \"npx lint-staged\"'. Make a test change, stage it with git add, and attempt to commit to verify that the hook runs and enforces your code quality rules.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 4,
-      "title": "Setup PostgreSQL database with Docker Compose for local development",
-      "description": "Configure PostgreSQL database using Docker Compose for consistent local development environment across the team",
-      "details": "Create docker-compose.yml with PostgreSQL 15+ service, pgAdmin for database management, and volume persistence. Configure database with initial schema for products, categories, and company information. Set up .env variables for database connection. Install Prisma ORM and configure schema.prisma with initial models. Create database seed script for development data. Add database health check and automatic migration on startup.",
-      "testStrategy": "Run `docker-compose up` and verify PostgreSQL starts successfully. Test database connection from Next.js app. Run Prisma migrations and verify schema creation. Test seed data insertion. Verify data persistence after container restart.",
+      "title": "Setup PostgreSQL database with Docker Compose",
+      "description": "Configure PostgreSQL database using Docker Compose for local development environment",
+      "details": "Create docker-compose.yml with PostgreSQL 15 service, persistent volume, and environment variables. Setup .env.local with DATABASE_URL connection string. Install pg@8.11.3, @types/pg, and prisma@5.7.1 as ORM. Initialize Prisma with schema.prisma, configure PostgreSQL provider. Create npm scripts for database operations: db:up, db:down, db:reset, db:migrate.",
+      "testStrategy": "Verify Docker container starts successfully, database connection established, Prisma can connect and run migrations, and environment variables load correctly.",
       "priority": "high",
       "dependencies": [
         1
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Create docker-compose.yml file",
+          "description": "Create a docker-compose.yml file that defines the PostgreSQL database service with appropriate configuration",
+          "dependencies": [],
+          "details": "Define a PostgreSQL service with proper image version, port mapping (5432:5432), volume for data persistence, and restart policy. Include container name and network settings for easy reference.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Configure environment variables",
+          "description": "Set up environment variables for database connection and application configuration",
+          "dependencies": [
+            1
+          ],
+          "details": "Create a .env file with DATABASE_URL, POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB variables. Ensure the docker-compose.yml references these variables instead of hardcoding values for better security and flexibility.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Install project dependencies",
+          "description": "Install necessary npm packages for database connectivity",
+          "dependencies": [],
+          "details": "Run npm install to add required packages: prisma, @prisma/client, pg, and any other database-related dependencies needed for the project.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Initialize Prisma ORM",
+          "description": "Set up Prisma schema and configuration for database access",
+          "dependencies": [
+            2,
+            3
+          ],
+          "details": "Run npx prisma init to create the initial Prisma setup. Configure the schema.prisma file with the correct database connection and define your data models according to project requirements.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Create database scripts",
+          "description": "Develop scripts for database operations like migrations and seeding",
+          "dependencies": [
+            4
+          ],
+          "details": "Add npm scripts in package.json for common database operations: generate Prisma client, run migrations, seed data, and reset the database when needed. Include a script to validate database connectivity.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Start Docker containers",
+          "description": "Launch the database container using Docker Compose",
+          "dependencies": [
+            1,
+            2
+          ],
+          "details": "Run docker-compose up command to start the database container. Use appropriate flags like -d for detached mode. Verify the container is running with docker ps and check logs with docker-compose logs.",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "Verify database connectivity",
+          "description": "Test the connection to the PostgreSQL database",
+          "dependencies": [
+            5,
+            6
+          ],
+          "details": "Create and run a test script that connects to the database using Prisma client. Verify that the application can successfully connect to the database, perform basic operations, and handle connection errors appropriately.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 5,
       "title": "Implement security headers and Content Security Policy",
-      "description": "Configure comprehensive security headers and CSP to protect the application from common web vulnerabilities",
-      "details": "Create middleware.ts to set security headers: X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy. Implement strict Content Security Policy with nonces for inline scripts. Configure HSTS header for HTTPS enforcement. Add security headers for API routes. Set up rate limiting middleware for API endpoints. Configure CORS policy for expected domains only.",
-      "testStrategy": "Use security header testing tools to verify all headers are present. Test CSP by attempting to inject inline scripts (should be blocked). Verify nonce generation for allowed inline scripts. Test rate limiting by sending rapid requests. Check CORS behavior with different origins.",
+      "description": "Configure comprehensive security headers and CSP for production security",
+      "details": "Configure next.config.js with security headers: X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy. Implement strict Content Security Policy with nonce support for inline scripts. Install @next/csp for CSP management. Setup security middleware in middleware.ts for additional protection. Configure HTTPS redirect and HSTS headers.",
+      "testStrategy": "Use security scanning tools like Mozilla Observatory and SecurityHeaders.com to verify all security headers are properly configured and CSP blocks unauthorized resources.",
       "priority": "high",
       "dependencies": [
         1
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Configure Basic Security Headers in next.config.js",
+          "description": "Set up the basic security headers structure in the Next.js configuration file",
+          "dependencies": [],
+          "details": "Modify next.config.js to include an async headers() function that returns an array of objects with source and headers properties. Configure essential security headers like X-Frame-Options, X-Content-Type-Options, and Referrer-Policy for all routes using '/(.*)'.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Implement Content Security Policy (CSP)",
+          "description": "Create and configure a comprehensive Content Security Policy",
+          "dependencies": [
+            1
+          ],
+          "details": "Define a detailed CSP header value that specifies trusted sources for content, scripts, stylesheets, images, fonts, and other resources. Include directives like default-src, script-src, style-src, img-src, font-src, and connect-src with appropriate values to prevent XSS and other injection attacks.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Install and Configure CSP Management Packages",
+          "description": "Add helper packages to manage CSP configuration more effectively",
+          "dependencies": [
+            2
+          ],
+          "details": "Research and install appropriate npm packages for CSP management in Next.js applications. Configure the packages to generate nonces for inline scripts, handle CSP reporting, and manage policy updates across different environments (development, staging, production).",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Set Up Middleware for Dynamic Headers",
+          "description": "Create middleware to handle dynamic security headers",
+          "dependencies": [
+            2
+          ],
+          "details": "Create a middleware.js file to dynamically set security headers that can't be configured statically in next.config.js. Implement logic to conditionally apply headers based on routes, request properties, or environment variables. Configure middleware matchers to control which routes the middleware applies to.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Configure HTTPS and HSTS Settings",
+          "description": "Ensure secure connections with HTTPS and HSTS configuration",
+          "dependencies": [
+            1
+          ],
+          "details": "Add Strict-Transport-Security header to enforce HTTPS connections. Configure appropriate max-age, includeSubDomains, and preload options. Ensure proper HTTPS setup in development and production environments. Update next.config.js to handle redirects from HTTP to HTTPS if needed.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Verify Security Configuration with Testing Tools",
+          "description": "Test and validate the security headers implementation",
+          "dependencies": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "details": "Use security testing tools like Mozilla Observatory, Security Headers, or CSP Evaluator to verify the effectiveness of implemented security headers. Run automated security scans to identify potential vulnerabilities. Fix any issues found during testing and retest until all security requirements are met.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 6,
       "title": "Implement Domain-Driven Design folder structure",
-      "description": "Set up a scalable DDD architecture with clear separation of concerns for the B2B e-commerce platform",
-      "details": "Create folder structure: src/domain (entities, value objects, repositories), src/application (use cases, DTOs), src/infrastructure (database, external services), src/presentation (UI components, pages). Implement base classes for Entity, ValueObject, and Repository patterns. Create domain events system. Set up dependency injection container. Configure module aliases in tsconfig.json for clean imports.",
-      "testStrategy": "Create example Product entity with value objects to verify structure. Test repository pattern with in-memory implementation. Verify dependency injection works correctly. Check that circular dependencies are prevented. Validate module imports work as expected.",
+      "description": "Create DDD-compliant folder structure with clear domain boundaries and separation of concerns",
+      "details": "Create folder structure: src/domains/{product,company,shared}/entities, src/domains/{product,company,shared}/repositories, src/domains/{product,company,shared}/services, src/infrastructure/{database,external}, src/application/{use-cases,dto}, src/presentation/{components,pages}. Setup barrel exports (index.ts) for each domain. Create domain interfaces and abstract classes.",
+      "testStrategy": "Verify folder structure follows DDD principles, imports respect domain boundaries, and circular dependencies are avoided using dependency analysis tools.",
       "priority": "high",
       "dependencies": [
         1
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Create domain folders based on bounded contexts",
+          "description": "Identify and create separate folders for each bounded context in the domain model",
+          "dependencies": [],
+          "details": "Create a folder structure that reflects the domain model rather than technical concerns. Each bounded context should have its own folder (e.g., UserManagement, ContentManagement, etc.). This approach follows the 'Screaming Architecture' principle where the structure communicates the purpose of the application.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Set up domain entities and value objects",
+          "description": "Define core domain entities and value objects within each bounded context",
+          "dependencies": [
+            1
+          ],
+          "details": "Within each domain folder, create the necessary domain entities and value objects that represent the core business concepts. These should encapsulate business rules and maintain invariants. Focus on modeling the domain accurately rather than technical concerns.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Implement domain repositories and services",
+          "description": "Create repository interfaces and domain services for each bounded context",
+          "dependencies": [
+            2
+          ],
+          "details": "Add repository interfaces within each domain folder to define how entities are persisted and retrieved. Create domain services to handle complex business operations that don't naturally fit within entities. Ensure these components focus purely on domain logic without infrastructure concerns.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Configure infrastructure layer",
+          "description": "Implement concrete repository classes and external service integrations",
+          "dependencies": [
+            3
+          ],
+          "details": "Create an infrastructure layer that implements the repository interfaces defined in the domain layer. This layer should handle database connections, external API calls, and other technical concerns. Keep this separate from domain logic to maintain clean separation of concerns.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Set up application and presentation layers",
+          "description": "Create application services, DTOs, and controllers/UI components",
+          "dependencies": [
+            3,
+            4
+          ],
+          "details": "Develop the application layer to coordinate between domain and infrastructure layers. Implement use cases as application services, create DTOs for data transfer, and set up controllers or UI components in the presentation layer that interact with the application services.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Add barrel exports and verify bounded context boundaries",
+          "description": "Create index files for exports and ensure proper separation between contexts",
+          "dependencies": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "details": "Add barrel exports (index files) in each folder to simplify imports. Verify that bounded contexts are properly separated with clear boundaries, and that cross-context communication happens through well-defined interfaces. Ensure that the folder structure accurately reflects the domain model and facilitates maintainability.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 7,
-      "title": "Configure testing infrastructure: Jest, React Testing Library, Playwright",
-      "description": "Set up comprehensive testing framework supporting unit, integration, and end-to-end tests following TDD practices",
-      "details": "Configure Jest with TypeScript support and Next.js compatibility. Set up React Testing Library with custom render utilities. Install and configure Playwright for E2E tests. Create test utilities for mocking Apollo Client, next/router, and i18n. Set up coverage reporting with Istanbul. Configure separate test commands for unit, integration, and E2E tests. Add testing best practices documentation.",
-      "testStrategy": "Write and run a sample unit test for a utility function. Create component test with React Testing Library. Write E2E test for homepage. Verify coverage reports generate correctly. Test that all test types can run in CI pipeline.",
+      "title": "Configure comprehensive testing infrastructure",
+      "description": "Setup Jest, React Testing Library, and Playwright for unit, integration, and E2E testing",
+      "details": "Install jest@29.7.0, @testing-library/react@14.1.2, @testing-library/jest-dom@6.1.5, @playwright/test@1.40.1. Configure jest.config.js with Next.js preset, test environment setup, and coverage thresholds (80%+). Setup jest.setup.js with testing-library matchers. Configure Playwright with multiple browsers, mobile viewports, and test parallelization. Create test utilities and custom render functions.",
+      "testStrategy": "Verify all testing frameworks work together, coverage reports generate correctly, and sample tests pass in all configured environments.",
       "priority": "high",
       "dependencies": [
         1,
-        3
+        6
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Install Jest, React Testing Library, and Playwright",
+          "description": "Add Jest, React Testing Library, and Playwright to the project dependencies using the appropriate package manager commands.",
+          "dependencies": [],
+          "details": "Run installation commands such as 'npm install --save-dev jest @testing-library/react @playwright/test'. For Playwright, consider running 'npx playwright install' or 'npm init playwright' for initial setup.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Configure Jest",
+          "description": "Set up Jest configuration for the project, including specifying test environment, setup files, and coverage options.",
+          "dependencies": [
+            1
+          ],
+          "details": "Create or update 'jest.config.js' or 'jest.config.ts' with necessary settings. Ensure compatibility with React Testing Library and enable code coverage reporting.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Configure React Testing Library",
+          "description": "Set up any global configuration or utilities for React Testing Library to reduce boilerplate in tests.",
+          "dependencies": [
+            2
+          ],
+          "details": "Optionally add a 'setupTests.js' file to initialize custom matchers or global test utilities as recommended by the React Testing Library documentation.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Configure Playwright",
+          "description": "Initialize and configure Playwright for end-to-end and integration testing.",
+          "dependencies": [
+            1
+          ],
+          "details": "Run 'npm init playwright' to scaffold Playwright configuration. Choose TypeScript or JavaScript, set the tests directory (e.g., 'e2e'), and adjust 'playwright.config.ts' as needed.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Set Up Code Coverage Reporting",
+          "description": "Configure code coverage for Jest and ensure reports are generated after test runs.",
+          "dependencies": [
+            2
+          ],
+          "details": "Enable coverage in Jest config (e.g., 'collectCoverage: true') and specify output directories. Optionally, explore Playwright's coverage capabilities for E2E tests if needed.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Create Shared Test Utilities",
+          "description": "Develop reusable test utility functions and helpers for use across Jest, React Testing Library, and Playwright tests.",
+          "dependencies": [
+            3,
+            4
+          ],
+          "details": "Implement utilities such as custom render functions, mock server handlers, or common selectors to streamline test writing.",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "Integrate Testing with Continuous Integration (CI)",
+          "description": "Set up CI workflows to run Jest, React Testing Library, and Playwright tests automatically on push or pull request.",
+          "dependencies": [
+            2,
+            4,
+            5
+          ],
+          "details": "Configure CI (e.g., GitHub Actions) to install dependencies, run all test suites, and collect coverage reports. Ensure Playwright can start the development server if needed.",
+          "status": "pending"
+        },
+        {
+          "id": 8,
+          "title": "Verify Setup with Sample Tests",
+          "description": "Write and execute sample tests for each framework to confirm correct installation and configuration.",
+          "dependencies": [
+            6,
+            7
+          ],
+          "details": "Create basic unit, integration, and E2E tests. Run them locally and in CI to ensure all tools are working as expected and coverage is reported.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 8,
-      "title": "Setup Storybook for component documentation and development",
-      "description": "Configure Storybook 7+ for isolated component development and visual documentation of the UI component library",
-      "details": "Install Storybook 7+ with Next.js and TypeScript support. Configure Storybook to work with Tailwind CSS and shadcn/ui components. Set up addon-essentials for controls, actions, and docs. Create stories for base components. Configure MDX for documentation pages. Set up component categorization and naming conventions. Add accessibility addon for a11y testing.",
-      "testStrategy": "Run Storybook locally and verify it loads without errors. Create stories for at least 3 components. Test that Tailwind styles apply correctly in Storybook. Verify controls work for component props. Check accessibility panel shows no violations.",
+      "title": "Setup Storybook for component documentation",
+      "description": "Configure Storybook 7.6 for component development, documentation, and design system",
+      "details": "Install @storybook/nextjs@7.6.3, @storybook/addon-essentials, @storybook/addon-a11y, @storybook/addon-docs. Configure .storybook/main.ts with Next.js framework, TypeScript support, and addon configuration. Setup .storybook/preview.ts with global decorators, Tailwind CSS imports, and i18n context. Create component story templates and documentation standards.",
+      "testStrategy": "Verify Storybook builds and serves correctly, components render in isolation, accessibility addon detects issues, and documentation generates properly.",
       "priority": "medium",
       "dependencies": [
-        1
+        1,
+        6
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Install Storybook in the Project",
+          "description": "Use the Storybook CLI to install Storybook and its dependencies in the project's root directory.",
+          "dependencies": [],
+          "details": "Run the appropriate Storybook CLI command (e.g., npx storybook@latest init) to set up Storybook, including scripts and default configuration files.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Configure Main and Preview Files",
+          "description": "Edit the main.js and preview.js (or main.ts/preview.ts) configuration files to customize Storybook for the project's needs.",
+          "dependencies": [
+            1
+          ],
+          "details": "Adjust settings such as stories paths, static directories, and global parameters in the main and preview configuration files.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Add and Configure Storybook Addons",
+          "description": "Install and set up desired Storybook addons to enhance functionality (e.g., Docs, Controls, Actions).",
+          "dependencies": [
+            2
+          ],
+          "details": "Update the main configuration to include and configure addons as needed for the project.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Set Up Tailwind CSS Integration",
+          "description": "Integrate Tailwind CSS with Storybook to ensure consistent styling in component stories.",
+          "dependencies": [
+            2
+          ],
+          "details": "Configure PostCSS and Tailwind in Storybook, ensuring styles are loaded and available in the preview environment.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Configure Internationalization (i18n)",
+          "description": "Set up i18n support in Storybook to allow for component localization and language switching.",
+          "dependencies": [
+            2
+          ],
+          "details": "Integrate i18n libraries and configure Storybook to support multiple languages in stories and UI.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Create Story Templates and Verify Documentation",
+          "description": "Develop reusable story templates for components and verify that documentation and component isolation work as expected.",
+          "dependencies": [
+            3,
+            4,
+            5
+          ],
+          "details": "Write story files using templates, check that addons (Docs, Controls) function, and confirm that components render correctly with Tailwind and i18n.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 9,
-      "title": "Configure Playwright visual regression testing with baseline management",
-      "description": "Implement visual regression testing to catch unintended UI changes and maintain consistent design across updates",
-      "details": "Configure Playwright for screenshot testing with consistent viewport sizes. Set up visual regression tests for key pages and components. Implement baseline image storage and comparison strategy. Configure CI to run visual tests and upload diff reports. Create npm scripts for updating baselines. Set up device-specific baselines for mobile/tablet/desktop views.",
-      "testStrategy": "Create visual tests for homepage and product pages. Intentionally change UI and verify tests catch the difference. Test baseline update process. Verify CI properly reports visual differences. Test cross-browser visual consistency.",
+      "title": "Configure Playwright visual regression testing",
+      "description": "Setup Playwright visual regression testing with baseline image management and CI integration",
+      "details": "Configure playwright.config.ts with visual comparison settings, screenshot options, and threshold configuration. Create visual test utilities for consistent screenshot capture. Setup baseline image storage and update workflows. Configure CI to handle visual regression failures and baseline updates. Install @playwright/test with visual comparison capabilities.",
+      "testStrategy": "Verify visual regression tests capture consistent screenshots, detect UI changes accurately, and baseline management works in CI/CD pipeline.",
       "priority": "medium",
       "dependencies": [
         7,
         8
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Configure Playwright for Visual Testing",
+          "description": "Set up the Playwright configuration file to enable visual testing capabilities",
+          "dependencies": [],
+          "details": "Update the Playwright configuration file to include visual comparison settings. Configure timeout values, retry settings, and snapshot directories. Set up the proper environment for consistent screenshot comparisons across different test runs.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Implement Screenshot Capture Options",
+          "description": "Create customized screenshot options for different test scenarios",
+          "dependencies": [
+            1
+          ],
+          "details": "Define screenshot capture parameters including full page vs. element-specific screenshots, masking dynamic content, handling animations, and setting appropriate viewport sizes. Create helper functions to standardize screenshot capture across tests.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Establish Baseline Image Management",
+          "description": "Create a system for managing and updating baseline images",
+          "dependencies": [
+            2
+          ],
+          "details": "Implement a workflow for generating, storing, and versioning baseline images. Create procedures for reviewing and approving visual changes. Set up a directory structure that organizes snapshots by component, page, or feature.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Integrate Visual Testing with CI Pipeline",
+          "description": "Configure CI system to run visual tests and report results",
+          "dependencies": [
+            3
+          ],
+          "details": "Set up CI configuration to execute visual tests in a consistent environment. Configure artifact storage for test results and failed comparisons. Implement reporting mechanisms to highlight visual regressions in pull requests.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Create Visual Testing Utilities",
+          "description": "Develop utility functions to enhance visual testing workflow",
+          "dependencies": [
+            2
+          ],
+          "details": "Build helper functions for common visual testing scenarios. Create utilities for handling responsive design testing across multiple viewport sizes. Implement tools for masking dynamic content or flaky elements that may cause false positives.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Verify Regression Detection Accuracy",
+          "description": "Test the system's ability to detect various types of visual regressions",
+          "dependencies": [
+            4,
+            5
+          ],
+          "details": "Create test cases that introduce different types of visual changes (layout shifts, color changes, missing elements). Measure and optimize the system's sensitivity to meaningful changes while avoiding false positives. Document best practices for the team.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 10,
-      "title": "Setup Apollo Client with GraphQL as data layer foundation",
-      "description": "Implement Apollo Client with GraphQL for efficient data fetching and state management in the Next.js application",
-      "details": "Install and configure Apollo Client 3+ with Next.js SSR/SSG support. Set up GraphQL schema for products, categories, and company data. Implement Apollo Provider with proper hydration for SSR. Configure Apollo DevTools for development. Create custom hooks for common queries. Set up error handling and loading states. Implement caching strategies for optimal performance.",
-      "testStrategy": "Write GraphQL queries and verify they execute correctly. Test SSR data fetching and hydration. Verify cache updates work properly. Test error handling for failed queries. Check that Apollo DevTools show correct state.",
+      "title": "Setup Apollo Client with GraphQL foundation",
+      "description": "Configure Apollo Client 3.8 for GraphQL data management with caching and error handling",
+      "details": "Install @apollo/client@3.8.8, graphql@16.8.1, @graphql-codegen/cli@5.0.0. Configure Apollo Client with InMemoryCache, error handling, and authentication context. Setup GraphQL Code Generator with TypeScript plugin for type-safe queries. Create Apollo Provider wrapper and custom hooks for data fetching. Configure cache policies and error boundaries.",
+      "testStrategy": "Verify Apollo Client connects successfully, GraphQL queries execute correctly, caching works as expected, and error handling manages network failures gracefully.",
       "priority": "high",
       "dependencies": [
-        1,
-        4
+        4,
+        6
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Install Apollo Client dependencies",
+          "description": "Install the required packages for Apollo Client integration with React",
+          "dependencies": [],
+          "details": "Run 'npm install @apollo/client graphql' to install the core Apollo Client package and GraphQL dependency. These are the fundamental packages needed to work with GraphQL in a React application.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Initialize ApolloClient instance",
+          "description": "Create and configure the Apollo Client with URI and cache settings",
+          "dependencies": [
+            1
+          ],
+          "details": "Import necessary components from '@apollo/client' and create a new ApolloClient instance with configuration for the GraphQL server URI and InMemoryCache setup. This establishes the connection to your GraphQL endpoint.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Set up Apollo Provider",
+          "description": "Wrap the React application with ApolloProvider to enable GraphQL throughout the component tree",
+          "dependencies": [
+            2
+          ],
+          "details": "Import ApolloProvider from '@apollo/client' and wrap your main App component with it, passing the client instance as a prop. This makes the Apollo Client available throughout your React component tree.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Configure error handling",
+          "description": "Implement error handling strategies for GraphQL operations",
+          "dependencies": [
+            2
+          ],
+          "details": "Set up error policies in the ApolloClient configuration and implement error handling in components using Apollo hooks. Create standardized error handling patterns for query and mutation errors.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Set up GraphQL code generation",
+          "description": "Configure and implement code generation for GraphQL operations",
+          "dependencies": [
+            1
+          ],
+          "details": "Install and configure a GraphQL code generator to automatically create TypeScript types from your GraphQL schema and operations. This improves type safety and developer experience when working with GraphQL data.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Implement custom cache policies",
+          "description": "Configure cache policies for different types of data",
+          "dependencies": [
+            2
+          ],
+          "details": "Define type policies and field policies in the InMemoryCache configuration to control how different types of data are cached and merged. This optimizes performance and ensures data consistency across the application.",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "Verify Apollo Client integration",
+          "description": "Test the Apollo Client setup with a sample query",
+          "dependencies": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "details": "Create a test component that uses the useQuery hook to fetch data from your GraphQL API. Implement loading and error states, and verify that data is correctly displayed when the query completes successfully.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 11,
-      "title": "Install and configure shadcn/ui component library with Tailwind CSS",
-      "description": "Set up shadcn/ui as the primary component library with Tailwind CSS for consistent, accessible, and customizable UI components",
-      "details": "Install shadcn/ui CLI and initialize with TypeScript config. Configure components.json with custom theme colors matching brand guidelines. Set up CSS variables for light/dark mode support. Install essential components: Button, Card, Dialog, Form, Input, Select, Table. Configure Tailwind CSS with custom design tokens. Create theme provider for dynamic theming.",
-      "testStrategy": "Verify all installed components render without errors. Test theme switching between light and dark modes. Check that custom colors apply correctly. Test component accessibility with keyboard navigation. Validate responsive behavior on different screen sizes.",
+      "title": "Install and configure shadcn/ui with Tailwind CSS",
+      "description": "Setup shadcn/ui component library with Tailwind CSS for consistent design system",
+      "details": "Install shadcn/ui CLI and initialize with Next.js preset. Configure tailwind.config.js with shadcn/ui theme, custom colors for steel/building materials industry (grays, blues, oranges). Install core components: Button, Card, Input, Select, Dialog, Sheet. Setup CSS variables for theming and dark mode support. Configure component variants and size systems.",
+      "testStrategy": "Verify all shadcn/ui components render correctly, theming system works, responsive design functions properly, and accessibility standards are met.",
       "priority": "high",
       "dependencies": [
         1
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Install shadcn/ui and Initialize Project",
+          "description": "Set up the project and install shadcn/ui using the CLI, ensuring all dependencies are added.",
+          "dependencies": [],
+          "details": "Use the appropriate CLI command (e.g., `npx shadcn-ui init`) to initialize the project and install shadcn/ui. This step may also scaffold necessary files and folders.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Install and Configure Tailwind CSS",
+          "description": "Install Tailwind CSS and configure it for the project as required by shadcn/ui.",
+          "dependencies": [
+            1
+          ],
+          "details": "Follow Tailwind CSS installation instructions, update configuration files (e.g., tailwind.config.js), and ensure Tailwind is properly integrated with the project.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Customize Tailwind Theme",
+          "description": "Modify the Tailwind configuration to customize the theme according to project requirements.",
+          "dependencies": [
+            2
+          ],
+          "details": "Edit tailwind.config.js to adjust colors, fonts, spacing, and other theme settings as needed for your design.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Install Core shadcn/ui Components",
+          "description": "Add essential shadcn/ui components to the project using the CLI or registry.",
+          "dependencies": [
+            2
+          ],
+          "details": "Use the shadcn CLI to add core components (e.g., Button, Input) to your project, ensuring they are available for use.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Set Up Theming and Dark Mode",
+          "description": "Configure theming and enable dark mode support in Tailwind and shadcn/ui.",
+          "dependencies": [
+            3,
+            4
+          ],
+          "details": "Update Tailwind and shadcn/ui configuration to support dark mode, and ensure theme switching logic is implemented if required.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Verify Component Rendering",
+          "description": "Test and verify that shadcn/ui components render correctly with the customized theme and dark mode.",
+          "dependencies": [
+            5
+          ],
+          "details": "Render core components in the app, check for correct styling, and ensure theme and dark mode work as expected.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 12,
-      "title": "Create base layout components: Header, Footer, responsive layouts",
-      "description": "Build foundational layout components that provide consistent structure across all pages with mobile-first responsive design",
-      "details": "Create Header component with logo, navigation menu, language switcher, and WhatsApp contact button. Build Footer with company info, links, and social media. Implement responsive navigation with mobile hamburger menu. Create Layout wrapper component for consistent page structure. Add skip navigation link for accessibility. Implement sticky header with scroll behavior.",
-      "testStrategy": "Test responsive behavior at mobile (375px), tablet (768px), and desktop (1440px) breakpoints. Verify navigation menu works on touch devices. Test keyboard navigation through all interactive elements. Check layout consistency across different pages. Test sticky header performance on scroll.",
+      "title": "Create base layout components and responsive design",
+      "description": "Build Header, Footer, and responsive layout components with mobile-first approach",
+      "details": "Create Header component with navigation menu, mobile hamburger menu, language switcher, and company logo. Build Footer with company information, quick links, and contact details. Implement responsive layout wrapper with proper breakpoints (mobile: 320px+, tablet: 768px+, desktop: 1024px+). Use Tailwind CSS mobile-first approach with responsive utilities.",
+      "testStrategy": "Test responsive behavior across all device sizes, navigation functionality, mobile menu interactions, and accessibility compliance using screen readers.",
       "priority": "high",
       "dependencies": [
-        11
+        11,
+        6
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Design and Implement Header Component",
+          "description": "Create a reusable header component that includes branding, navigation, and space for a language switcher.",
+          "dependencies": [],
+          "details": "Use semantic HTML5 elements for accessibility. Ensure the header is visually distinct and can accommodate navigation and language switcher elements.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Design and Implement Footer Component",
+          "description": "Develop a footer component that provides site-wide information, links, and accessibility features.",
+          "dependencies": [],
+          "details": "Use semantic HTML5 <footer> element. Include relevant links, copyright, and ensure keyboard accessibility.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Create Layout Wrapper Component",
+          "description": "Build a layout wrapper that consistently applies the header, footer, and main content area across all pages.",
+          "dependencies": [
+            1,
+            2
+          ],
+          "details": "Ensure the wrapper uses a fluid grid or flexbox for responsive structure. The main content area should be easily replaceable for different pages.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Implement Responsive Breakpoints and Fluid Layout",
+          "description": "Apply CSS media queries and fluid grid techniques to ensure the layout adapts to various screen sizes.",
+          "dependencies": [
+            3
+          ],
+          "details": "Define breakpoints for common device widths (e.g., 320px, 768px, 1024px). Use relative units (%, em, rem) and test with Chrome DevTools and real devices.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Add Navigation Menu",
+          "description": "Integrate a responsive navigation menu into the header, supporting both desktop and mobile interactions.",
+          "dependencies": [
+            1,
+            4
+          ],
+          "details": "Ensure navigation is accessible via keyboard and screen readers. Implement a hamburger menu or similar pattern for mobile screens.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Integrate Language Switcher",
+          "description": "Add a language switcher to the header, allowing users to toggle between supported languages.",
+          "dependencies": [
+            1,
+            4
+          ],
+          "details": "Ensure the switcher is accessible and clearly labeled for screen readers. Update content dynamically based on language selection.",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "Verify Accessibility and Responsive Behavior",
+          "description": "Test all components for accessibility compliance and responsive behavior across devices and browsers.",
+          "dependencies": [
+            5,
+            6
+          ],
+          "details": "Use tools like Chrome DevTools, Lighthouse, and screen readers. Check for keyboard navigation, ARIA roles, color contrast, and proper scaling at all breakpoints.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 13,
       "title": "Implement internationalization with next-i18next",
-      "description": "Set up bilingual support for Bahasa Indonesia and English with proper locale detection and switching functionality",
-      "details": "Install and configure next-i18next with App Router support. Create translation files structure: public/locales/id/*.json and public/locales/en/*.json. Implement language detection based on browser preferences. Create LanguageSwitcher component. Set up translation namespaces for different sections. Configure SEO-friendly URLs with locale prefixes. Add RTL support preparation for future expansion.",
-      "testStrategy": "Test language switching preserves current page context. Verify all UI text is translated in both languages. Test locale detection on first visit. Check that language preference persists in cookies. Validate SEO meta tags update with language changes.",
+      "description": "Setup bilingual support for Bahasa Indonesia and English using next-i18next",
+      "details": "Install next-i18next@15.2.0 and configure next-i18next.config.js with Indonesian (id) and English (en) locales. Create translation files in public/locales/{id,en}/common.json, navigation.json, products.json. Setup useTranslation hooks and Trans components. Configure language detection and switching. Implement RTL support preparation.",
+      "testStrategy": "Verify language switching works correctly, translations load properly, URL routing includes locale prefixes, and fallback language handles missing translations.",
       "priority": "high",
       "dependencies": [
         1,
         12
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Install next-i18next and Dependencies",
+          "description": "Add next-i18next and any required peer dependencies to the Next.js project using npm or yarn.",
+          "dependencies": [],
+          "details": "Run `npm install next-i18next` or `yarn add next-i18next` in the project root. Ensure i18next is also installed if not included.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Configure Locales in next-i18next.config.js",
+          "description": "Set up the next-i18next configuration file to define supported locales and the default locale.",
+          "dependencies": [
+            1
+          ],
+          "details": "Create a `next-i18next.config.js` file at the project root. Specify `locales` (e.g., ['en', 'ar']) and `defaultLocale` (e.g., 'en'). Optionally, configure `localePath` and other advanced options as needed.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Integrate next-i18next with Next.js Configuration",
+          "description": "Import and use the next-i18next configuration in next.config.js to enable internationalized routing.",
+          "dependencies": [
+            2
+          ],
+          "details": "Modify `next.config.js` to import the i18n config from `next-i18next.config.js` and include it in the exported configuration object.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Create Translation Files for Each Locale",
+          "description": "Set up translation JSON files for each supported language and namespace in the appropriate directory.",
+          "dependencies": [
+            2
+          ],
+          "details": "Create folders for each locale (e.g., `public/locales/en`, `public/locales/ar`) and add translation files (e.g., `common.json`) with key-value pairs for translations.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Set Up Translation Hooks and Components",
+          "description": "Implement hooks and components to access and display translations in the application.",
+          "dependencies": [
+            3,
+            4
+          ],
+          "details": "Use the `useTranslation` hook from next-i18next in components/pages to retrieve and render translated strings.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Configure Language Detection and Switching",
+          "description": "Enable automatic language detection and implement UI controls for switching languages.",
+          "dependencies": [
+            5
+          ],
+          "details": "Configure language detection in the i18next config and add a language switcher component that updates the locale based on user selection.",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "Implement RTL (Right-to-Left) Preparation and Verify Language Switching",
+          "description": "Add logic to handle RTL layouts for languages like Arabic and verify that language switching and fallbacks work as expected.",
+          "dependencies": [],
+          "details": "Detect RTL languages and apply appropriate direction styles (e.g., `dir='rtl'`). Test the app to ensure translations load, layout adjusts, and switching between languages works correctly.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 14,
       "title": "Create Product domain entities with DDD principles",
-      "description": "Implement Product domain model following Domain-Driven Design principles with proper entities, value objects, and business rules",
-      "details": "Create Product entity with properties: id, name, description, category, specifications, images, price (if applicable). Implement value objects: ProductId, ProductName, ProductCategory, Specification. Create ProductRepository interface with methods: findById, findByCategory, findAll. Implement domain services for product-related business logic. Add validation rules and invariants. Create ProductFactory for entity creation.",
-      "testStrategy": "Write unit tests for all entity methods and value objects. Test validation rules and business invariants. Verify repository interface contracts. Test entity creation through factory. Validate that domain events are raised correctly.",
+      "description": "Implement Product domain entities, value objects, and repository interfaces following DDD",
+      "details": "Create Product entity with properties: id, name, description, category, specifications, images, price, availability. Implement ProductCategory value object with steel/building material categories. Create ProductSpecification value object for technical details. Define IProductRepository interface with methods: findById, findByCategory, search, getAll. Implement domain events for product updates.",
+      "testStrategy": "Write unit tests for entity validation, value object immutability, domain logic correctness, and repository interface contracts.",
       "priority": "high",
       "dependencies": [
         6,
         10
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Define Product Entity",
+          "description": "Create the Product entity with core attributes, behaviors, and business rules following DDD principles",
+          "dependencies": [],
+          "details": "Identify essential attributes and behaviors of the Product entity. Implement invariants and business rules within the entity. Ensure the entity has a unique identity and encapsulates domain logic. Use ubiquitous language in naming conventions.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Create Value Objects",
+          "description": "Identify and implement value objects related to the Product entity",
+          "dependencies": [
+            1
+          ],
+          "details": "Identify attributes that should be value objects (immutable, no identity). Implement value objects for concepts like price, dimensions, weight, etc. Ensure value objects are immutable and validate their state upon creation. Define equality based on attribute values rather than identity.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Implement Repository Interface",
+          "description": "Design and implement the repository interface for Product persistence",
+          "dependencies": [
+            1,
+            2
+          ],
+          "details": "Define repository interface with methods for CRUD operations. Ensure the repository abstracts persistence details from the domain. Include methods for querying products based on domain-specific criteria. Follow the Repository pattern principles from DDD.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Add Domain Events",
+          "description": "Implement domain events for significant state changes in the Product entity",
+          "dependencies": [
+            1
+          ],
+          "details": "Identify key state changes that should trigger domain events. Create event classes for each significant domain occurrence. Implement event publishing mechanism within the Product entity. Ensure events carry all necessary information about what happened.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Write Unit Tests for Entity and Value Objects",
+          "description": "Create comprehensive unit tests for the Product entity and its associated value objects",
+          "dependencies": [
+            1,
+            2
+          ],
+          "details": "Test entity creation with valid and invalid parameters. Verify business rules and invariants are enforced. Test value object immutability and equality comparison. Ensure all domain logic behaves as expected under various scenarios.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Write Integration Tests for Repository",
+          "description": "Develop integration tests to verify the repository implementation works correctly",
+          "dependencies": [
+            3
+          ],
+          "details": "Test CRUD operations through the repository interface. Verify query methods return expected results. Test transaction handling and concurrency scenarios. Ensure the repository correctly persists and retrieves domain objects with their full state.",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "Verify DDD Compliance",
+          "description": "Review the implementation to ensure it adheres to DDD principles and patterns",
+          "dependencies": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "details": "Check that ubiquitous language is used consistently. Verify proper separation of bounded contexts if applicable. Ensure entities, value objects, and repositories follow DDD patterns. Review for proper encapsulation of domain logic within the domain layer.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 15,
       "title": "Build product catalog page with filtering and categories",
-      "description": "Create a comprehensive product catalog page with category navigation, filtering capabilities, and responsive grid layout",
-      "details": "Create /products page with SSG for performance. Implement product grid with responsive columns. Add category sidebar navigation with nested categories support. Create filter components for specifications and attributes. Implement pagination or infinite scroll. Add loading skeletons for better UX. Create ProductCard component with image, name, category, and view details CTA.",
-      "testStrategy": "Test filtering logic with multiple filter combinations. Verify pagination/infinite scroll works correctly. Test responsive grid layout on different devices. Check that filters persist on navigation. Test performance with large product datasets.",
+      "description": "Create product catalog page with category filtering, search, and pagination",
+      "details": "Create ProductCatalog page component with grid layout, category sidebar, search functionality, and filter options. Implement ProductCard component with image, name, category, and basic specifications. Add pagination with infinite scroll or traditional pagination. Use Apollo Client for data fetching with caching. Implement URL state management for filters and search.",
+      "testStrategy": "Test filtering functionality, search accuracy, pagination performance, responsive layout, and data loading states. Verify SEO-friendly URLs and accessibility.",
       "priority": "high",
       "dependencies": [
         14,
-        11,
-        13
+        13,
+        11
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Design Catalog Page Layout",
+          "description": "Create the overall structure and layout for the catalog page, including placement of the grid, sidebar, search, filters, and pagination components.",
+          "dependencies": [],
+          "details": "Define clear objectives for the catalog page, optimize the page layout for user experience, and ensure the design supports all required features such as filtering, searching, and pagination.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Implement Product Grid and Sidebar",
+          "description": "Develop the product grid to display products and the sidebar to house filters and search options.",
+          "dependencies": [
+            1
+          ],
+          "details": "Build responsive grid components for product display and a sidebar component for filters and search, ensuring a cohesive and user-friendly interface.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Build ProductCard Component",
+          "description": "Create a reusable ProductCard component to display individual product details within the grid.",
+          "dependencies": [
+            2
+          ],
+          "details": "Design and implement a ProductCard component that displays product image, name, price, and other relevant information, ensuring accessibility and responsiveness.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Add Search and Filter Functionality",
+          "description": "Implement search and filtering logic to allow users to refine product listings based on attributes such as category, price, and availability.",
+          "dependencies": [
+            2
+          ],
+          "details": "Integrate search input and filter controls in the sidebar, and connect them to the product grid to dynamically update displayed products based on user selections.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Integrate Pagination Controls",
+          "description": "Add pagination to the catalog page to manage and navigate large sets of products.",
+          "dependencies": [
+            2
+          ],
+          "details": "Implement pagination controls that allow users to navigate between pages of products, updating the grid accordingly.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Integrate Data Fetching Logic",
+          "description": "Connect the catalog page to the backend or data source to fetch product data, supporting filtering, searching, and pagination.",
+          "dependencies": [
+            3,
+            4,
+            5
+          ],
+          "details": "Implement data fetching using appropriate APIs or data connectors, ensuring efficient retrieval and updating of product data based on current filters, search terms, and pagination state.",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "Manage URL State for Filters, Search, and Pagination",
+          "description": "Synchronize the state of filters, search, and pagination with the URL to enable deep linking and browser navigation.",
+          "dependencies": [
+            4,
+            5,
+            6
+          ],
+          "details": "Implement logic to update the URL based on user interactions with filters, search, and pagination, and parse URL parameters to restore state on page load.",
+          "status": "pending"
+        },
+        {
+          "id": 8,
+          "title": "Verify SEO and Accessibility Compliance",
+          "description": "Ensure the catalog page meets SEO best practices and accessibility standards.",
+          "dependencies": [
+            6,
+            7
+          ],
+          "details": "Audit the page for semantic HTML, proper use of ARIA attributes, alt text for images, and metadata for SEO. Make necessary adjustments to improve discoverability and usability for all users.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 16,
       "title": "Create product detail page with specifications and gallery",
-      "description": "Build detailed product pages showcasing full product information, image galleries, and comprehensive specifications",
-      "details": "Create dynamic /products/[slug] pages with SSG and ISR. Implement image gallery with zoom functionality and thumbnail navigation. Display detailed specifications in organized sections. Add breadcrumb navigation. Include related products section. Implement structured data for SEO. Add WhatsApp inquiry button with pre-filled product info. Create print-friendly view option.",
-      "testStrategy": "Test image gallery on touch and mouse devices. Verify all product data displays correctly. Test breadcrumb navigation accuracy. Check structured data validation. Test WhatsApp integration with product context. Verify print view formatting.",
+      "description": "Build detailed product page with image gallery, specifications table, and related products",
+      "details": "Create ProductDetail page with image gallery using swiper.js, specifications table, product description, and related products section. Implement breadcrumb navigation, social sharing buttons, and print functionality. Add structured data for SEO. Create ProductImageGallery component with zoom functionality and thumbnail navigation.",
+      "testStrategy": "Test image gallery functionality, specifications display, responsive behavior, structured data validation, and page performance metrics.",
       "priority": "high",
       "dependencies": [
         14,
-        15
+        13,
+        11
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Implement Product Image Gallery",
+          "description": "Create an interactive image gallery that allows users to view multiple product images with zoom functionality",
+          "dependencies": [],
+          "details": "Build a responsive image gallery with thumbnail navigation, main image display area, zoom capability, and mobile-friendly controls",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Create Product Specifications Table",
+          "description": "Develop a structured specifications table to display detailed product attributes and information",
+          "dependencies": [],
+          "details": "Use a plugin like Tableberg or Product Specification Table for WooCommerce to create a customizable table that clearly presents product specifications in an organized format",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Implement Breadcrumb Navigation",
+          "description": "Add hierarchical breadcrumb navigation to improve user orientation and site navigation",
+          "dependencies": [],
+          "details": "Create breadcrumb trail showing category hierarchy leading to the current product, ensuring proper linking and mobile responsiveness",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Add Related Products Section",
+          "description": "Develop a section to display products related to the one being viewed",
+          "dependencies": [
+            1
+          ],
+          "details": "Implement algorithm to identify related products based on categories, tags, or attributes, and display them in a visually appealing grid or carousel",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Implement Social Sharing Functionality",
+          "description": "Add buttons allowing users to share product details on various social media platforms",
+          "dependencies": [
+            1,
+            2
+          ],
+          "details": "Integrate sharing buttons for major platforms (Facebook, Twitter, Pinterest, etc.) with proper metadata to ensure attractive shared content previews",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Add Print Functionality",
+          "description": "Implement a print-friendly version of the product detail page",
+          "dependencies": [
+            1,
+            2
+          ],
+          "details": "Create a print stylesheet that formats the product information appropriately for printing, including essential details and optimized images",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "Implement Structured Data Markup",
+          "description": "Add schema.org markup to improve SEO and enable rich snippets in search results",
+          "dependencies": [
+            2
+          ],
+          "details": "Implement JSON-LD structured data for product information including price, availability, ratings, and specifications to enhance search engine visibility",
+          "status": "pending"
+        },
+        {
+          "id": 8,
+          "title": "Optimize Page Performance",
+          "description": "Test and optimize the product detail page for speed and performance",
+          "dependencies": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "details": "Conduct performance testing, optimize image loading, implement lazy loading, minimize JavaScript, and ensure responsive design across all device types",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 17,
-      "title": "Build static information pages: About, Contact, FAQ, guides",
-      "description": "Create static content pages providing company information, contact details, frequently asked questions, and user guides",
-      "details": "Create /about page with company history, mission, and values. Build /contact page with office locations, phone numbers, and contact form. Implement /faq page with accordion-style Q&A sections. Create /guides section for product usage and ordering guides. Use MDX for content management. Implement table of contents for long content. Add schema markup for organization and FAQ.",
-      "testStrategy": "Verify all content renders correctly in both languages. Test contact form validation and submission. Check accordion functionality in FAQ. Test internal navigation in guides. Validate schema markup for SEO. Test responsive layout for content pages.",
+      "title": "Build static information pages",
+      "description": "Create About, Contact, FAQ, and guide pages with proper content structure",
+      "details": "Create About page with company history, mission, vision, and team information. Build Contact page with contact form, office locations, and business hours. Implement FAQ page with collapsible sections and search functionality. Create product guides and technical documentation pages. Use MDX for content management and SEO optimization.",
+      "testStrategy": "Verify content displays correctly, forms submit properly, FAQ search works, responsive design functions, and SEO meta tags are correct.",
       "priority": "medium",
       "dependencies": [
-        12,
-        13
+        13,
+        11,
+        12
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Create Static Content Pages (About, Contact, FAQ, Guide)",
+          "description": "Develop the About, Contact, FAQ, and guide pages with well-structured and accessible content.",
+          "dependencies": [],
+          "details": "Ensure each page has clear headings, concise information, and follows content strategy best practices. Use semantic HTML for accessibility.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Implement Forms on Contact and FAQ Pages",
+          "description": "Add and configure forms for user inquiries and feedback on the Contact and FAQ pages.",
+          "dependencies": [
+            1
+          ],
+          "details": "Ensure forms collect necessary data, validate input, and handle submissions securely. Test for proper data storage and auto-responder functionality.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Integrate Search Functionality",
+          "description": "Implement a search feature to allow users to find content across About, FAQ, and guide pages.",
+          "dependencies": [
+            1
+          ],
+          "details": "Ensure the search is accurate, fast, and user-friendly. Test for relevant results and edge cases.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Set Up MDX for Content Management",
+          "description": "Configure MDX to enable writing and managing page content using Markdown with embedded React components.",
+          "dependencies": [
+            1
+          ],
+          "details": "Ensure MDX integration supports all static pages and allows for flexible content updates.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Verify SEO Optimization",
+          "description": "Optimize all pages for search engines by implementing meta tags, structured data, and best SEO practices.",
+          "dependencies": [
+            1,
+            4
+          ],
+          "details": "Check for proper use of titles, descriptions, headings, alt text, and ensure crawlability. Validate with SEO tools.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Test Responsiveness and Cross-Device Compatibility",
+          "description": "Ensure all pages and features display and function correctly on various devices and screen sizes.",
+          "dependencies": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "details": "Test on multiple browsers and devices. Address layout, usability, and performance issues for mobile and desktop.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 18,
       "title": "Implement WhatsApp Business click-to-chat integration",
-      "description": "Integrate WhatsApp Business API for instant customer communication with context-aware messaging",
-      "details": "Create WhatsApp floating action button component. Implement click-to-chat with pre-filled messages based on context (product inquiry, general contact). Add WhatsApp links in product pages with product details. Configure proper WhatsApp Business number. Implement analytics tracking for WhatsApp clicks. Create utility functions for message formatting. Add business hours indicator.",
-      "testStrategy": "Test WhatsApp links open correctly on mobile and desktop. Verify pre-filled messages contain correct product information. Test analytics events fire on click. Check that phone number format works internationally. Test business hours display logic.",
+      "description": "Add WhatsApp Business integration for customer inquiries and product discussions",
+      "details": "Create WhatsApp floating action button component with proper positioning and mobile optimization. Implement click-to-chat functionality with pre-filled messages including product information. Configure WhatsApp Business API integration for automated responses. Add WhatsApp contact buttons on product pages with product-specific messages.",
+      "testStrategy": "Test WhatsApp integration across devices, verify pre-filled messages work correctly, and ensure proper mobile experience.",
       "priority": "medium",
       "dependencies": [
-        12,
-        16
+        11,
+        13
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Create WhatsApp Button",
+          "description": "Design and implement the WhatsApp chat button following brand guidelines",
+          "dependencies": [],
+          "details": "Download official WhatsApp button designs in appropriate size (small, medium, or large) and color (green or white). Generate HTML code to embed the button using either SVG or PNG format. Ensure the button is visible and properly styled according to WhatsApp's guidelines.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Implement Click-to-Chat Functionality",
+          "description": "Set up the click-to-chat feature to initiate conversations without saving phone numbers",
+          "dependencies": [
+            1
+          ],
+          "details": "Configure the button's href attribute with the proper wa.me link format (https://wa.me/whatsappphonenumber). Ensure the international phone number format is used. Test that clicking the button opens WhatsApp and initiates a chat with the specified number.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Configure API Integration",
+          "description": "Set up WhatsApp Business API for enhanced messaging capabilities",
+          "dependencies": [
+            2
+          ],
+          "details": "Register for WhatsApp Business API access. Configure authentication credentials and endpoints. Implement necessary server-side code to handle message sending and receiving through the API. Test API connectivity and message delivery.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Add Product-Specific Interactive Messages",
+          "description": "Create interactive message templates with buttons for improved customer engagement",
+          "dependencies": [
+            3
+          ],
+          "details": "Design message templates with quick-reply or call-to-action buttons relevant to products/services. Configure interactive message formats according to WhatsApp guidelines. Implement logic to handle user responses to interactive messages.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Optimize for Mobile Devices",
+          "description": "Ensure WhatsApp integration works seamlessly across all mobile platforms",
+          "dependencies": [
+            1,
+            2
+          ],
+          "details": "Test button placement and visibility on various mobile screen sizes. Adjust CSS for responsive design. Verify that the WhatsApp deep linking works properly on both iOS and Android devices. Ensure touch targets are appropriately sized for mobile interaction.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Verify Functionality and Performance",
+          "description": "Conduct comprehensive testing of the WhatsApp integration",
+          "dependencies": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "details": "Test the complete user journey from button click to message delivery. Verify that interactive messages display correctly. Check performance metrics including load time impact. Ensure compliance with WhatsApp's terms of service and brand guidelines. Document the implementation for future maintenance.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 19,
-      "title": "Create SEO optimization: meta tags, structured data, sitemap",
-      "description": "Implement comprehensive SEO strategy with dynamic meta tags, structured data markup, and XML sitemap generation",
-      "details": "Implement dynamic meta tags using Next.js Metadata API. Add Open Graph and Twitter Card tags. Create JSON-LD structured data for products, organization, and breadcrumbs. Generate dynamic XML sitemap with all pages and products. Implement robots.txt with proper crawl directives. Add canonical URLs for all pages. Configure alternate hreflang tags for language versions.",
-      "testStrategy": "Validate structured data with Google's Rich Results Test. Check meta tags with social media debuggers. Test sitemap generation and validity. Verify hreflang implementation. Test that canonical URLs are correct. Check robots.txt accessibility.",
+      "title": "Create SEO optimization with meta tags and structured data",
+      "description": "Implement comprehensive SEO with meta tags, structured data, and XML sitemap",
+      "details": "Install next-seo@6.4.0 and configure default SEO settings. Implement dynamic meta tags for product pages, Open Graph tags, Twitter Cards. Add JSON-LD structured data for products, organization, and breadcrumbs. Create XML sitemap generation with next-sitemap. Implement robots.txt and canonical URLs.",
+      "testStrategy": "Validate structured data using Google's Rich Results Test, verify meta tags with social media debuggers, and test sitemap accessibility.",
       "priority": "high",
       "dependencies": [
         15,
@@ -364,43 +1493,256 @@
         17
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Install next-seo Package",
+          "description": "Add the next-seo package to your Next.js project to manage SEO-related tags and structured data.",
+          "dependencies": [],
+          "details": "Use npm or yarn to install next-seo. Ensure it is added to your project's dependencies.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Configure Basic Meta Tags",
+          "description": "Set up essential meta tags such as title, description, and viewport using next-seo or directly in the Head component.",
+          "dependencies": [
+            1
+          ],
+          "details": "Define default SEO configuration in next-seo.config.js or similar, and apply it globally using DefaultSeo.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Add Open Graph and Twitter Card Metadata",
+          "description": "Implement Open Graph and Twitter Card meta tags for rich social sharing previews.",
+          "dependencies": [
+            2
+          ],
+          "details": "Configure og:title, og:description, og:image, twitter:card, twitter:title, twitter:description, and twitter:image tags as per documentation[2][5].",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Implement JSON-LD Structured Data",
+          "description": "Add JSON-LD scripts for structured data to enhance search engine understanding.",
+          "dependencies": [
+            2
+          ],
+          "details": "Use next-seo's JSON-LD components or custom scripts to add schema.org markup relevant to your content.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Generate Sitemap.xml",
+          "description": "Create a dynamic sitemap.xml to help search engines index your site's pages.",
+          "dependencies": [
+            2
+          ],
+          "details": "Use packages like next-sitemap or custom scripts to generate and serve sitemap.xml.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Configure robots.txt and Canonical URLs",
+          "description": "Set up robots.txt to control crawler access and add canonical URLs to prevent duplicate content issues.",
+          "dependencies": [
+            5
+          ],
+          "details": "Create a robots.txt file at the public root and use next-seo or Head to add canonical link tags.",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "Verify SEO Implementation with External Tools",
+          "description": "Test and validate your SEO setup using tools like Google Search Console, Twitter Card Validator, and Facebook Sharing Debugger.",
+          "dependencies": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "details": "Submit your site to relevant tools, check for errors or warnings, and adjust configuration as needed.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 20,
       "title": "Implement Progressive Web App features",
-      "description": "Transform the website into a Progressive Web App with offline capabilities and app-like experience",
-      "details": "Create web app manifest with app icons and theme colors. Implement service worker with workbox for offline caching strategies. Cache static assets and API responses appropriately. Add install prompt for Add to Home Screen. Implement offline fallback pages. Configure push notification capability (for future use). Add app shortcuts for quick actions.",
-      "testStrategy": "Test offline functionality by disabling network. Verify install prompt appears on supported browsers. Test that cached pages load offline. Check manifest configuration in DevTools. Test app installation on mobile devices. Verify lighthouse PWA audit passes.",
+      "description": "Add PWA capabilities with service worker, offline support, and app manifest",
+      "details": "Install next-pwa@5.6.0 and configure service worker for caching strategies. Create web app manifest with proper icons, theme colors, and display modes. Implement offline page and basic offline functionality for product catalog. Add install prompt for mobile users. Configure push notification infrastructure preparation.",
+      "testStrategy": "Test PWA installation on mobile devices, verify offline functionality, validate manifest file, and check service worker caching behavior.",
       "priority": "medium",
       "dependencies": [
         1,
-        15,
-        16
+        11
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Install next-pwa and Required Dependencies",
+          "description": "Install the next-pwa package in your Next.js project to enable PWA capabilities.",
+          "dependencies": [],
+          "details": "Run 'npm install next-pwa' or 'yarn add next-pwa' in your project directory to add the necessary package for PWA support.[5]",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Configure next.config.js for next-pwa",
+          "description": "Update the Next.js configuration to integrate next-pwa and specify PWA settings.",
+          "dependencies": [
+            1
+          ],
+          "details": "Modify next.config.js to use the next-pwa plugin, setting options such as the destination for service worker and manifest files. Example: use 'const withPWA = require('next-pwa')({ dest: 'public', disable: process.env.NODE_ENV === 'development' });'.[5]",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Create and Add manifest.json",
+          "description": "Create a web app manifest file to define the app's name, icons, theme color, and other metadata.",
+          "dependencies": [
+            2
+          ],
+          "details": "Add a manifest.json file in the public directory with required fields such as name, short_name, icons, start_url, display, background_color, and theme_color.[1][5]",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Configure and Customize the Service Worker",
+          "description": "Set up and customize the service worker for caching and offline support.",
+          "dependencies": [
+            2
+          ],
+          "details": "Ensure the service worker is generated and configured by next-pwa. Customize caching strategies and offline behavior as needed in the next-pwa configuration.[1][5]",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Implement a Custom Offline Page",
+          "description": "Create a fallback offline page to display when the user is offline.",
+          "dependencies": [
+            4
+          ],
+          "details": "Add an offline.html page in the public directory and configure next-pwa to serve this page when the app is offline.[1][5]",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Add Install Prompt Functionality",
+          "description": "Implement an install prompt to allow users to add the PWA to their home screen.",
+          "dependencies": [
+            3
+          ],
+          "details": "Create an InstallButton component that listens for the 'beforeinstallprompt' event and triggers the install prompt when appropriate.[3]",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "Prepare for Push Notification Integration",
+          "description": "Set up the groundwork for adding push notifications in the future.",
+          "dependencies": [
+            4
+          ],
+          "details": "Review Next.js and next-pwa documentation for push notification support, and ensure the service worker is ready for future push notification code.[1]",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 21,
       "title": "Setup error handling, logging, and Sentry monitoring",
-      "description": "Implement comprehensive error handling and monitoring system for production reliability and debugging",
-      "details": "Install and configure Sentry for error tracking with source maps. Implement global error boundary for React errors. Create custom error pages (404, 500) with helpful messaging. Set up structured logging with winston or pino. Implement API error handling middleware. Configure performance monitoring in Sentry. Add user context to error reports. Create error notification system.",
-      "testStrategy": "Trigger various error types and verify Sentry captures them. Test custom error pages render correctly. Verify source maps work in Sentry. Test that sensitive data is not logged. Check performance metrics are tracked. Test error boundary catches React errors.",
+      "description": "Implement comprehensive error handling with Sentry integration and structured logging",
+      "details": "Install @sentry/nextjs@7.91.0 and configure error tracking with source maps. Create error boundary components for graceful error handling. Implement structured logging with winston or pino. Setup error pages (404, 500) with proper styling. Configure performance monitoring and user feedback collection.",
+      "testStrategy": "Test error boundary functionality, verify Sentry error capture, validate error page rendering, and check logging output format.",
       "priority": "high",
       "dependencies": [
         1,
-        10
+        6
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Install Sentry SDK",
+          "description": "Set up Sentry by creating a project in your Sentry account and installing the appropriate Sentry SDK for your application's language and framework.",
+          "dependencies": [],
+          "details": "Follow Sentry's installation instructions to add the SDK as early as possible in your application's initialization process. Ensure the SDK is properly initialized with your Sentry DSN.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Configure Error Tracking",
+          "description": "Enable and configure error tracking to capture unhandled exceptions and relevant error data.",
+          "dependencies": [
+            1
+          ],
+          "details": "Verify that Sentry is capturing errors by triggering test exceptions. Adjust configuration options such as environment, release, and sample rates as needed to match your deployment setup.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Create Error Boundaries",
+          "description": "Implement error boundaries in your application to catch and handle errors at the component or module level.",
+          "dependencies": [
+            2
+          ],
+          "details": "For frontend frameworks like React, create error boundary components. For backend or other platforms, set up global or middleware error handlers that report errors to Sentry.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Implement Structured Logging",
+          "description": "Integrate structured logging to send custom log messages and breadcrumbs to Sentry for enhanced context.",
+          "dependencies": [
+            2
+          ],
+          "details": "Use Sentry's logging APIs to capture breadcrumbs, custom events, and log messages. Ensure logs include relevant metadata for debugging (e.g., user actions, request IDs).",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Set Up Custom Error Pages",
+          "description": "Configure user-friendly error pages to display when errors occur, improving the user experience.",
+          "dependencies": [
+            3
+          ],
+          "details": "Design and implement error pages (e.g., 404, 500) that are shown when an error boundary is triggered or an unhandled exception occurs. Optionally, provide users with guidance or support contact information.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Configure Performance Monitoring",
+          "description": "Enable Sentry's performance monitoring features to track application performance and identify bottlenecks.",
+          "dependencies": [
+            1
+          ],
+          "details": "Set the appropriate tracesSampleRate and configure distributed tracing as needed. Monitor transaction data and performance metrics in the Sentry dashboard.",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "Verify Integration and Test Error Handling",
+          "description": "Test the complete error handling and monitoring setup to ensure all components are working as expected.",
+          "dependencies": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "details": "Simulate various error scenarios (UI, async, manual errors) and confirm that errors, logs, and performance data appear in the Sentry dashboard. Validate that error pages display correctly and that structured logs provide sufficient context.",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 22,
       "title": "Configure DigitalOcean deployment with environment management",
-      "description": "Set up production deployment on DigitalOcean App Platform with proper environment configuration and CI/CD integration",
-      "details": "Create DigitalOcean App Platform configuration. Set up environment variables for production. Configure custom domain and SSL certificates. Implement health check endpoint. Set up staging environment for testing. Configure auto-scaling rules. Implement zero-downtime deployments. Set up database connection to managed PostgreSQL. Configure CDN for static assets.",
-      "testStrategy": "Deploy to staging and verify all features work. Test environment variable loading in production. Verify SSL certificate is valid. Test health check endpoint responds correctly. Perform load testing to verify auto-scaling. Test rollback procedures.",
+      "description": "Setup production deployment on DigitalOcean with proper environment configuration",
+      "details": "Create DigitalOcean App Platform configuration with Node.js 18+ runtime. Setup environment variables for production, staging, and development. Configure database connection with connection pooling. Implement health check endpoints. Setup domain configuration with SSL certificates. Create deployment scripts and rollback procedures.",
+      "testStrategy": "Verify deployment pipeline works correctly, environment variables load properly, health checks respond, and SSL certificates are valid.",
       "priority": "high",
       "dependencies": [
         2,
@@ -408,21 +1750,1233 @@
         21
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Create and configure DigitalOcean App",
+          "description": "Set up the initial app configuration in DigitalOcean App Platform by connecting to a GitHub repository",
+          "dependencies": [],
+          "details": "Click the Create button and select Apps, connect to GitHub repository, select the appropriate branch, choose whether to enable autodeploy, and finalize the initial app creation",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Configure environment variables",
+          "description": "Set up necessary runtime and build time environment variables for the application",
+          "dependencies": [
+            1
+          ],
+          "details": "Navigate to the Environment section, click Edit to specify app-level or component-level variables, use the Encrypt checkbox for sensitive values, and ensure all required variables are properly configured",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Set up database connection",
+          "description": "Attach and configure a database for the application",
+          "dependencies": [
+            1
+          ],
+          "details": "Click Add Resource, select Database, choose appropriate database type (Dev or Production), name the database, and create connection strings as environment variables",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Configure app resources and scaling",
+          "description": "Set up the appropriate instance size and scaling options for the application",
+          "dependencies": [
+            1
+          ],
+          "details": "Edit the Resource settings, select appropriate instance size (shared or dedicated CPUs), configure memory allocation, and set up scaling parameters based on expected load",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Set up domain and SSL",
+          "description": "Configure custom domain and SSL certificates for the application",
+          "dependencies": [
+            1,
+            4
+          ],
+          "details": "Navigate to the domain settings, add custom domain, configure SSL certificates, and verify domain ownership through DNS settings",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Implement health checks",
+          "description": "Set up monitoring and health check endpoints for the application",
+          "dependencies": [
+            2,
+            4
+          ],
+          "details": "Create health check endpoints in the application code, configure App Platform to monitor these endpoints, and set appropriate thresholds for alerts",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "Create deployment scripts",
+          "description": "Develop scripts for automated deployment and continuous integration",
+          "dependencies": [
+            2,
+            3,
+            4
+          ],
+          "details": "Create scripts for build and deployment processes, configure CI/CD pipeline integration, and ensure proper environment variable handling during deployment",
+          "status": "pending"
+        },
+        {
+          "id": 8,
+          "title": "Establish rollback procedures",
+          "description": "Set up processes for reverting to previous versions in case of deployment issues",
+          "dependencies": [
+            7
+          ],
+          "details": "Document steps to roll back deployments, create scripts for automated rollbacks, and test the rollback process to ensure it works correctly",
+          "status": "pending"
+        }
+      ]
     },
     {
       "id": 23,
       "title": "Implement performance monitoring with Lighthouse CI",
-      "description": "Set up automated performance monitoring to ensure the application maintains high performance standards",
-      "details": "Install and configure Lighthouse CI for automated performance testing. Set up performance budgets for key metrics (LCP, FID, CLS). Configure Lighthouse CI to run on pull requests. Create performance dashboard for tracking trends. Set up alerts for performance regressions. Implement bundle size monitoring. Configure real user monitoring (RUM) with web-vitals. Add performance optimization documentation.",
-      "testStrategy": "Run Lighthouse CI and verify reports generate. Test that performance budgets trigger failures when exceeded. Verify PR comments show performance impact. Test that RUM data is collected correctly. Check bundle size tracking works. Validate performance alerts trigger appropriately.",
+      "description": "Setup automated performance monitoring and optimization with Lighthouse CI",
+      "details": "Install @lhci/cli@0.12.0 and configure Lighthouse CI in GitHub Actions. Setup performance budgets for Core Web Vitals, accessibility, and SEO scores. Implement performance monitoring dashboard. Configure alerts for performance regressions. Add bundle analyzer for JavaScript optimization.",
+      "testStrategy": "Verify Lighthouse CI runs in pipeline, performance budgets are enforced, and reports generate correctly with actionable insights.",
       "priority": "medium",
       "dependencies": [
-        22,
-        2
+        2,
+        22
       ],
       "status": "pending",
-      "subtasks": []
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Install Lighthouse CI CLI and Server",
+          "description": "Install the Lighthouse CI CLI globally and the server package locally to enable running Lighthouse audits and storing results.",
+          "dependencies": [],
+          "details": "Use npm or yarn to install @lhci/cli globally and @lhci/server locally. Verify installations by running the respective commands.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Configure Lighthouse CI Project",
+          "description": "Set up the Lighthouse CI configuration file (lighthouserc.js) at the root of the repository to define URLs, server commands, and upload targets.",
+          "dependencies": [
+            1
+          ],
+          "details": "Create and edit lighthouserc.js to specify the URLs to test, how to start the server, and where to upload results. Use the wizard or manual configuration as needed.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Set Up GitHub Actions Workflow",
+          "description": "Create a GitHub Actions workflow file to automate running Lighthouse CI on pushes and pull requests.",
+          "dependencies": [
+            2
+          ],
+          "details": "Add a .github/workflows/ci.yml file that checks out code, sets up Node.js, installs dependencies, and runs lhci autorun as part of the CI process.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Configure Performance Budgets",
+          "description": "Define performance budgets in the Lighthouse CI configuration to enforce limits on metrics such as script size, image size, and performance scores.",
+          "dependencies": [
+            2
+          ],
+          "details": "Update the lighthouserc.js file to include assert settings with budget thresholds for key metrics, using the recommended or custom presets.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Implement Lighthouse CI Dashboard",
+          "description": "Set up the Lighthouse CI server dashboard to visualize and track Lighthouse reports over time.",
+          "dependencies": [
+            1,
+            2
+          ],
+          "details": "Deploy and configure the LHCI server, connect it to your project, and ensure reports are uploaded and accessible via the dashboard interface.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Configure Alerts and Add Bundle Analyzer",
+          "description": "Set up alerting for performance regressions and integrate a bundle analyzer to monitor JavaScript bundle sizes.",
+          "dependencies": [
+            3,
+            4,
+            5
+          ],
+          "details": "Configure GitHub Actions or external services to notify on budget failures, and add a bundle analyzer step in the workflow to generate and report bundle size metrics.",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "title": "Create database schema and migrations",
+      "description": "Design and implement PostgreSQL database schema with Prisma migrations",
+      "details": "Design database schema for products, categories, specifications, and company information. Create Prisma schema with proper relationships, indexes, and constraints. Implement database migrations with seed data for development. Setup database backup and restore procedures. Configure connection pooling with PgBouncer.",
+      "testStrategy": "Test migration rollback procedures, verify data integrity constraints, validate seed data accuracy, and check query performance.",
+      "priority": "high",
+      "dependencies": [
+        4,
+        14
+      ],
+      "status": "pending",
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Design Database Schema",
+          "description": "Create a comprehensive database schema design that outlines all entities, relationships, and constraints",
+          "dependencies": [],
+          "details": "Define entity relationships (one-to-one, one-to-many, many-to-many), identify primary and foreign keys, plan indexes for performance optimization, and document data types for each field. Use clear naming conventions following PascalCase for models and camelCase for fields.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Create Prisma Models",
+          "description": "Implement the designed schema as Prisma models in the schema.prisma file",
+          "dependencies": [
+            1
+          ],
+          "details": "Define models using Prisma's declarative syntax, implement proper field types, set up default values using appropriate functions (now(), cuid(), uuid()), configure attributes like @id and @unique, and establish relationships between models with proper references.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Implement Database Migrations",
+          "description": "Set up and execute database migrations to create and update the database schema",
+          "dependencies": [
+            2
+          ],
+          "details": "Use 'prisma migrate dev' for development environments to generate SQL migration files, review generated SQL before applying, document each migration with meaningful names, and establish a version control strategy for migrations.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Create Seed Data Scripts",
+          "description": "Develop scripts to populate the database with initial seed data",
+          "dependencies": [
+            3
+          ],
+          "details": "Create a seed.ts file that uses Prisma Client to insert initial data, implement idempotent seeding to prevent duplicate data, include various test scenarios in seed data, and ensure referential integrity in related data.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Configure Database Backup and Restore",
+          "description": "Implement automated backup procedures and restore capabilities",
+          "dependencies": [
+            3
+          ],
+          "details": "Set up scheduled database backups, create scripts for backup automation, implement secure storage for backups, test restore procedures, and document the backup/restore process for team reference.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Optimize Connection Pooling",
+          "description": "Configure and optimize database connection pooling for performance",
+          "dependencies": [
+            3
+          ],
+          "details": "Set appropriate connection pool size based on workload, configure connection timeout settings, implement connection reuse strategies, monitor connection pool metrics, and tune settings based on application performance testing.",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "Implement Data Integrity Verification",
+          "description": "Create tests and procedures to verify data integrity across the application",
+          "dependencies": [
+            2,
+            3,
+            4
+          ],
+          "details": "Develop automated tests for model constraints and relationships, implement validation logic in application code, create database triggers or constraints for additional integrity checks, test edge cases for potential data corruption, and document data validation procedures.",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "title": "Implement GraphQL schema and resolvers",
+      "description": "Create GraphQL schema with resolvers for product and company data",
+      "details": "Install apollo-server-micro@3.12.2 and create GraphQL schema for products, categories, and company information. Implement resolvers with proper error handling and data validation. Setup GraphQL playground for development. Implement query complexity analysis and rate limiting. Configure DataLoader for N+1 query prevention.",
+      "testStrategy": "Test GraphQL queries and mutations, verify resolver error handling, validate data loading efficiency, and check security measures.",
+      "priority": "high",
+      "dependencies": [
+        10,
+        24
+      ],
+      "status": "pending",
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Install Apollo Server and Dependencies",
+          "description": "Install the necessary packages for Apollo Server and GraphQL in the project.",
+          "dependencies": [],
+          "details": "Run `npm install apollo-server graphql` or the appropriate integration package if using a web framework.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Define GraphQL Schema",
+          "description": "Create the GraphQL schema that outlines the types, queries, and mutations for the API.",
+          "dependencies": [
+            1
+          ],
+          "details": "Write the schema using SDL (Schema Definition Language) in a `.js`, `.ts`, or `.graphql` file.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Implement Resolvers",
+          "description": "Develop resolver functions that provide the logic for fetching and manipulating data as defined in the schema.",
+          "dependencies": [
+            2
+          ],
+          "details": "Create resolver objects or functions that map to the schema's fields.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Set Up Apollo Server and Playground",
+          "description": "Initialize Apollo Server with the schema and resolvers, and enable the GraphQL Playground for interactive query testing.",
+          "dependencies": [
+            3
+          ],
+          "details": "Configure ApolloServer and start the server, ensuring the playground is accessible for development.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Add Error Handling",
+          "description": "Implement error handling mechanisms to manage and format errors returned by the GraphQL API.",
+          "dependencies": [
+            4
+          ],
+          "details": "Use Apollo Server's error handling features or custom error classes to provide meaningful error responses.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Integrate Query Complexity Analysis",
+          "description": "Add logic to analyze and limit the complexity of incoming GraphQL queries to prevent resource exhaustion.",
+          "dependencies": [
+            5
+          ],
+          "details": "Use middleware or plugins to calculate query complexity and reject overly complex queries.",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "Implement Rate Limiting",
+          "description": "Set up rate limiting to restrict the number of requests a client can make within a certain timeframe.",
+          "dependencies": [],
+          "details": "Integrate rate limiting middleware or plugins compatible with Apollo Server.",
+          "status": "pending"
+        },
+        {
+          "id": 8,
+          "title": "Integrate DataLoader and Verify Queries",
+          "description": "Use DataLoader to batch and cache database requests, and verify that queries return correct and efficient results.",
+          "dependencies": [],
+          "details": "Implement DataLoader in resolvers and run test queries to ensure correctness and performance.",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "title": "Create product search functionality",
+      "description": "Implement full-text search with filtering and sorting capabilities",
+      "details": "Implement PostgreSQL full-text search with tsvector and tsquery. Create search API endpoints with filtering by category, price range, and specifications. Add search suggestions and autocomplete functionality. Implement search result highlighting and relevance scoring. Configure search analytics tracking.",
+      "testStrategy": "Test search accuracy, performance with large datasets, filter combinations, and search suggestion relevance.",
+      "priority": "medium",
+      "dependencies": [
+        15,
+        25
+      ],
+      "status": "pending",
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Set up full-text search indexing",
+          "description": "Create and configure the full-text search index for your database or search engine",
+          "dependencies": [],
+          "details": "Choose a search solution (like Lunr.js, MongoDB full-text search, or SQL Server FTS), define the schema, and implement the indexing process. Configure text extraction, cleaning, normalization, and define which fields should be indexed with appropriate boost values.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Develop search API endpoints",
+          "description": "Create backend API endpoints to handle search queries and return results",
+          "dependencies": [
+            1
+          ],
+          "details": "Implement RESTful or GraphQL endpoints that accept search parameters, process them against your search index, and return formatted results. Include pagination, error handling, and appropriate response formats.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Implement filters and sorting functionality",
+          "description": "Add the ability to filter and sort search results based on various criteria",
+          "dependencies": [
+            2
+          ],
+          "details": "Extend the search API to support filtering by metadata fields, date ranges, categories, etc. Implement sorting options (relevance, date, alphabetical) and ensure the backend efficiently handles these operations.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Build suggestions and autocomplete feature",
+          "description": "Create a system that provides search suggestions as users type",
+          "dependencies": [
+            2
+          ],
+          "details": "Implement a prefix-matching algorithm or use your search engine's autocomplete capabilities. Create an API endpoint for suggestions and ensure it responds quickly enough for real-time user interaction.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Develop result highlighting functionality",
+          "description": "Highlight matching terms in search results to improve user experience",
+          "dependencies": [
+            2
+          ],
+          "details": "Implement text snippet generation with highlighted search terms. This may require modifying your search query to return position information and developing frontend components to display the highlighted content.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Implement search analytics tracking",
+          "description": "Set up tracking for search queries, clicks, and user behavior",
+          "dependencies": [
+            2
+          ],
+          "details": "Create a system to log search queries, result clicks, refinements, and session information. Design a database schema for analytics and implement API endpoints to record user interactions with the search functionality.",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "Optimize and verify search performance",
+          "description": "Test and optimize the search system for speed, relevance, and resource usage",
+          "dependencies": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "details": "Conduct performance testing with large datasets, optimize query execution, implement caching where appropriate, and verify relevance of results. Monitor resource usage (memory, CPU, network) and optimize the index size and search response times.",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "title": "Implement image optimization and CDN integration",
+      "description": "Setup image optimization pipeline with CDN for product images",
+      "details": "Configure Next.js Image component with proper optimization settings. Setup DigitalOcean Spaces or Cloudinary for image storage and CDN. Implement image upload pipeline with automatic resizing and format conversion. Add lazy loading and progressive image loading. Configure image compression and WebP support.",
+      "testStrategy": "Test image loading performance, verify different format support, validate responsive image behavior, and check CDN cache headers.",
+      "priority": "medium",
+      "dependencies": [
+        16,
+        22
+      ],
+      "status": "pending",
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Configure Next.js Image Component",
+          "description": "Set up the next/image component in your Next.js application with proper configuration in next.config.js",
+          "dependencies": [],
+          "details": "Add the Image component from next/image to your project. Configure basic settings in next.config.js including domains for remote images. Set appropriate width, height, and alt attributes for all images to prevent layout shifts.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Set up CDN Storage Integration",
+          "description": "Configure a CDN provider and integrate it with your Next.js application",
+          "dependencies": [
+            1
+          ],
+          "details": "Choose a CDN provider (like AWS S3, Uploadcare, or ImageKit). Add the CDN's base URL to the domains array in next.config.js. Create necessary API keys and access credentials for the CDN service.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Implement Image Upload Pipeline",
+          "description": "Create a workflow for uploading images to your CDN and storing references",
+          "dependencies": [
+            2
+          ],
+          "details": "Develop API endpoints for image uploads. Implement client-side upload functionality with progress indicators. Create a database schema to store image metadata and CDN references.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Add Image Resizing and Format Conversion",
+          "description": "Configure automatic resizing and modern format conversion for optimized delivery",
+          "dependencies": [
+            2
+          ],
+          "details": "Set up responsive image sizes using the sizes prop. Configure automatic WebP/AVIF conversion in next.config.js. Implement custom breakpoints for specific device widths to ensure optimal image delivery.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Enable Lazy and Progressive Loading",
+          "description": "Implement lazy loading for below-the-fold images and progressive loading for large images",
+          "dependencies": [
+            1
+          ],
+          "details": "Configure the loading='lazy' attribute for non-critical images. Add the priority prop to above-the-fold and LCP images. Implement blur placeholders for large images using the placeholder='blur' and blurDataURL properties.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Configure Compression and WebP Support",
+          "description": "Optimize image quality settings and ensure WebP format delivery",
+          "dependencies": [
+            4
+          ],
+          "details": "Fine-tune the quality parameter in next.config.js for optimal compression. Ensure WebP format is properly configured and delivered to supporting browsers. Test different quality settings to find the optimal balance between file size and visual quality.",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "Verify Performance Improvements",
+          "description": "Test and measure the impact of image optimizations on page performance",
+          "dependencies": [
+            5,
+            6
+          ],
+          "details": "Run Lighthouse tests to measure LCP and CLS improvements. Use Chrome DevTools to verify proper image loading behavior and formats. Monitor bandwidth usage and CDN costs. Create performance reports comparing before and after optimization metrics.",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "title": "Create admin interface for content management",
+      "description": "Build basic admin interface for managing products and company information",
+      "details": "Create admin dashboard with authentication using NextAuth.js. Build product management interface with CRUD operations. Implement company information editor with rich text support. Add image upload functionality for products. Create user role management and access control.",
+      "testStrategy": "Test admin authentication, CRUD operations, file upload functionality, and access control restrictions.",
+      "priority": "low",
+      "dependencies": [
+        25,
+        11
+      ],
+      "status": "pending",
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Set Up Authentication System",
+          "description": "Implement user authentication to ensure secure access to the admin dashboard, including login, logout, and session management.",
+          "dependencies": [],
+          "details": "Choose an authentication method (e.g., JWT, OAuth), set up user registration and login endpoints, and ensure password security.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Design and Build Admin Dashboard UI",
+          "description": "Create the main admin dashboard interface with intuitive navigation and clear layout for managing products, company info, users, and images.",
+          "dependencies": [
+            1
+          ],
+          "details": "Use best practices for dashboard design, such as multi-column layouts, sidebar navigation, and clear labeling for modules and current sections.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Implement Product CRUD Functionality",
+          "description": "Develop Create, Read, Update, and Delete operations for managing products within the admin dashboard.",
+          "dependencies": [
+            2
+          ],
+          "details": "Provide forms and tables for product management, including validation and error handling for each operation.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Create Company Info Editor",
+          "description": "Develop a module for editing and updating company information such as name, address, and contact details.",
+          "dependencies": [
+            2
+          ],
+          "details": "Design a form for company info, ensure data validation, and provide feedback on successful or failed updates.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Implement Image Upload Feature",
+          "description": "Enable secure image uploads for products or company branding, with proper validation and storage.",
+          "dependencies": [
+            3
+          ],
+          "details": "Support file selection, preview, upload progress, and error handling. Store images securely and associate them with relevant entities.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Develop User Role Management",
+          "description": "Create functionality to assign and manage user roles (e.g., admin, editor, viewer) within the admin dashboard.",
+          "dependencies": [
+            1
+          ],
+          "details": "Allow admins to view, assign, and modify roles for users, and ensure roles are enforced throughout the dashboard.",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "Verify and Enforce Access Control",
+          "description": "Test and enforce access control rules to ensure users only access features permitted by their roles.",
+          "dependencies": [],
+          "details": "Implement middleware or guards to restrict access to sensitive routes and UI elements based on user roles. Conduct thorough testing for security.",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "title": "Implement caching strategy with Redis",
+      "description": "Setup Redis caching for improved performance and reduced database load",
+      "details": "Install redis@4.6.12 and configure Redis connection with proper error handling. Implement caching for product queries, search results, and static content. Setup cache invalidation strategies and TTL policies. Configure session storage with Redis. Implement cache warming for frequently accessed data.",
+      "testStrategy": "Test cache hit/miss ratios, verify cache invalidation works correctly, validate session persistence, and check Redis connection resilience.",
+      "priority": "medium",
+      "dependencies": [
+        25,
+        22
+      ],
+      "status": "pending",
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Install Redis on the server",
+          "description": "Set up Redis on the target environment following official installation procedures",
+          "dependencies": [],
+          "details": "Install Redis from source or package manager depending on OS (Ubuntu/Debian: use apt with official Redis repository; RHEL: use yum). Configure Redis as a daemon with proper permissions and ensure it starts on system boot.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Configure Redis connection settings",
+          "description": "Set up proper Redis configuration for optimal performance and security",
+          "dependencies": [
+            1
+          ],
+          "details": "Edit redis.conf file to configure port, bind address, authentication, memory limits, persistence options, and logging. Create a dedicated Redis user with appropriate permissions. Test connection from application servers.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Implement query/result caching mechanism",
+          "description": "Develop the core caching functionality for storing and retrieving query results",
+          "dependencies": [
+            2
+          ],
+          "details": "Create cache key generation strategy based on query parameters. Implement serialization/deserialization of query results. Add cache hit/miss logging. Develop fallback mechanism for cache failures.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Set up cache invalidation and TTL policies",
+          "description": "Implement strategies to maintain cache freshness and prevent stale data",
+          "dependencies": [
+            3
+          ],
+          "details": "Configure appropriate TTL values for different data types. Implement manual invalidation triggers for data updates. Create cache versioning strategy. Develop selective invalidation for related cache entries.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Configure Redis for session storage",
+          "description": "Set up Redis to handle user session data securely and efficiently",
+          "dependencies": [
+            2
+          ],
+          "details": "Configure session serialization format. Implement session encryption if needed. Set appropriate session TTL values. Create session lookup and validation mechanisms. Ensure proper session cleanup on logout.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Implement cache warming strategy",
+          "description": "Develop mechanisms to pre-populate cache with frequently accessed data",
+          "dependencies": [
+            3,
+            4
+          ],
+          "details": "Identify high-value cache candidates. Create scheduled jobs for cache warming. Implement progressive cache warming during low-traffic periods. Develop monitoring for cache hit rates to optimize warming strategy.",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "Verify and test cache behavior",
+          "description": "Thoroughly test the caching implementation to ensure correctness and performance",
+          "dependencies": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "details": "Create test suite for cache hit/miss scenarios. Measure performance improvements with caching enabled vs. disabled. Test cache behavior under high load. Verify correct invalidation behavior. Implement cache monitoring and alerting.",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "title": "Setup analytics and user tracking",
+      "description": "Implement Google Analytics 4 and user behavior tracking",
+      "details": "Install @next/third-parties for Google Analytics 4 integration. Configure event tracking for product views, searches, and user interactions. Implement conversion tracking for WhatsApp clicks and contact form submissions. Setup custom dimensions for B2B user segmentation. Configure privacy-compliant tracking with consent management.",
+      "testStrategy": "Verify event tracking accuracy, test conversion attribution, validate privacy compliance, and check data flow to Analytics dashboard.",
+      "priority": "medium",
+      "dependencies": [
+        19,
+        22
+      ],
+      "status": "pending",
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Define Analytics Goals and KPIs",
+          "description": "Identify business objectives and key performance indicators that will guide your analytics implementation",
+          "dependencies": [],
+          "details": "Collaborate with stakeholders to determine what data is most valuable to track, which metrics align with business goals, and what insights you need to extract from the analytics system",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Set Up Analytics Account and Property",
+          "description": "Create an analytics account and configure the property settings for your website or application",
+          "dependencies": [
+            1
+          ],
+          "details": "Create a new analytics account, set up a property for your website/app, add appropriate data streams, and implement the base tracking code across all pages",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Configure Event Tracking Framework",
+          "description": "Implement a structured approach to track user interactions and behaviors across your digital properties",
+          "dependencies": [
+            2
+          ],
+          "details": "Define event categories, actions, and labels based on your KPIs, implement tracking code for key user interactions, and ensure consistent naming conventions",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Implement Conversion Tracking",
+          "description": "Set up tracking for key conversion points and goals in your user journey",
+          "dependencies": [
+            3
+          ],
+          "details": "Identify conversion points (purchases, sign-ups, form submissions), configure goal tracking in your analytics platform, and verify accurate attribution of conversion events",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Configure Consent Management and Privacy Compliance",
+          "description": "Implement a consent management system to ensure compliance with privacy regulations",
+          "dependencies": [
+            2
+          ],
+          "details": "Set up a consent banner, configure analytics to respect user preferences, implement data anonymization where needed, and ensure compliance with relevant privacy regulations",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Test and Verify Data Flow",
+          "description": "Validate that all tracking is working correctly and data is flowing accurately into your analytics platform",
+          "dependencies": [
+            3,
+            4,
+            5
+          ],
+          "details": "Use debugging tools to verify event firing, check data accuracy in reports, validate conversion tracking, and ensure custom dimensions are populating correctly",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "title": "Implement security audit and penetration testing",
+      "description": "Conduct comprehensive security audit and implement security best practices",
+      "details": "Run security audit tools like npm audit, Snyk, and OWASP ZAP. Implement rate limiting with express-rate-limit. Configure CSRF protection and input validation. Setup security monitoring and alerting. Conduct penetration testing on authentication and data access endpoints. Implement security headers validation.",
+      "testStrategy": "Verify security vulnerabilities are addressed, rate limiting works correctly, input validation prevents attacks, and security monitoring alerts function.",
+      "priority": "high",
+      "dependencies": [
+        5,
+        22,
+        28
+      ],
+      "status": "pending",
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Run Automated Security Audit Tools",
+          "description": "Deploy and execute automated security audit and vulnerability scanning tools to identify known vulnerabilities, misconfigurations, and outdated components across systems and applications.",
+          "dependencies": [],
+          "details": "Use tools for OS patch checks, web code injection detection, and network port scanning. Integrate scan results into a central dashboard or vulnerability management system for tracking.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Implement Rate Limiting Controls",
+          "description": "Configure and enforce rate limiting on APIs and web endpoints to prevent abuse, brute-force attacks, and denial-of-service scenarios.",
+          "dependencies": [
+            1
+          ],
+          "details": "Set thresholds for requests per user/IP and monitor for excessive activity. Adjust configurations based on application needs and observed traffic patterns.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Configure CSRF Protection and Input Validation",
+          "description": "Implement CSRF tokens and robust input validation mechanisms to prevent cross-site request forgery and injection attacks.",
+          "dependencies": [
+            1
+          ],
+          "details": "Ensure all forms and state-changing endpoints require CSRF tokens. Validate and sanitize all user inputs on both client and server sides.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Set Up Security Monitoring and Alerting",
+          "description": "Establish real-time monitoring and alerting for suspicious activities, failed logins, and potential security incidents.",
+          "dependencies": [
+            2,
+            3
+          ],
+          "details": "Integrate logs with SIEM or EDR solutions. Configure alerts for anomalies such as unauthorized access attempts, file modifications, or network irregularities.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Conduct Manual Penetration Testing",
+          "description": "Engage security professionals to perform manual penetration tests, simulating real-world attack scenarios to uncover logic flaws and vulnerabilities missed by automated tools.",
+          "dependencies": [
+            4
+          ],
+          "details": "Test privilege escalation, infiltration capabilities, and business logic vulnerabilities. Document findings and provide actionable remediation steps.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Validate Security Headers Configuration",
+          "description": "Review and verify the presence and correctness of HTTP security headers such as Content-Security-Policy, X-Frame-Options, and Strict-Transport-Security.",
+          "dependencies": [
+            5
+          ],
+          "details": "Use automated tools and manual inspection to ensure all recommended security headers are set and configured according to best practices.",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "Verify Implementation of Fixes and Improvements",
+          "description": "Confirm that all identified vulnerabilities and configuration issues have been addressed and remediated.",
+          "dependencies": [],
+          "details": "Re-run relevant audit tools, review code changes, and retest previously vulnerable endpoints to ensure fixes are effective.",
+          "status": "pending"
+        },
+        {
+          "id": 8,
+          "title": "Document and Report Security Audit Results",
+          "description": "Compile a comprehensive report detailing audit findings, remediation actions taken, and recommendations for ongoing security improvements.",
+          "dependencies": [],
+          "details": "Include audit scope, methodologies, discovered issues, evidence of fixes, and future security recommendations. Share with stakeholders and retain for compliance purposes.",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "title": "Create backup and disaster recovery procedures",
+      "description": "Implement automated backup system and disaster recovery plan",
+      "details": "Setup automated PostgreSQL backups with point-in-time recovery. Configure application data backup including images and configurations. Create disaster recovery runbook with RTO/RPO targets. Implement backup monitoring and alerting. Setup cross-region backup replication for critical data.",
+      "testStrategy": "Test backup restoration procedures, verify backup integrity, validate disaster recovery steps, and check backup monitoring alerts.",
+      "priority": "medium",
+      "dependencies": [
+        24,
+        22
+      ],
+      "status": "pending",
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Assess Data Backup Requirements",
+          "description": "Evaluate organizational needs, data criticality, and compliance requirements to establish backup parameters",
+          "dependencies": [],
+          "details": "Identify critical data assets, determine Recovery Point Objectives (RPO), establish compliance requirements (GDPR, HIPAA), and categorize data based on importance for prioritized backup scheduling",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Select and Implement Backup Infrastructure",
+          "description": "Choose appropriate backup solutions and set up the necessary hardware/software components",
+          "dependencies": [
+            1
+          ],
+          "details": "Select backup software, configure storage systems (on-premises or cloud), implement encryption for data at rest and in transit, and establish access controls with strong authentication",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Configure Automated Backup Schedules",
+          "description": "Establish and implement regular automated backup schedules based on data criticality",
+          "dependencies": [
+            2
+          ],
+          "details": "Set up periodic full backups (weekly), configure incremental/differential backups between full backups, automate backup processes to minimize manual intervention, and implement scripts for cloud environment components",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Implement Application-Specific Backup Procedures",
+          "description": "Configure specialized backup processes for different applications and middleware systems",
+          "dependencies": [
+            2
+          ],
+          "details": "Install backup agents for middleware servers (databases, application servers, messaging systems), customize backup procedures for each application architecture, and export workload components not covered by system backups",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Set Up Cross-Region Replication",
+          "description": "Configure data replication across different geographical locations for disaster recovery",
+          "dependencies": [
+            3,
+            4
+          ],
+          "details": "Establish secure connections between primary and secondary sites, configure automated replication schedules, implement data synchronization protocols, and verify replication integrity",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Develop Comprehensive Recovery Runbook",
+          "description": "Create detailed documentation for recovery procedures and disaster scenarios",
+          "dependencies": [
+            3,
+            4,
+            5
+          ],
+          "details": "Document step-by-step recovery procedures for different failure scenarios, assign roles and responsibilities, include contact information for key personnel, and outline escalation paths for various disaster levels",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "Implement Testing and Monitoring Systems",
+          "description": "Set up regular backup verification, restoration testing, and monitoring alerts",
+          "dependencies": [
+            6
+          ],
+          "details": "Configure monitoring tools to track backup success/failure, implement alerting for backup issues, establish regular restoration testing schedule, and document test results for compliance and improvement purposes",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "title": "Optimize Core Web Vitals and performance",
+      "description": "Implement performance optimizations to achieve excellent Core Web Vitals scores",
+      "details": "Optimize Largest Contentful Paint (LCP) with image optimization and critical CSS. Improve First Input Delay (FID) with code splitting and lazy loading. Minimize Cumulative Layout Shift (CLS) with proper image dimensions and font loading. Implement resource hints and preloading strategies. Configure service worker for performance caching.",
+      "testStrategy": "Measure Core Web Vitals with real user monitoring, validate performance improvements with Lighthouse, and test across different network conditions.",
+      "priority": "high",
+      "dependencies": [
+        23,
+        27,
+        29
+      ],
+      "status": "pending",
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Optimize LCP by improving image delivery",
+          "description": "Reduce the loading time of Largest Contentful Paint images through compression, format optimization, and responsive techniques",
+          "dependencies": [],
+          "details": "Compress images using tools like ImageOptim or TinyPNG, deliver images in lighter formats, implement responsive images using srcset and sizes attributes, and consider using an image CDN for faster delivery and real-time transformations",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Optimize CSS for faster LCP",
+          "description": "Improve CSS delivery to reduce render-blocking and speed up the display of the largest content element",
+          "dependencies": [],
+          "details": "Minify CSS files, remove unused CSS, inline critical CSS, defer non-critical CSS loading, and implement proper caching directives for CSS resources",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Improve FID through code splitting",
+          "description": "Enhance First Input Delay by breaking JavaScript into smaller chunks that load on demand",
+          "dependencies": [],
+          "details": "Implement code splitting to break large JavaScript bundles into smaller chunks, prioritize loading critical JavaScript first, and defer non-essential scripts to improve interactivity metrics",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Implement lazy loading for non-critical resources",
+          "description": "Defer loading of non-essential resources until they're needed to improve FID",
+          "dependencies": [
+            3
+          ],
+          "details": "Use native lazy loading for images and iframes, implement dynamic imports for JavaScript modules, and defer third-party scripts that aren't immediately necessary for core functionality",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Minimize CLS by setting proper dimensions",
+          "description": "Reduce Cumulative Layout Shift by ensuring elements maintain their position during page load",
+          "dependencies": [],
+          "details": "Set explicit width and height attributes on images, reserve space for dynamic content, use aspect-ratio CSS property, and implement content placeholders to prevent layout shifts",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Optimize font loading to reduce CLS",
+          "description": "Prevent layout shifts caused by font loading and rendering",
+          "dependencies": [
+            5
+          ],
+          "details": "Preload critical fonts, use font-display: swap, implement the Font Loading API, consider using system fonts, and optimize the font file size to minimize impact on CLS",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "Implement resource hints and service worker caching",
+          "description": "Use resource hints and service workers to improve resource loading and caching",
+          "dependencies": [
+            1,
+            2
+          ],
+          "details": "Implement preload, prefetch, and preconnect hints for critical resources, configure a service worker for offline caching, and use Cache API to store and retrieve frequently accessed resources",
+          "status": "pending"
+        },
+        {
+          "id": 8,
+          "title": "Measure performance with RUM and verify improvements",
+          "description": "Implement Real User Monitoring and verify Core Web Vitals improvements",
+          "dependencies": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "details": "Set up RUM tools like Chrome User Experience Report or commercial solutions, establish performance budgets, create a testing methodology to verify improvements, and implement continuous monitoring to prevent regressions",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "title": "Implement comprehensive E2E testing suite",
+      "description": "Create end-to-end test suite covering critical user journeys",
+      "details": "Create Playwright E2E tests for product catalog browsing, product detail viewing, search functionality, and WhatsApp integration. Implement tests for mobile and desktop user flows. Setup test data management and cleanup procedures. Configure parallel test execution and CI integration. Add visual regression tests for critical pages.",
+      "testStrategy": "Verify E2E tests cover all critical user paths, run reliably in CI/CD pipeline, and catch regression issues effectively.",
+      "priority": "medium",
+      "dependencies": [
+        9,
+        15,
+        16,
+        18
+      ],
+      "status": "pending",
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Identify Key User Journeys",
+          "description": "Identify and document critical business processes and user flows that need to be tested",
+          "dependencies": [],
+          "details": "Focus on journeys critical to business operations such as order-to-cash and procure-to-pay processes. Collaborate with business analysts and process owners to ensure comprehensive coverage.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Design Test Cases for Mobile and Desktop Flows",
+          "description": "Create detailed test cases covering all user interactions across both mobile and desktop platforms",
+          "dependencies": [
+            1
+          ],
+          "details": "Design test scenarios that account for different screen sizes, touch interactions on mobile, and mouse/keyboard interactions on desktop. Ensure test cases cover the complete user journey from start to finish.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Set Up Test Data Management",
+          "description": "Establish a system for creating, managing, and refreshing test data",
+          "dependencies": [
+            1
+          ],
+          "details": "Implement strategies for data creation, isolation, and cleanup. Ensure test data closely resembles production data while maintaining security and privacy compliance.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Configure Test Environment",
+          "description": "Set up test environments that closely replicate production for both mobile and desktop testing",
+          "dependencies": [
+            2,
+            3
+          ],
+          "details": "Ensure environments have the same configurations, integrations, and realistic conditions as production. Set up device farms or emulators for mobile testing and browser configurations for desktop testing.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Implement Test Automation",
+          "description": "Select and implement automation tools for E2E testing across platforms",
+          "dependencies": [
+            2,
+            4
+          ],
+          "details": "Choose automation frameworks (like Cypress, Selenium, or Appium) that can handle the complexity of your business processes and support both mobile and desktop testing. Build reusable components and utilities for test efficiency.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Configure Parallel Test Execution",
+          "description": "Set up infrastructure and test configurations to enable parallel test execution",
+          "dependencies": [
+            5
+          ],
+          "details": "Implement test runners and infrastructure that allow tests to run simultaneously across different environments, browsers, and devices to reduce overall execution time.",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "Integrate with CI/CD Pipeline",
+          "description": "Connect E2E tests with continuous integration and deployment workflows",
+          "dependencies": [
+            5,
+            6
+          ],
+          "details": "Configure tests to run automatically on code changes, establish failure thresholds, and implement reporting mechanisms that provide clear visibility into test results within the CI/CD pipeline.",
+          "status": "pending"
+        },
+        {
+          "id": 8,
+          "title": "Implement Visual Regression and Reliability Verification",
+          "description": "Add visual testing capabilities and establish metrics for test reliability",
+          "dependencies": [
+            7
+          ],
+          "details": "Integrate visual regression tools to detect UI changes, implement retry mechanisms for flaky tests, and establish monitoring for test stability and performance over time.",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "title": "Conduct user acceptance testing and launch preparation",
+      "description": "Perform final UAT, performance validation, and production launch preparation",
+      "details": "Conduct user acceptance testing with stakeholders covering all features and user journeys. Perform load testing with realistic traffic patterns. Validate all integrations work correctly in production environment. Create launch checklist and rollback procedures. Setup production monitoring and alerting. Prepare documentation and training materials.",
+      "testStrategy": "Execute comprehensive UAT scenarios, validate performance under load, verify all systems integration, and confirm production readiness checklist completion.",
+      "priority": "high",
+      "dependencies": [
+        31,
+        32,
+        33,
+        34
+      ],
+      "status": "pending",
+      "subtasks": [
+        {
+          "id": 1,
+          "title": "Define UAT Scope and Objectives",
+          "description": "Clearly define the scope, objectives, and features to be tested during UAT",
+          "dependencies": [],
+          "details": "Establish acceptance criteria, identify critical features, and align expectations with stakeholders. Document which functionalities and workflows will be tested to ensure all parties understand the testing boundaries.",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "title": "Prepare UAT Environment",
+          "description": "Set up a dedicated UAT environment that mirrors production",
+          "dependencies": [
+            1
+          ],
+          "details": "Configure servers, databases, and network settings to simulate real-world conditions. Use infrastructure-as-code tools like Terraform or AWS CloudFormation for consistent deployment. Populate the environment with representative test data.",
+          "status": "pending"
+        },
+        {
+          "id": 3,
+          "title": "Develop Test Scenarios and Cases",
+          "description": "Create comprehensive test cases based on real-world user scenarios",
+          "dependencies": [
+            1
+          ],
+          "details": "Develop detailed test cases that cover all critical business processes and user workflows. Prioritize test cases based on business impact and risk. Ensure test cases validate both functional requirements and user experience aspects.",
+          "status": "pending"
+        },
+        {
+          "id": 4,
+          "title": "Execute UAT Scenarios",
+          "description": "Conduct UAT with selected testers following the prepared test cases",
+          "dependencies": [
+            2,
+            3
+          ],
+          "details": "Coordinate testing sessions with end users and stakeholders. Track test execution progress, document results, and log any defects discovered using a defect tracking system. Gather feedback on usability and functionality.",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "title": "Perform Load and Performance Testing",
+          "description": "Validate system performance under expected and peak load conditions",
+          "dependencies": [
+            2
+          ],
+          "details": "Design and execute performance tests to verify system behavior under various load conditions. Monitor response times, resource utilization, and system stability. Identify performance bottlenecks and optimize as needed.",
+          "status": "pending"
+        },
+        {
+          "id": 6,
+          "title": "Validate System Integrations",
+          "description": "Test all integration points with external systems and services",
+          "dependencies": [
+            2
+          ],
+          "details": "Verify data exchange and workflow continuity across all integrated systems. Test API endpoints, data transformations, and error handling scenarios. Ensure all third-party integrations function as expected in the UAT environment.",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "title": "Create Launch Checklist and Rollback Plan",
+          "description": "Develop a comprehensive launch checklist and rollback strategy",
+          "dependencies": [
+            4,
+            5,
+            6
+          ],
+          "details": "Document all pre-launch verification steps, deployment procedures, and post-launch validation checks. Create a detailed rollback plan with specific triggers and procedures to restore the previous stable state if needed.",
+          "status": "pending"
+        },
+        {
+          "id": 8,
+          "title": "Set Up Monitoring and Support",
+          "description": "Implement monitoring tools and establish support procedures",
+          "dependencies": [
+            7
+          ],
+          "details": "Configure monitoring solutions like Nagios or New Relic to track system health and performance. Define alert thresholds and notification procedures. Establish support channels and escalation paths for post-launch issues.",
+          "status": "pending"
+        },
+        {
+          "id": 9,
+          "title": "Prepare Documentation and Training",
+          "description": "Finalize user documentation and conduct training sessions",
+          "dependencies": [
+            4
+          ],
+          "details": "Complete user manuals, help guides, and system documentation. Organize and deliver training sessions for end users and support staff. Create knowledge base articles for common issues and frequently asked questions.",
+          "status": "pending"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,61 @@
+# Task ID: 33
+# Title: Optimize Core Web Vitals and performance
+# Status: pending
+# Dependencies: 23, 27, 29
+# Priority: high
+# Description: Implement performance optimizations to achieve excellent Core Web Vitals scores
+# Details:
+Optimize Largest Contentful Paint (LCP) with image optimization and critical CSS. Improve First Input Delay (FID) with code splitting and lazy loading. Minimize Cumulative Layout Shift (CLS) with proper image dimensions and font loading. Implement resource hints and preloading strategies. Configure service worker for performance caching.
+
+# Test Strategy:
+Measure Core Web Vitals with real user monitoring, validate performance improvements with Lighthouse, and test across different network conditions.
+
+# Subtasks:
+## 1. Optimize LCP by improving image delivery [pending]
+### Dependencies: None
+### Description: Reduce the loading time of Largest Contentful Paint images through compression, format optimization, and responsive techniques
+### Details:
+Compress images using tools like ImageOptim or TinyPNG, deliver images in lighter formats, implement responsive images using srcset and sizes attributes, and consider using an image CDN for faster delivery and real-time transformations
+
+## 2. Optimize CSS for faster LCP [pending]
+### Dependencies: None
+### Description: Improve CSS delivery to reduce render-blocking and speed up the display of the largest content element
+### Details:
+Minify CSS files, remove unused CSS, inline critical CSS, defer non-critical CSS loading, and implement proper caching directives for CSS resources
+
+## 3. Improve FID through code splitting [pending]
+### Dependencies: None
+### Description: Enhance First Input Delay by breaking JavaScript into smaller chunks that load on demand
+### Details:
+Implement code splitting to break large JavaScript bundles into smaller chunks, prioritize loading critical JavaScript first, and defer non-essential scripts to improve interactivity metrics
+
+## 4. Implement lazy loading for non-critical resources [pending]
+### Dependencies: 33.3
+### Description: Defer loading of non-essential resources until they're needed to improve FID
+### Details:
+Use native lazy loading for images and iframes, implement dynamic imports for JavaScript modules, and defer third-party scripts that aren't immediately necessary for core functionality
+
+## 5. Minimize CLS by setting proper dimensions [pending]
+### Dependencies: None
+### Description: Reduce Cumulative Layout Shift by ensuring elements maintain their position during page load
+### Details:
+Set explicit width and height attributes on images, reserve space for dynamic content, use aspect-ratio CSS property, and implement content placeholders to prevent layout shifts
+
+## 6. Optimize font loading to reduce CLS [pending]
+### Dependencies: 33.5
+### Description: Prevent layout shifts caused by font loading and rendering
+### Details:
+Preload critical fonts, use font-display: swap, implement the Font Loading API, consider using system fonts, and optimize the font file size to minimize impact on CLS
+
+## 7. Implement resource hints and service worker caching [pending]
+### Dependencies: 33.1, 33.2
+### Description: Use resource hints and service workers to improve resource loading and caching
+### Details:
+Implement preload, prefetch, and preconnect hints for critical resources, configure a service worker for offline caching, and use Cache API to store and retrieve frequently accessed resources
+
+## 8. Measure performance with RUM and verify improvements [pending]
+### Dependencies: 33.1, 33.2, 33.3, 33.4, 33.5, 33.6, 33.7
+### Description: Implement Real User Monitoring and verify Core Web Vitals improvements
+### Details:
+Set up RUM tools like Chrome User Experience Report or commercial solutions, establish performance budgets, create a testing methodology to verify improvements, and implement continuous monitoring to prevent regressions
+
